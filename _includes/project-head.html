@@ -6,6 +6,7 @@
   Previous header (tagline, facts row, Results box): _trash_2026-12-15/project-head.before-D.html.
   Front matter still read here: when, context, live, code, links[{label,url}]. 2026-12-15: `code` shows a GitHub button (project-github.html) here and at the end of the post.
 {% endcomment %}
+{% if page.about %}<p class="pj-about">{% include t.html s=page.about %}</p>{% endif %}
 <p class="pj-meta">
   {%- if page.when -%}{% include t.html s=page.when %}{%- endif -%}
   {%- if page.context -%}{% if page.when %} · {% endif %}{% include t.html s=page.context %}{%- endif -%}

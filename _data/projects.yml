@@ -62,7 +62,8 @@ items:
     url: /portfolio/e-commerce-chatbot-ai/
     lang: Python
   # ---------- Computer vision
-  - title: "ADAS-L4 VinBEVFusion: bird's-eye-view segmentation with VinFast"
+  - title: "ADAS-L4-VinBEVFusion"
+    about: "Lane & Freespace 3D Segmentation Detection Models"
     featured: 1   # 2026-12-15: shown in the Featured block at the top of /projects/
     area: cvrobotics
     kind: project

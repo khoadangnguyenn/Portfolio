@@ -1,5 +1,6 @@
 ---
-title: "VinBEVFusion: bird's-eye-view maps from VinFast test drives"
+title: "ADAS-L4-VinBEVFusion"
+about: "Lane & Freespace 3D Segmentation Detection Models"   # 2026-12-15, the repo's GitHub About line (repo is private)
 excerpt: "URA × VinFast engineering project, completed. BEVFusion road maps from Vietnamese test drives, 0.74 mean IoU."
 tagline: "BEVFusion road maps trained on VinFast test drives in Vietnam: 0.74 mean IoU and 99.3% lane detection."
 collection: portfolio

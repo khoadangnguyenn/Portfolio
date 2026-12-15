@@ -770,5 +770,17 @@
  "Both policies placing pieces in the same episode, drawn by the environment's own renderer. Left: First Fit Decreasing. Right: Best Fit Decreasing.": [
   "Hai chính sách xếp mảnh trong cùng một episode, do chính bộ vẽ của môi trường tạo ra. Trái: First Fit Decreasing. Phải: Best Fit Decreasing.",
   "同じエピソードで両ポリシーがピースを配置する様子を、環境自身のレンダラーで描いたものです。左：First Fit Decreasing。右：Best Fit Decreasing。"
+ ],
+ "ADAS-L4-VinBEVFusion": [
+  "ADAS-L4-VinBEVFusion",
+  "ADAS-L4-VinBEVFusion"
+ ],
+ "Lane & Freespace 3D Segmentation Detection Models": [
+  "Mô hình phân đoạn 3D cho làn đường và vùng xe đi được",
+  "車線と走行可能領域の3Dセグメンテーション検出モデル"
+ ],
+ "View project": [
+  "Xem dự án",
+  "プロジェクトを見る"
  ]
 }

@@ -671,3 +671,19 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
   .feat__card--lead .feat__title { font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .feat__img img { transition: none; } }
+
+/* 2026-12-15 project list: link row as small pill buttons (same family as the featured buttons), and the repo's About line */
+.areas__links { gap: 8px; align-items: center; margin-top: 10px; }
+.areas__links a.areas__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 13px; border-radius: 999px;
+  border: 1px solid var(--st-line); background: var(--st-bg); color: var(--st-ink); font: 600 13.5px/1 var(--st-sans); text-decoration: none; }
+.areas__links a.areas__btn:hover { border-color: var(--st-ink); color: var(--st-ink); text-decoration: none; }
+.areas__links a.areas__btn--primary { background: var(--st-ink); border-color: var(--st-ink); color: var(--st-bg); }
+.areas__links a.areas__btn--primary:hover { background: var(--st-link); border-color: var(--st-link); color: #fff; }
+.areas__links a.areas__btn span { transition: transform .15s ease; }
+.areas__links a.areas__btn:hover span { transform: translateX(2px); }
+.areas__links a.areas__btn .ico { width: 15px; height: 15px; }
+.areas__links a.areas__btn:focus-visible { outline: 2px solid var(--st-link); outline-offset: 2px; }
+.areas__links .areas__lang { font-size: 13px; color: var(--st-muted); margin-left: 4px; }
+.areas__about, .feat__about { margin: 2px 0 0; font-size: 14px; color: var(--st-muted); font-style: italic; }
+.page__content .pj-about { margin: -6px 0 6px; font-size: 17px; color: var(--st-muted); }
+@media (prefers-reduced-motion: reduce) { .areas__links a.areas__btn span { transition: none; } }
