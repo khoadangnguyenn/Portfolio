@@ -1,0 +1,36 @@
+{% comment %}
+  Featured block at the top of /projects/ (2026-12-15). Picks items of _data/projects.yml that set `featured: N` (1 = largest card),
+  reads image, summary, stack and GitHub link from the project page (collection portfolio). Items shown here are left out of the list below.
+{% endcomment %}
+{% assign F = site.data.projects.items | where_exp: "i", "i.featured" | sort: "featured" %}
+{% if F.size > 0 %}
+<section class="feat" aria-labelledby="feat-h">
+  <div class="feat__inner">
+    <h2 id="feat-h" class="chapter__kicker">{% include t.html s="Featured projects" %}</h2>
+    <div class="feat__grid">
+      {% for it in F limit: 3 %}
+      {% assign pg = site.portfolio | where: "url", it.url | first %}
+      {% assign f_img = pg.card_thumb | default: pg.teaser | default: it.thumb %}
+      {% assign f_sum = pg.card_summary | default: it.summary %}
+      {% assign f_role = pg.role | default: it.role %}
+      {% assign f_ctx = pg.context %}
+      <article class="feat__card{% if forloop.first %} feat__card--lead{% endif %}">
+        {% if f_img %}<a class="feat__img" href="{{ base_path }}{{ it.url }}" tabindex="-1" aria-hidden="true"><img src="{{ base_path }}{{ f_img }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async"></a>{% endif %}
+        <div class="feat__body">
+          <p class="feat__meta">{% include trange.html start=it.start end=it.end %}{% if f_ctx %} · {% include t.html s=f_ctx %}{% endif %}</p>
+          <h3 class="feat__title"><a href="{{ base_path }}{{ it.url }}">{% include t.html s=it.title %}</a></h3>
+          {% if f_role %}<p class="feat__role">{% include t.html s=f_role %}</p>{% endif %}
+          <p class="feat__sum">{% include t.html s=f_sum %}</p>
+          {% if pg.stack %}<ul class="feat__tags" aria-label="Tech stack">{% for s in pg.stack limit: 5 %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+          <p class="feat__actions">
+            <a class="feat__btn feat__btn--primary" href="{{ base_path }}{{ it.url }}">{% include t.html s="View project" %}</a>
+            {% if pg.code %}<a class="feat__btn" href="{{ pg.code }}" rel="noopener">{% include icon.html name="github" %} GitHub</a>{% endif %}
+            {% if pg.live %}<a class="feat__btn" href="{{ pg.live }}" rel="noopener">{% include icon.html name="external" %} {% include t.html s="Site" %}</a>{% endif %}
+          </p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

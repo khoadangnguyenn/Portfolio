@@ -4,12 +4,12 @@
   and the teaser (image or video) is placed right after that first paragraph (see project-teaser.html, tc.html param insert).
   Models: merbar.github.io/Path-Planning (title, then straight into a short paragraph), simonwillison.net (first person).
   Previous header (tagline, facts row, Results box): _trash_2026-12-15/project-head.before-D.html.
-  Front matter still read here: when, context, live, code, links[{label,url}].
+  Front matter still read here: when, context, live, code, links[{label,url}]. 2026-12-15: `code` shows a GitHub button (project-github.html) here and at the end of the post.
 {% endcomment %}
 <p class="pj-meta">
   {%- if page.when -%}{% include t.html s=page.when %}{%- endif -%}
   {%- if page.context -%}{% if page.when %} · {% endif %}{% include t.html s=page.context %}{%- endif -%}
   {%- if page.live %} · <a href="{{ page.live }}">{% include t.html s="Site" %}</a>{% endif -%}
-  {%- if page.code %} · <a href="{{ page.code }}">{% include t.html s="Code" %}</a>{% endif -%}
   {%- for l in page.links %} · <a href="{{ l.url }}">{% include t.html s=l.label %}</a>{% endfor -%}
 </p>
+{% if page.code %}<p class="pj-cta">{% include project-github.html where="top" %}</p>{% endif %}

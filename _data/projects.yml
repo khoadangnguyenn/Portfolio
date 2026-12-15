@@ -27,6 +27,7 @@ areas:
 items:
   # ---------- LLMs and multimodal
   - title: "Neuro-Symbolic RAG"
+    featured: 3   # 2026-12-15: shown in the Featured block at the top of /projects/
     area: llm
     kind: project
     start: "2026-03"
@@ -62,6 +63,7 @@ items:
     lang: Python
   # ---------- Computer vision
   - title: "ADAS-L4 VinBEVFusion: bird's-eye-view segmentation with VinFast"
+    featured: 1   # 2026-12-15: shown in the Featured block at the top of /projects/
     area: cvrobotics
     kind: project
     start: "2026-01"
@@ -86,6 +88,7 @@ items:
     lang: Python
   # ---------- Robotics and autonomous driving
   - title: "Vision Interface for Lite 3"
+    featured: 2   # 2026-12-15: shown in the Featured block at the top of /projects/
     area: cvrobotics
     kind: project
     start: "2026-01"

@@ -4,20 +4,22 @@
   Type is word + shape + colour (WCAG 2.2, 1.4.1), reusing the .work__type marks.
 {% endcomment %}
 {% assign P = site.data.projects %}
+{% comment %} 2026-12-15: featured items are shown above (featured-projects.html), so the list leaves them out. {% endcomment %}
+{% assign rest = P.items | where_exp: "i", "i.featured == nil" %}
 {% assign gh = "https://github.com/" | append: site.author.github | append: "/" %}
 <section class="areas" id="work" aria-labelledby="areas-h">
   <div class="areas__inner">
     <div class="work__head">
-      <h2 id="areas-h" class="chapter__kicker">{% include t.html s="All projects, by area" %}</h2>
+      <h2 id="areas-h" class="chapter__kicker">{% include t.html s="More projects, by area" %}</h2>
       <div class="work__filter" role="group" aria-label="Show one area" hidden>
-        <button type="button" id="af-all" data-kind="all" aria-pressed="true">{% include t.html s="All" %} <small>{{ P.items | size }}</small></button>
-        {% for a in P.areas %}{% assign n = P.items | where: "area", a.id | size %}
+        <button type="button" id="af-all" data-kind="all" aria-pressed="true">{% include t.html s="All" %} <small>{{ rest | size }}</small></button>
+        {% for a in P.areas %}{% assign n = rest | where: "area", a.id | size %}
         <button type="button" id="af-{{ a.id }}" data-kind="{{ a.id }}" aria-pressed="false">{% assign lbl = a.short | default: a.name %}{% include t.html s=lbl %} <small>{{ n }}</small></button>
         {% endfor %}
       </div>
     </div>
     {% for a in P.areas %}
-    {% assign list = P.items | where: "area", a.id | sort: "end" | reverse %}
+    {% assign list = rest | where: "area", a.id | sort: "end" | reverse %}
     {% if list.size > 0 %}
     <div class="work__year" data-area="{{ a.id }}">
       <h3 class="work__y">{% include t.html s=a.name %} <span>{{ list.size }}</span></h3>

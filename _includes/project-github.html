@@ -1,0 +1,2 @@
+{%- comment -%} GitHub call-to-action on a project page (2026-12-15). Shown only when the page sets `code:` in its front matter. Param: where = top | bottom. {%- endcomment -%}
+{%- if page.code -%}<a class="pj-gh pj-gh--{{ include.where | default: 'top' }}" href="{{ page.code }}" rel="noopener">{% include icon.html name="github" %}<span>{% include t.html s="View code on GitHub" %}</span></a>{%- endif -%}
