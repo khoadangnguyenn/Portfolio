@@ -406,6 +406,7 @@ a.rs-proof:hover { color: var(--st-link); text-decoration-color: var(--st-link);
 .pj-results li { font-size: 15.5px; line-height: 1.5; margin: 2px 0; }
 .pj-teaser { margin: 0 0 28px; }
 .pj-teaser img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--st-line); }
+.pj-teaser video { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--st-line); background: var(--st-bg-alt); }
 .pj-teaser figcaption { font-size: 14px; color: var(--st-muted); margin-top: 6px; }
 /* Same chip on project pages, in page colours (not the header scene colours) */
 .pj-links a.rs-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border: 1px solid var(--st-line); border-radius: 999px;
@@ -604,3 +605,21 @@ html[data-lang="ja"] .greedy-nav .lang-switch a[data-lang="ja"] { color: var(--s
 }
 html[data-lang="ja"] body { word-break: auto-phrase; }
 html[data-lang="ja"] .rs-tag { word-break: keep-all; }
+
+/* 2026-12-15 project pages: rights/credit line under the body, and plain result tables (VinBEVFusion) */
+.page__content .pj-credit { margin-top: 2.2em; padding-top: 12px; border-top: 1px solid var(--st-line); font-size: 13.5px; line-height: 1.5; color: var(--st-muted); }
+.page__content table { width: 100%; border-collapse: collapse; font-family: var(--st-sans) !important; font-size: 15px; margin: 1em 0 1.2em; display: table; }
+.page__content th, .page__content td { padding: 6px 10px; border-bottom: 1px solid var(--st-line); }
+.page__content thead th { border-bottom: 1.5px solid var(--st-ink); font-weight: 600; }
+.page__content td { font-variant-numeric: tabular-nums; }
+
+/* 2026-12-15 project pages, style D: one quiet meta line under the title (date · context · links) */
+.page__content .pj-meta { font-size: 14.5px; color: var(--st-muted); margin: -4px 0 22px; }
+.page__content .pj-meta a { color: var(--st-muted); }
+.page__content .pj-meta a:hover { color: var(--st-link); }
+
+/* 2026-12-15 figure story: two figures side by side inside the body (stacks on phones) */
+.page__content .pj-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+.page__content .pj-pair figure { margin: 0; }
+.page__content figure video { display: block; width: 100%; height: auto; }
+@media (max-width: 600px) { .page__content .pj-pair { grid-template-columns: minmax(0, 1fr); } }

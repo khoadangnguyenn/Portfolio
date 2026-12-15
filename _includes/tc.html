@@ -2,9 +2,12 @@
   Long text in three languages (2026-11-27). Param: html = text that is already rendered (usually {{ content }}).
   The page writes English first, then <!--lang:vi--> and the Vietnamese text, then <!--lang:ja--> and the Japanese text.
   A page without the markers is printed as it is (English only).
+  Param insert (2026-12-15, optional): HTML put right after the first paragraph of each language block (project teaser).
 {%- endcomment -%}
+{%- assign _ins = "</p>" | append: include.insert -%}
 {%- assign _a = include.html | split: "<!--lang:vi-->" -%}
 {%- if _a.size > 1 -%}
 {%- assign _b = _a[1] | split: "<!--lang:ja-->" -%}
-<div class="t has-vi has-ja" lang="en">{{ _a[0] }}</div><div class="t" lang="vi">{{ _b[0] }}</div><div class="t" lang="ja">{{ _b[1] }}</div>
-{%- else -%}{{ include.html }}{%- endif -%}
+{%- if include.insert -%}{%- assign _e = _a[0] | replace_first: "</p>", _ins -%}{%- assign _v = _b[0] | replace_first: "</p>", _ins -%}{%- assign _j = _b[1] | replace_first: "</p>", _ins -%}{%- else -%}{%- assign _e = _a[0] -%}{%- assign _v = _b[0] -%}{%- assign _j = _b[1] -%}{%- endif -%}
+<div class="t has-vi has-ja" lang="en">{{ _e }}</div><div class="t" lang="vi">{{ _v }}</div><div class="t" lang="ja">{{ _j }}</div>
+{%- elsif include.insert -%}{{ include.html | replace_first: "</p>", _ins }}{%- else -%}{{ include.html }}{%- endif -%}

@@ -1,20 +1,15 @@
 {% comment %}
-  Top of a project page (collection: portfolio), 2026-11-26. Order follows engineer project pages
-  (radkinz.com mobile-robot, jhhuan.github.io ROBOCON, Learn UI "outcome first"):
-  one-line tagline, facts (when, role, context, stack), link buttons, results with numbers, teaser figure.
-  Front matter: tagline, when, role, context, stack[], live (deployed site URL), code, links[{label,url}], results[], teaser, teaser_alt, teaser_caption.
+  Top of a project page (collection: portfolio). 2026-12-15, user chose style D ("engineer write-up"):
+  no header block, only one quiet line with date, context and links; the body opens with a first-person paragraph,
+  and the teaser (image or video) is placed right after that first paragraph (see project-teaser.html, tc.html param insert).
+  Models: merbar.github.io/Path-Planning (title, then straight into a short paragraph), simonwillison.net (first person).
+  Previous header (tagline, facts row, Results box): _trash_2026-12-15/project-head.before-D.html.
+  Front matter still read here: when, context, live, code, links[{label,url}].
 {% endcomment %}
-{% if page.tagline %}<p class="pj-tagline">{% include t.html s=page.tagline %}</p>{% endif %}
-<dl class="pj-facts">
-  {% if page.when %}<div><dt>{% include t.html s="When" %}</dt><dd>{% include t.html s=page.when %}</dd></div>{% endif %}
-  {% if page.role %}<div><dt>{% include t.html s="Role" %}</dt><dd>{% include t.html s=page.role %}</dd></div>{% endif %}
-  {% if page.context %}<div><dt>{% include t.html s="Context" %}</dt><dd>{% include t.html s=page.context %}</dd></div>{% endif %}
-  {% if page.stack %}<div><dt>{% include t.html s="Built with" %}</dt><dd>{% for s in page.stack %}{% include t.html s=s %}{% unless forloop.last %} · {% endunless %}{% endfor %}</dd></div>{% endif %}
-</dl>
-{% if page.live or page.code or page.links %}<p class="pj-links">
-  {% if page.live %}<a class="rs-chip rs-chip--live" href="{{ page.live }}">{% include icon.html name="external" %}<span>{% include t.html s="Site" %}</span></a>{% endif %}
-  {% if page.code %}<a class="rs-chip" href="{{ page.code }}">{% include icon.html name="github" %}<span>{% include t.html s="Code" %}</span></a>{% endif %}
-  {% for l in page.links %}<a class="rs-chip" href="{{ l.url }}">{% include icon.html name="external" %}<span>{% include t.html s=l.label %}</span></a>{% endfor %}
-</p>{% endif %}
-{% if page.results %}<div class="pj-results"><p class="pj-results__h">{% include t.html s="Results" %}</p><ul>{% for r in page.results %}{% capture _r %}{% include t.html s=r %}{% endcapture %}<li>{{ _r | markdownify | remove: "<p>" | remove: "</p>" }}</li>{% endfor %}</ul></div>{% endif %}
-{% if page.teaser %}<figure class="pj-teaser"><img src="{{ base_path }}{{ page.teaser }}" alt="{{ page.teaser_alt | escape }}" loading="eager" decoding="async">{% if page.teaser_caption %}<figcaption>{% include t.html s=page.teaser_caption %}</figcaption>{% endif %}</figure>{% endif %}
+<p class="pj-meta">
+  {%- if page.when -%}{% include t.html s=page.when %}{%- endif -%}
+  {%- if page.context -%}{% if page.when %} · {% endif %}{% include t.html s=page.context %}{%- endif -%}
+  {%- if page.live %} · <a href="{{ page.live }}">{% include t.html s="Site" %}</a>{% endif -%}
+  {%- if page.code %} · <a href="{{ page.code }}">{% include t.html s="Code" %}</a>{% endif -%}
+  {%- for l in page.links %} · <a href="{{ l.url }}">{% include t.html s=l.label %}</a>{% endfor -%}
+</p>

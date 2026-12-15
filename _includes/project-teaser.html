@@ -1,0 +1,4 @@
+{%- comment -%} Teaser of a project page (2026-12-15): video (teaser_video, poster = teaser) or image. Inserted after the body's first paragraph. {%- endcomment -%}
+{%- if page.teaser_video -%}<figure class="pj-teaser"><video controls muted loop playsinline preload="metadata" poster="{{ base_path }}{{ page.teaser }}" aria-label="{{ page.teaser_alt | escape }}"><source src="{{ base_path }}{{ page.teaser_video }}" type="video/mp4"></video>{% if page.teaser_caption %}<figcaption>{% include t.html s=page.teaser_caption %}</figcaption>{% endif %}</figure>
+{%- elsif page.teaser -%}<figure class="pj-teaser"><img src="{{ base_path }}{{ page.teaser }}" alt="{{ page.teaser_alt | escape }}" loading="eager" decoding="async">{% if page.teaser_caption %}<figcaption>{% include t.html s=page.teaser_caption %}</figcaption>{% endif %}</figure>
+{%- endif -%}

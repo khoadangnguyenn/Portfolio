@@ -26,7 +26,7 @@
         {% comment %} 2026-11-26: a project page (collection portfolio) overrides the card text and image, so they are written once. {% endcomment %}
         {% assign pg = nil %}{% if it.url %}{% assign pg = site.portfolio | where: "url", it.url | first %}{% endif %}
         {% assign c_sum = pg.card_summary | default: it.summary %}{% assign c_res = pg.card_result | default: it.result %}
-        {% assign c_live = pg.live %}{% assign c_thumb = pg.teaser | default: it.thumb %}{% assign c_role = pg.role | default: it.role %}
+        {% assign c_live = pg.live %}{% assign c_thumb = pg.card_thumb | default: pg.teaser | default: it.thumb %}{% assign c_role = pg.role | default: it.role %}
         {% capture c_title %}{% include t.html s=it.title %}{% endcapture %}
         <li class="work__row" data-kind="{{ a.id }}">
           <span class="work__when">{% include trange.html start=it.start end=it.end %}</span>
