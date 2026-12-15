@@ -1,7 +1,7 @@
 ---
-title: "Is it the model or the pose? Debugging a bird's-eye-view map"
-excerpt: "URA × VinFast engineering project, completed. A road-map model looked broken. The cause was the car's heading in the labels."
-tagline: "Debugging a bird's-eye-view road map on Vietnamese driving data: the labels' heading held mean IoU near 0.40, and the model was fine."
+title: "VinBEVFusion: bird's-eye-view maps from VinFast test drives"
+excerpt: "URA × VinFast engineering project, completed. BEVFusion road maps from Vietnamese test drives, 0.74 mean IoU."
+tagline: "BEVFusion road maps trained on VinFast test drives in Vietnam: 0.74 mean IoU and 99.3% lane detection."
 collection: portfolio
 when: "Jan – Oct 2026"   # from CV PDF 2026-11-08
 start: "2026-01"
@@ -12,71 +12,98 @@ stack: [BEVFusion, nuScenes format, LiDAR, six cameras]
 results:
   - "74.2% mIoU and 89.4% drivable-area IoU for BEVFusion trained on Vietnamese driving data."
   - "Mean IoU rose from about 0.40 to about 0.74 on the same validation frames after the label heading was corrected."
-teaser: /images/fig_heading.jpg
-teaser_alt: "The same drive with yaw from direction of motion (left) and from the inertial heading (right)"
-teaser_caption: "The same drive with yaw from the direction of motion (left) and from the inertial heading (right)."
-card_summary: "BEVFusion for bird's-eye-view lane and free-space maps on Vietnamese driving data; the failure traced to heading in the labels, and the model was fine."
+  - "Lane detection rate rose from 62.8% to 99.3%, against a 70% target."
+teaser: /images/vinbev/demo-poster.jpg
+teaser_video: /images/vinbev/demo.mp4   # 2026-12-15, from the project demo (earlier run), cameras shrunk and blurred
+teaser_alt: "Six camera views from the car, with the label map and the model's map below"
+teaser_caption: "Demo from an earlier training run, on validation frames. Top: the six cameras, blurred. Bottom left: the label. Bottom right: the model's map. Blue is drivable area, pink is pedestrian crossings, purple is lane dividers. About five times real speed."
+card_summary: "BEVFusion bird's-eye-view maps of lanes, crossings and drivable area, trained on VinFast test drives in Vietnam."
 card_result: "74.2% mIoU, 89.4% drivable-area IoU"
 venue: "URA × VinFast"
-summary: "A road map predicted from car cameras looked like a model failure. The cause was the car's heading in the training labels. Corrected labels raised mean IoU from about 0.40 to about 0.74 on the same validation frames."
-thumb: /images/fig_heading.jpg
-thumb_alt: "The same drive with yaw from direction of motion (left) and from the inertial heading (right)"
+summary: "A BEVFusion model that maps lanes, crossings and drivable area around a VinFast test car. Fixing the car's heading in the training labels raised mean IoU from 0.40 to 0.74."
+thumb: /images/work/vinbev.jpg
+card_thumb: /images/work/vinbev.jpg   # card on /projects/ (2026-12-15); teaser is the video poster
+thumb_alt: "Label map (left) and the model's map (right) for one validation frame"
 permalink: /portfolio/vinbevfusion/
 ---
-We adapted BEVFusion, a model that fuses six cameras and a LiDAR into a bird's-eye-view map, to recordings from Vietnamese roads. After converting the data into the nuScenes format, validation accuracy stalled at a level that looked like the limit of the architecture. Before changing the model, we wanted to know whether the labels were telling it the truth.
+I led a five-person team that trained BEVFusion to map Vietnamese streets from VinFast test drives. Our final model reaches 0.74 mean IoU and detects the lane in 99.3% of frames, above the 0.60 and 70% targets.
 
-## My role
+## From a 22-minute drive to 2,354 training frames
 
-I was the technical lead of a five-person team and owned benchmarking and runtime measurement. The diagnosis below was a team effort, so I write it as “we”.
+One 22-minute drive gave 13,200 LiDAR sweeps. I wrote the tools that turned them into 2,354 keyframes in the nuScenes format, with labels cut from the test site's HD map: 1,894 for training and 460 for validation. Along the way we fixed a crop that hid the horizon and labels that mixed road edges into the lane dividers.
 
-## A decision: suspect the pose before the model
+## Finding the error in the labels
 
-There were two reasonable next steps: tune the network, or audit how each label was placed. Map labels are drawn around the car using its recorded heading, so a wrong heading rotates the whole label. The recorded heading turned out to be the direction of motion, not the direction the car was facing. It read zero whenever the car stopped and pointed backwards whenever the car reversed. A gyroscope reading confirmed the car's body was not actually turning in those moments. The fix was to take heading from the inertial navigation system and fall back to the last valid value.
+<figure><img src="{{ site.baseurl }}/images/vinbev/evidence.jpg" alt="Three blurred front camera views above the label map and the predicted map for one validation frame" loading="lazy" /><figcaption><b>The cameras see a road running ahead, but the label (left) runs diagonally.</b> The car had just stopped at a charging bay, and its GPS heading read 0°. Right: the first model's map for the same frame.</figcaption></figure>
 
-<figure><img src="{{ site.baseurl }}/images/fig_heading.jpg" alt="" loading="lazy" /><figcaption>The same drive seen two ways. Left: yaw taken from the direction of motion. When the car stops, the yaw snaps to a fixed value. When it reverses, it flips by 180°, and the road label rotates with it. Right: yaw from the inertial heading keeps the label on the road.</figcaption></figure>
+Below 0.1 m/s the single-antenna GPS writes a heading of 0°. The car was that slow for 24.5% of the drive, so 33,757 of 138,009 pose records turned the label due east. We switched to the INS heading, which holds the true direction at a standstill.
 
-With the same configuration, the same random seed and the same validation frames, retraining on corrected labels raised mean intersection-over-union from about 0.40 to about 0.74. The label pixels themselves barely changed, which rules out a different dataset as the explanation.
+## Results
 
-## Limits and next test
+<figure><img src="{{ site.baseurl }}/images/vinbev/curve.jpg" alt="Validation mean IoU per epoch for the old and the fixed labels" loading="lazy" /><figcaption><b>With fixed labels the model passed the old best score after two epochs and the 0.60 target after four.</b> Grey: the first run, from its training log. Blue: the retrained run.</figcaption></figure>
 
-Training and validation came from the same recording, so the number says nothing yet about new roads. The model also runs well above the latency target. The next test is a validation split taken from a different drive.
+<figure><img src="{{ site.baseurl }}/images/vinbev/iou.jpg" alt="IoU per class and per distance range before and after the fix" loading="lazy" /><figcaption><b>Every class and every distance range improved on the same 460 validation frames.</b> The lane detection rate rose from 62.8% to 99.3%.</figcaption></figure>
+
+## From one drive to 13 maps
+
+After the fix, the project lead extended training to about 13 maps, including Ocean Park 1 and 2, so the model no longer learns from a single drive.
+
+<figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU per class over about 13 maps for three views: per frame, merged map averaged, merged map with Bayesian fusion" loading="lazy" /><figcaption><b>Over about 13 maps, mean IoU stays above the 60% target in every view.</b> It reaches 70.1% per frame and 70.4% when the frames are fused into one large map.</figcaption></figure>
+
+<p class="pj-credit">The camera video and map data belong to VinFast and are shown with permission. The camera views are shrunk and blurred so that faces and number plates cannot be read. BEVFusion is by MIT HAN Lab (Liu et al., ICRA 2023).</p>
 
 <!--lang:vi-->
 
-Chúng mình đưa BEVFusion vào chạy trên dữ liệu ghi từ đường phố Việt Nam. Đây là mô hình gộp sáu camera và một LiDAR thành bản đồ góc nhìn từ trên xuống (BEV). Sau khi chuyển dữ liệu sang định dạng nuScenes, độ chính xác trên tập kiểm định (validation) dừng lại ở một mức trông như giới hạn của kiến trúc. Trước khi đụng vào mô hình, chúng mình muốn biết nhãn có nói thật với nó hay không.
+Mình dẫn một nhóm năm người huấn luyện BEVFusion để vẽ bản đồ đường phố Việt Nam từ dữ liệu lái thử của VinFast. Mô hình cuối cùng đạt mean IoU 0,74 và phát hiện được làn ở 99,3% khung hình, vượt mục tiêu 0,60 và 70%.
 
-## Vai trò của mình
+## Từ 22 phút lái xe đến 2.354 khung huấn luyện
 
-Mình là trưởng nhóm kỹ thuật của nhóm năm người, phụ trách benchmark và đo thời gian chạy. Phần chẩn đoán dưới đây là công sức của cả nhóm, nên mình kể bằng "chúng mình".
+Một chuyến lái 22 phút cho 13.200 lượt quét LiDAR. Mình viết bộ công cụ biến chúng thành 2.354 keyframe theo định dạng nuScenes, kèm nhãn cắt từ HD map của khu thử nghiệm: 1.894 khung để huấn luyện và 460 khung để kiểm định. Trên đường đi, chúng mình còn sửa lỗi cắt ảnh làm mất đường chân trời và lỗi nhãn lẫn mép đường vào vạch phân làn.
 
-## Một quyết định: nghi tư thế xe (pose) trước, nghi mô hình sau
+## Tìm ra lỗi trong nhãn
 
-Lúc đó có hai hướng đi hợp lý: tinh chỉnh mạng, hoặc rà lại cách đặt từng nhãn. Nhãn bản đồ được vẽ quanh xe theo hướng xe đã ghi lại, nên hướng sai thì cả nhãn xoay theo. Hoá ra hướng được ghi là hướng chuyển động, không phải hướng đầu xe. Xe dừng thì giá trị này về 0, xe lùi thì nó chỉ ngược ra sau. Số đo từ con quay hồi chuyển (gyroscope) cho thấy thân xe không hề quay vào những lúc đó. Chúng mình sửa bằng cách lấy hướng từ hệ thống dẫn đường quán tính, và khi giá trị không hợp lệ thì dùng lại giá trị hợp lệ gần nhất.
+<figure><img src="{{ site.baseurl }}/images/vinbev/evidence.jpg" alt="Ba ảnh camera trước đã làm mờ, bên dưới là bản đồ nhãn và bản đồ dự đoán của một khung kiểm định" loading="lazy" /><figcaption><b>Camera thấy con đường chạy thẳng phía trước, nhưng nhãn (bên trái) lại nằm chéo.</b> Xe vừa dừng ở chỗ sạc, và hướng GPS ghi 0°. Bên phải: bản đồ của mô hình đầu tiên cho cùng khung hình.</figcaption></figure>
 
-<figure><img src="{{ site.baseurl }}/images/fig_heading.jpg" alt="" loading="lazy" /><figcaption>Cùng một đoạn lái, nhìn theo hai cách. Bên trái: góc yaw lấy theo hướng chuyển động. Xe dừng thì yaw nhảy về một giá trị cố định. Xe lùi thì yaw lật 180° và nhãn đường xoay theo. Bên phải: yaw lấy từ hướng của hệ quán tính, nhãn nằm đúng trên đường.</figcaption></figure>
+Dưới 0,1 m/s, GPS một ăng-ten ghi hướng là 0°. Xe chạy chậm như vậy trong 24,5% thời gian, nên 33.757 trên 138.009 bản ghi tư thế xe xoay nhãn về hướng Đông. Chúng mình chuyển sang hướng từ INS, vốn giữ đúng hướng xe cả khi đứng yên.
 
-Chúng mình giữ nguyên cấu hình, random seed và các khung hình kiểm định, rồi huấn luyện lại trên nhãn đã sửa. Mean IoU (mean intersection-over-union) tăng từ khoảng 0,40 lên khoảng 0,74. Các pixel nhãn gần như không đổi, nên không thể giải thích kết quả này bằng một bộ dữ liệu khác.
+## Kết quả
 
-## Giới hạn và bước kiểm tra tiếp theo
+<figure><img src="{{ site.baseurl }}/images/vinbev/curve.jpg" alt="Mean IoU trên tập kiểm định theo từng epoch, nhãn cũ và nhãn đã sửa" loading="lazy" /><figcaption><b>Với nhãn đã sửa, mô hình vượt điểm cao nhất cũ sau hai epoch và vượt mục tiêu 0,60 sau bốn epoch.</b> Xám: lần chạy đầu, lấy từ log huấn luyện. Xanh: lần huấn luyện lại.</figcaption></figure>
 
-Dữ liệu huấn luyện và kiểm định lấy từ cùng một bản ghi, nên con số này chưa nói được gì về những con đường mới. Độ trễ của mô hình cũng còn cao hơn mục tiêu khá xa. Bước kiểm tra tiếp theo là dùng tập kiểm định lấy từ một chuyến lái khác.
+<figure><img src="{{ site.baseurl }}/images/vinbev/iou.jpg" alt="IoU theo từng lớp và từng khoảng cách, trước và sau khi sửa" loading="lazy" /><figcaption><b>Mọi lớp và mọi khoảng cách đều tăng trên cùng 460 khung kiểm định.</b> Tỷ lệ phát hiện làn tăng từ 62,8% lên 99,3%.</figcaption></figure>
+
+## Từ một chuyến lái đến 13 bản đồ
+
+Sau khi sửa lỗi, anh trưởng dự án mở rộng dữ liệu huấn luyện lên khoảng 13 bản đồ, trong đó có Ocean Park 1 và 2. Nhờ vậy mô hình không còn học từ một chuyến lái duy nhất.
+
+<figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU theo từng lớp trên khoảng 13 bản đồ, theo ba cách tính: từng khung hình, bản đồ lớn gộp trung bình, bản đồ lớn gộp Bayes" loading="lazy" /><figcaption><b>Trên khoảng 13 bản đồ, mean IoU vượt mục tiêu 60% ở cả ba cách tính.</b> Mean IoU đạt 70,1% khi tính theo từng khung hình và 70,4% khi gộp các khung thành một bản đồ lớn.</figcaption></figure>
+
+<p class="pj-credit">Video camera và dữ liệu bản đồ thuộc về VinFast, được đăng ở đây khi đã có phép. Ảnh camera được thu nhỏ và làm mờ để không nhận ra được khuôn mặt và biển số xe. BEVFusion là công trình của MIT HAN Lab (Liu và cộng sự, ICRA 2023).</p>
 
 <!--lang:ja-->
 
-BEVFusionは、6台のカメラと1台のLiDARの情報を統合して鳥瞰図（BEV）マップを作るモデルです。これをベトナムの道路で記録したデータに適用しました。データをnuScenes形式に変換したあと、検証データでの精度がある水準で頭打ちになり、アーキテクチャの限界にも見えました。モデルに手を入れる前に、ラベルがモデルに正しい情報を伝えているのかを確かめることにしました。
+5人チームを率いて、VinFastの試験走行データからベトナムの道路マップを作るようBEVFusionを学習させました。最終モデルは平均IoU 0.74、車線検出率99.3%を達成し、目標の0.60と70%を上回りました。
 
-## 私の役割
+## 22分の走行から2,354の学習フレームへ
 
-5人チームのテクニカルリードとして、ベンチマークと実行時間の計測を担当しました。以下の原因調査はチームで進めたものなので、「私たち」の視点で書いています。
+22分間の走行1回から、13,200回のLiDARスキャンが得られました。私はこれをnuScenes形式の2,354キーフレームに変換するツールを書き、試験エリアのHDマップからラベルを切り出しました。学習用が1,894、検証用が460フレームです。その過程で、地平線を切り落としていたクロップと、道路端が車線区分線に混ざっていたラベルも修正しました。
 
-## 判断：モデルより先に姿勢（ポーズ）を疑う
+## ラベルの誤りを突き止める
 
-次の手として考えられたのは、ネットワークを調整するか、各ラベルの置き方を検証するかの2つでした。マップのラベルは、記録された車両の向き（ヘディング）を基準に車の周りに描かれます。向きが間違っていれば、ラベル全体が回転してしまいます。調べてみると、記録されていた向きは車体の向きではなく進行方向でした。停車すると0になり、後退すると真後ろを向きます。ジャイロの値を見ると、そのとき車体は実際には回転していませんでした。そこで向きを慣性航法装置から取り、有効な値がないときは直前の有効な値を使うように直しました。
+<figure><img src="{{ site.baseurl }}/images/vinbev/evidence.jpg" alt="ぼかした前方カメラ3台の映像と、ある検証フレームのラベルマップと予測マップ" loading="lazy" /><figcaption><b>カメラには前方にまっすぐ延びる道路が映っていますが、ラベル（左）は斜めになっています。</b>車は充電スペースで止まった直後で、GPSの向きは0°でした。右：同じフレームでの最初のモデルのマップ。</figcaption></figure>
 
-<figure><img src="{{ site.baseurl }}/images/fig_heading.jpg" alt="" loading="lazy" /><figcaption>同じ走行を2通りの方法で表示したもの。左：進行方向から求めたヨー角。停車するとヨー角が固定値に飛び、後退すると180°反転して、道路のラベルも一緒に回転します。右：慣性航法の向きから求めたヨー角。ラベルは道路の上にとどまります。</figcaption></figure>
+速度が0.1 m/s未満になると、1本アンテナのGPSは向きを0°と記録します。走行時間の24.5%がこの状態だったため、138,009件の姿勢レコードのうち33,757件でラベルが真東を向いていました。私たちは、停車中も正しい向きを保つINSの向きに切り替えました。
 
-設定、乱数シード、検証フレームをすべて同じにしたまま、修正したラベルで再学習しました。平均IoU（mean intersection-over-union）は約0.40から約0.74に上がりました。ラベルのピクセル自体はほとんど変わっていないので、データセットが別物になったことが原因とは考えられません。
+## 結果
 
-## 限界と次の検証
+<figure><img src="{{ site.baseurl }}/images/vinbev/curve.jpg" alt="旧ラベルと修正後ラベルでのエポックごとの検証平均IoU" loading="lazy" /><figcaption><b>ラベルを修正すると、モデルは2エポックで旧モデルの最高値を、4エポックで目標の0.60を超えました。</b>灰色：最初の学習（学習ログより）。青：再学習。</figcaption></figure>
 
-学習データと検証データは同じ記録から取っているため、この数値からは未知の道路での性能はまだ分かりません。モデルのレイテンシも目標を大きく上回っています。次は、別の走行から取った検証データで試します。
+<figure><img src="{{ site.baseurl }}/images/vinbev/iou.jpg" alt="修正前後のクラス別・距離帯別IoU" loading="lazy" /><figcaption><b>同じ460の検証フレームで、すべてのクラスとすべての距離帯が向上しました。</b>車線検出率は62.8%から99.3%に上がりました。</figcaption></figure>
+
+## 1回の走行から13のマップへ
+
+修正後、プロジェクトリーダーが学習データをOcean Park 1と2を含む約13のマップに広げました。これにより、モデルは1回の走行だけから学習するのではなくなりました。
+
+<figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="約13のマップでのクラス別IoU。フレームごと、統合マップ（平均）、統合マップ（ベイズ融合）の3つの見方" loading="lazy" /><figcaption><b>約13のマップで、平均IoUはどの見方でも目標の60%を上回りました。</b>フレームごとでは70.1%、フレームを1枚の大きなマップに統合すると70.4%です。</figcaption></figure>
+
+<p class="pj-credit">カメラ動画とマップデータはVinFastに帰属し、許可を得て掲載しています。顔やナンバープレートが読み取れないよう、カメラ映像は縮小してぼかしています。BEVFusionはMIT HAN Labによるものです（Liu et al., ICRA 2023）。</p>

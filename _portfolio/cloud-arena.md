@@ -11,66 +11,73 @@ stack: [PHP, MySQL, Tailwind CSS, JavaScript]
 code: "https://github.com/khoadangnguyenn/Cloud-Arena"
 live: "https://cloud-arena.vercel.app/"
 teaser: /images/work/cloud-arena/home.jpg
-teaser_alt: "Cloud Arena home page: a dark hero with server plans and a live server console"
-gallery:
-  - src: /images/work/cloud-arena/products.jpg
-    caption: "Server plans, with search, category and price filters."
-  - src: /images/work/cloud-arena/news.jpg
-    caption: "The news section I built: categories, search and a featured story."
-  - src: /images/work/cloud-arena/article.jpg
-    caption: "An article page with view count, likes, sharing and trending posts."
+teaser_video: /images/work/cloud-arena/walkthrough.mp4
+teaser_alt: "A 15-second scroll through the live Cloud Arena site: home, products, news list and an article"
+teaser_caption: "A 15-second scroll through the live site, from the home page to the news section."
 card_summary: "A game-server rental platform in PHP and MySQL: product shop, cart, news with comments, and an admin dashboard."
 permalink: /portfolio/cloud-arena/
 ---
 
-Cloud Arena is a website for renting game servers. It runs on plain PHP 8.2 with a custom MVC framework, a dark Tailwind front end and a separate admin dashboard. Four of us built it for a web programming course, and it is live on Vercel under the brand G-SERVER.
+Cloud Arena is a game-server rental website that is live on Vercel under the brand G-SERVER. Four of us built it for a web programming course. I built the news section.
 
-The course asked for a complete web application. A rental site needs a catalogue, a cart and orders, content pages and an admin side, so we split the work four ways.
+## The news section
 
-What we built:
+Readers filter stories by keyword and category and see breaking and trending items.
 
-- A small MVC core with one entry point, a router and a thin database layer over PDO.
-- A shop with server plans, a cart and an order flow.
-- News posts, comments, reviews, FAQs, ads and a contact form.
-- An admin dashboard to manage products, orders, posts, FAQs, ads, users and settings.
-- Image uploads that check the MIME type, validate raster images, use random file names and sanitise SVGs.
+<figure><img src="{{ site.baseurl }}/images/work/cloud-arena/news-list.jpg" alt="The Feed news page with category chips, a search box, a featured story and a side story" loading="lazy" /><figcaption><b>The news list I built.</b> The Feed groups stories by category, with search and a featured story.</figcaption></figure>
 
-The database schema has 25 tables, and the code has 16 controllers and 12 models. The README describes a local setup on XAMPP with PHP 8.2 or later, MySQL and Apache rewrite rules.
+## An article, and its editor
 
-I built the news section. Readers get a list with keyword and category filters and breaking and trending items. Article pages count views by IP and referrer and carry comments and likes. In the admin side, editors add, edit and delete articles, upload images, and see per-article analytics and an SEO score.
+Article pages count views by IP and referrer and carry comments and likes. In the admin side, editors add, edit and delete articles, upload images, and see per-article analytics and an SEO score.
+
+<figure><img src="{{ site.baseurl }}/images/work/cloud-arena/news-article.jpg" alt="An article page with author, date, view counter, share buttons and a trending list" loading="lazy" /><figcaption><b>Each article shows its author, date and view count.</b> This one has 853 views, with share buttons and a trending list beside it.</figcaption></figure>
+
+## The shop and the code
+
+Plain PHP 8.2 and a hand-written MVC core run the shop and a separate admin dashboard. The schema has 25 tables, and the code has 16 controllers and 12 models.
+
+<div class="pj-pair"><figure><img src="{{ site.baseurl }}/images/work/cloud-arena/products.jpg" alt="Product grid with search, category and price filters and three server plans" loading="lazy" /><figcaption><b>Server plans filter by category and price.</b> Gaming Pro 16GB costs 2.000.000đ a month, Web Basic 250.000đ.</figcaption></figure><figure><img src="{{ site.baseurl }}/images/work/cloud-arena/product-detail.jpg" alt="Detail page of the Gaming Pro 8GB plan with price, short description and a rent button" loading="lazy" /><figcaption><b>Each plan has its own page.</b> It carries the price, a short description and a rent button.</figcaption></figure></div>
 
 <!--lang:vi-->
 
-Cloud Arena là website cho thuê máy chủ game. Trang chạy trên PHP 8.2 thuần với một framework MVC tự viết, giao diện tông tối dựng bằng Tailwind và một trang quản trị riêng. Bốn người chúng mình làm dự án này cho môn lập trình web, và trang đang chạy thật trên Vercel dưới thương hiệu G-SERVER.
+Cloud Arena là website cho thuê máy chủ game, đang chạy thật trên Vercel dưới thương hiệu G-SERVER. Bốn người chúng mình làm nó cho môn lập trình web. Mình làm mục tin tức.
 
-Môn học yêu cầu một ứng dụng web hoàn chỉnh. Trang cho thuê thì cần danh mục sản phẩm, giỏ hàng và đơn hàng, các trang nội dung và phần quản trị, nên chúng mình chia việc cho bốn người.
+## Mục tin tức
 
-Những phần chúng mình đã làm:
+Người đọc lọc bài theo từ khoá và chuyên mục, kèm tin nóng và tin đang thịnh hành.
 
-- Một lõi MVC nhỏ gồm một điểm vào duy nhất, một router và một lớp truy cập cơ sở dữ liệu mỏng bọc quanh PDO.
-- Cửa hàng với các gói máy chủ, giỏ hàng và luồng đặt hàng.
-- Tin tức, bình luận, đánh giá, FAQ, quảng cáo và form liên hệ.
-- Trang quản trị để quản lý sản phẩm, đơn hàng, bài viết, FAQ, quảng cáo, người dùng và phần cài đặt.
-- Tải ảnh lên có kiểm tra kiểu MIME, xác thực ảnh raster, đặt tên file ngẫu nhiên và làm sạch file SVG.
+<figure><img src="{{ site.baseurl }}/images/work/cloud-arena/news-list.jpg" alt="Trang tin tức The Feed với các nút chuyên mục, ô tìm kiếm, một bài nổi bật và một bài bên cạnh" loading="lazy" /><figcaption><b>Danh sách tin do mình làm.</b> The Feed xếp bài theo chuyên mục, có tìm kiếm và một bài nổi bật.</figcaption></figure>
 
-Lược đồ cơ sở dữ liệu có 25 bảng, còn mã nguồn có 16 controller và 12 model. README hướng dẫn cài để chạy cục bộ trên XAMPP với PHP 8.2 trở lên, MySQL và rewrite rule của Apache.
+## Một bài viết và phía biên tập
 
-Phần mình làm là mục tin tức. Người đọc có danh sách bài lọc được theo từ khoá và chuyên mục, kèm tin nóng và tin đang thịnh hành. Trang bài viết đếm lượt xem theo IP và referrer, có bình luận và lượt thích. Ở phía quản trị, biên tập viên thêm, sửa, xoá bài, tải ảnh lên, và xem số liệu thống kê cùng điểm SEO của từng bài.
+Trang bài viết đếm lượt xem theo IP và referrer, có bình luận và lượt thích. Ở phía quản trị, biên tập viên thêm, sửa, xoá bài, tải ảnh lên, và xem số liệu thống kê cùng điểm SEO của từng bài.
+
+<figure><img src="{{ site.baseurl }}/images/work/cloud-arena/news-article.jpg" alt="Trang bài viết có tác giả, ngày đăng, bộ đếm lượt xem, nút chia sẻ và danh sách bài đang thịnh hành" loading="lazy" /><figcaption><b>Mỗi bài hiện tác giả, ngày đăng và lượt xem.</b> Bài này có 853 lượt xem, kèm nút chia sẻ và danh sách bài đang thịnh hành bên cạnh.</figcaption></figure>
+
+## Cửa hàng và mã nguồn
+
+PHP 8.2 thuần cùng lõi MVC tự viết chạy cửa hàng và một trang quản trị riêng. Lược đồ có 25 bảng, còn mã nguồn có 16 controller và 12 model.
+
+<div class="pj-pair"><figure><img src="{{ site.baseurl }}/images/work/cloud-arena/products.jpg" alt="Lưới sản phẩm có tìm kiếm, bộ lọc chuyên mục và giá, cùng ba gói máy chủ" loading="lazy" /><figcaption><b>Các gói máy chủ lọc được theo chuyên mục và giá.</b> Gaming Pro 16GB giá 2.000.000đ một tháng, Web Basic 250.000đ.</figcaption></figure><figure><img src="{{ site.baseurl }}/images/work/cloud-arena/product-detail.jpg" alt="Trang chi tiết gói Gaming Pro 8GB với giá, mô tả ngắn và nút thuê" loading="lazy" /><figcaption><b>Mỗi gói có trang riêng.</b> Trang có giá, mô tả ngắn và nút thuê.</figcaption></figure></div>
 
 <!--lang:ja-->
 
-Cloud Arenaは、ゲームサーバーをレンタルできるWebサイトです。素のPHP 8.2と自作のMVCフレームワークで動いていて、フロントエンドはTailwindによるダークなデザイン、管理ダッシュボードは別に用意しています。Webプログラミングの授業で4人で作ったもので、G-SERVERというブランド名でVercel上に公開中です。
+Cloud Arenaは、G-SERVERというブランド名でVercel上に公開しているゲームサーバーのレンタルサイトです。Webプログラミングの授業で4人で作り、私はニュースセクションを担当しました。
 
-授業の課題は、ひととおり動くWebアプリケーションを作ることでした。レンタルサイトには商品カタログ、カートと注文、コンテンツページ、管理画面が必要なので、作業を4人で分担しました。
+## ニュースセクション
 
-作ったものは次のとおりです。
+読者はキーワードとカテゴリで記事を絞り込め、速報やトレンドの記事も表示されます。
 
-- エントリポイントを1つにまとめた小さなMVCコア。ルーターと、PDOを薄くラップしたデータベース層を備えています。
-- サーバープラン、カート、注文フローを持つショップ。
-- ニュース記事、コメント、レビュー、FAQ、広告、お問い合わせフォーム。
-- 商品、注文、記事、FAQ、広告、ユーザー、設定を管理する管理ダッシュボード。
-- 画像アップロード。MIMEタイプの確認、ラスター画像の検証、ランダムなファイル名の付与、SVGのサニタイズを行います。
+<figure><img src="{{ site.baseurl }}/images/work/cloud-arena/news-list.jpg" alt="カテゴリのボタン、検索ボックス、注目記事とサイド記事が並ぶニュースページ The Feed" loading="lazy" /><figcaption><b>私が作ったニュース一覧です。</b>The Feedはカテゴリ別に記事を並べ、検索と注目記事を備えています。</figcaption></figure>
 
-データベースのスキーマは25テーブルで、コードには16のコントローラーと12のモデルがあります。READMEでは、PHP 8.2以降、MySQL、Apacheのリライトルールを使ってXAMPP上にローカル環境を作る手順を説明しています。
+## 記事ページと編集側
 
-担当したのはニュースセクションです。読者向けには、キーワードとカテゴリで絞り込める記事一覧と、速報やトレンドの記事を用意しました。記事ページではIPとリファラーをもとに閲覧数を数え、コメントといいねも付けられます。管理側では、編集者が記事の追加・編集・削除や画像のアップロードを行え、記事ごとのアクセス分析とSEOスコアも確認できます。
+記事ページではIPとリファラーをもとに閲覧数を数え、コメントといいねも付けられます。管理側では、編集者が記事の追加・編集・削除や画像のアップロードを行え、記事ごとのアクセス分析とSEOスコアも確認できます。
+
+<figure><img src="{{ site.baseurl }}/images/work/cloud-arena/news-article.jpg" alt="著者、公開日、閲覧数、シェアボタン、トレンド一覧が載った記事ページ" loading="lazy" /><figcaption><b>各記事には著者、公開日、閲覧数が表示されます。</b>この記事の閲覧数は853で、横にシェアボタンとトレンド一覧があります。</figcaption></figure>
+
+## ショップとコード
+
+素のPHP 8.2と自作のMVCコアで、ショップと別の管理ダッシュボードを動かしています。スキーマは25テーブル、コードには16のコントローラーと12のモデルがあります。
+
+<div class="pj-pair"><figure><img src="{{ site.baseurl }}/images/work/cloud-arena/products.jpg" alt="検索、カテゴリと価格の絞り込み、3つのサーバープランが並ぶ商品一覧" loading="lazy" /><figcaption><b>サーバープランはカテゴリと価格で絞り込めます。</b>Gaming Pro 16GBは月額2.000.000đ、Web Basicは250.000đです。</figcaption></figure><figure><img src="{{ site.baseurl }}/images/work/cloud-arena/product-detail.jpg" alt="価格、短い説明、レンタルボタンが載ったGaming Pro 8GBプランの詳細ページ" loading="lazy" /><figcaption><b>各プランに専用ページがあります。</b>価格、短い説明、レンタルボタンが載っています。</figcaption></figure></div>

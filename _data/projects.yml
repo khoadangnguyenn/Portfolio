@@ -85,6 +85,18 @@ items:
     url: /portfolio/d-lapa-feature-analysis/
     lang: Python
   # ---------- Robotics and autonomous driving
+  - title: "Vision Interface for Lite 3"
+    area: cvrobotics
+    kind: project
+    start: "2026-01"
+    end: "2026-03"
+    date_src: github
+    role: "Backend, 3 people · VNPT Lab × Coteccons"
+    summary: "A Flask and JavaScript interface that drives the Lite3 quadruped over UDP and streams its camera to the browser."
+    skills: [robotics]
+    url: /portfolio/lite3-vision-interface/
+    thumb: /images/work/lite3/robot.jpg
+    lang: Python
   - title: "NeuroDrive-K: path planning for autonomous driving"
     area: cvrobotics
     kind: project
@@ -93,7 +105,7 @@ items:
     date_src: cv
     role: "Team lead, 4 people · course project"
     summary: "A hybrid planner that combines machine learning, Bayesian and rule-based parts with A* search, under 35 ms per step."
-    result: "XGBoost: 78.1% accuracy on traffic behaviour prediction, R² 0.9946 on dynamic risk scoring."
+    result: "XGBoost: 78.2% accuracy on traffic behaviour prediction, R² 0.9944 on dynamic risk scoring."
     skills: [learning, robotics]
     repo: "NeuroDrive-K"
     url: /portfolio/neurodrive-k/
@@ -153,16 +165,6 @@ items:
     repo: "Real-time-Stock-Monitoring-System"
     url: /portfolio/real-time-stock-monitoring/
     lang: Java
-  - title: "Oracle: dangerous-link checker"
-    area: web
-    kind: repo
-    start: "2024-04"
-    end: "2024-12"
-    date_src: github
-    summary: "A Chrome extension that checks whether a link is dangerous."
-    repo: "oracle-project"
-    url: /portfolio/oracle-link-checker/
-    lang: JavaScript
   # ---------- Systems and algorithms
   - title: "WeApRous"
     area: systems

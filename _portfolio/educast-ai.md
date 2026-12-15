@@ -8,63 +8,75 @@ end: "2026-03"
 stack: [Python, LightGBM, XGBoost, CatBoost, scikit-learn, pandas]
 code: "https://github.com/khoadangnguyenn/EduCast-AI"
 card_summary: "Predicts student pass probability from lab-report logs with LightGBM, XGBoost and CatBoost, stacked and scored by AUPRC."
+teaser: /images/work/educast-ai/dashboard-folds.jpg
+teaser_alt: "Grouped bars of validation AUPRC for LightGBM, XGBoost, CatBoost and their blend across 7 folds"
+teaser_caption: "Validation AUPRC per fold stays between 0.89 and 0.96. The fold means are 0.941 for LightGBM, 0.934 for XGBoost, 0.947 for CatBoost and 0.940 for the blend."
 permalink: /portfolio/educast-ai/
 ---
 
-EduCast AI turns a log of lab submissions into one pass probability per student. Three gradient-boosting models are blended into one prediction, all in a single script. The metric is AUPRC, since the README calls the pass/fail labels imbalanced.
+I wrote EduCast AI, a gradient-boosting ensemble that predicts a student's pass probability from lab-report logs. One script blends LightGBM, XGBoost and CatBoost, reports AUPRC for each fold and writes predictions for 383 test students.
 
-The input is about 25,000 lab reports with start and completion times, grades and lab types. Only 893 students have a pass label, and the task is to score the 383 students in the test set. With so few labels, one model's validation score would be noisy.
+## From logs to one score
 
-## How it works
+About 25,000 lab reports become one row per student. Three depth-4 boosters train under stratified 7-fold cross-validation. Two blends are averaged: fixed weights of 0.35, 0.35 and 0.30, and a logistic-regression meta-learner (C=0.1).
 
-Each submission gets signals such as duration, time of day, weekend flags and rolling grade statistics. These roll up to one row per student. That row adds a grade trend (a fitted slope), momentum (the last three grades against the first three) and the longest improvement and decline streaks. It also holds the average grade and count per lab type.
+## Scores from the run
 
-LightGBM, XGBoost and CatBoost, all at depth 4, train under stratified 7-fold cross-validation. Each fold has early stopping and its own seed.
+Only 893 students have a pass label, and the labels are imbalanced. So I score with AUPRC, per fold and out of fold.
 
-The models are blended twice, once with fixed weights of 0.35, 0.35 and 0.30 and once with a logistic-regression meta-learner (C=0.1) trained on the out-of-fold predictions. The final score averages the two.
+```text
+==================================================
+OOF AUPRC: 0.92739
+Mean Fold AUPRC: 0.93965 ± 0.01593
+==================================================
+```
 
-## Results
+## Predictions for the test students
 
-The script runs end to end, prints the AUPRC of each fold and the out-of-fold AUPRC, and writes 383 predictions.
-
-Next steps: an LSTM over the submission sequence, feature selection and real-time prediction.
+<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="Histogram of predicted pass probability for 382 test students, mostly near 0.9, with a dashed line at the mean of 0.763" loading="lazy" /><figcaption><b>Most test students are predicted to pass with high confidence.</b> Among the 382 students with lab reports, a small tail sits between 0.3 and 0.7 and the mean is 0.763.</figcaption></figure>
 
 <!--lang:vi-->
 
-EduCast AI đọc nhật ký nộp bài thí nghiệm rồi tính cho mỗi sinh viên một xác suất qua môn. Toàn bộ nằm trong một script, trộn ba mô hình gradient boosting thành một dự đoán duy nhất. Thước đo là AUPRC, vì README ghi rằng nhãn qua/không qua môn bị mất cân bằng.
+Mình viết EduCast AI, một mô hình tổ hợp (ensemble) gradient boosting dự đoán xác suất qua môn của sinh viên từ nhật ký nộp báo cáo thí nghiệm. Một script duy nhất trộn LightGBM, XGBoost và CatBoost, báo cáo AUPRC của từng fold và ghi ra dự đoán cho 383 sinh viên trong tập test.
 
-Đầu vào là khoảng 25.000 báo cáo thí nghiệm, kèm thời điểm bắt đầu, thời điểm hoàn thành, điểm và loại bài thí nghiệm. Chỉ 893 sinh viên có nhãn qua môn, còn đề bài yêu cầu chấm điểm 383 sinh viên trong tập test. Nhãn ít như vậy thì điểm validation của một mô hình đơn lẻ sẽ nhiễu.
+## Từ nhật ký đến một điểm số
 
-## Cách hoạt động
+Khoảng 25.000 báo cáo thí nghiệm được gộp thành một dòng cho mỗi sinh viên. Ba mô hình boosting độ sâu 4 huấn luyện theo kiểm định chéo 7 phần phân tầng. Hai cách blend được lấy trung bình: trọng số cố định 0,35, 0,35 và 0,30, và một meta-learner hồi quy logistic (C=0.1).
 
-Từ mỗi lần nộp bài, script rút ra các tín hiệu như thời lượng làm bài, giờ trong ngày, cờ cuối tuần và các thống kê điểm theo cửa sổ trượt. Các tín hiệu này gộp lại thành một dòng cho mỗi sinh viên. Dòng đó có thêm xu hướng điểm (độ dốc của đường khớp với chuỗi điểm), đà tiến bộ (ba điểm gần nhất so với ba điểm đầu tiên), cùng chuỗi tăng điểm và chuỗi giảm điểm dài nhất. Nó cũng chứa điểm trung bình và số bài theo từng loại bài thí nghiệm.
+## Điểm số của lần chạy
 
-LightGBM, XGBoost và CatBoost, cả ba đều độ sâu 4, huấn luyện theo kiểm định chéo 7 phần phân tầng. Mỗi fold có early stopping và seed riêng.
+Chỉ 893 sinh viên có nhãn qua môn, và nhãn bị mất cân bằng. Nên mình chấm bằng AUPRC, theo từng fold và theo out-of-fold.
 
-Ba mô hình được trộn theo hai cách. Cách thứ nhất dùng trọng số cố định 0,35, 0,35 và 0,30. Cách thứ hai dùng một meta-learner hồi quy logistic (C=0.1) huấn luyện trên các dự đoán out-of-fold. Điểm cuối cùng là trung bình của hai cách.
+```text
+==================================================
+OOF AUPRC: 0.92739
+Mean Fold AUPRC: 0.93965 ± 0.01593
+==================================================
+```
 
-## Kết quả
+## Dự đoán cho sinh viên trong tập test
 
-Script chạy trọn từ đầu đến cuối, in AUPRC của từng fold và AUPRC out-of-fold, rồi ghi ra 383 dự đoán.
-
-Những việc định làm tiếp là dựng một LSTM trên chuỗi các lần nộp bài, chọn lọc đặc trưng, và dự đoán theo thời gian thực.
+<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="Histogram xác suất qua môn dự đoán cho 382 sinh viên trong tập test, phần lớn gần 0,9, có đường nét đứt ở giá trị trung bình 0,763" loading="lazy" /><figcaption><b>Phần lớn sinh viên test được dự đoán qua môn với độ tin cậy cao.</b> Trong 382 sinh viên có báo cáo thí nghiệm, một đuôi nhỏ nằm giữa 0,3 và 0,7, và giá trị trung bình là 0,763.</figcaption></figure>
 
 <!--lang:ja-->
 
-EduCast AIは、実験レポートの提出ログから、学生一人ひとりの合格確率を出すモデルです。3つの勾配ブースティングモデルをブレンドして1つの予測にまとめており、処理はすべて1本のスクリプトに収まっています。READMEで合否ラベルが不均衡だとされているため、評価指標にはAUPRCを使います。
+私はEduCast AIを書きました。実験レポートの提出ログから学生の合格確率を予測する、勾配ブースティングのアンサンブルです。1本のスクリプトでLightGBM、XGBoost、CatBoostをブレンドし、各foldのAUPRCを出力して、テストセットの383人分の予測を書き出します。
 
-入力は約25,000件の実験レポートで、開始時刻と完了時刻、成績、実験の種類が含まれます。合否ラベルが付いているのは893人だけで、テストセットの383人をスコアリングするのが課題です。ラベルがこれだけ少ないと、モデル1つの検証スコアはぶれやすくなります。
+## ログから1つのスコアへ
 
-## 仕組み
+約25,000件の実験レポートを、学生ごとに1行へ集約します。深さ4のブースティングモデル3つを、層化7分割交差検証で学習します。ブレンドは2通りで、0.35、0.35、0.30の固定重みと、ロジスティック回帰のメタ学習器（C=0.1）の平均を取ります。
 
-提出ごとに、所要時間、時間帯、週末フラグ、成績のローリング統計といったシグナルを作ります。これらを学生ごとに1行へ集約し、成績のトレンド（回帰で求めた傾き）、勢い（直近3回と最初の3回の成績の比較）、成績が上がり続けた最長回数と下がり続けた最長回数を加えます。実験の種類ごとの平均成績と提出数も、この行に持たせます。
+## 実行結果のスコア
 
-LightGBM、XGBoost、CatBoostはいずれも深さ4で、層化7分割交差検証で学習します。各foldでアーリーストッピングを使い、シードもfoldごとに変えています。
+合否ラベルが付いているのは893人だけで、ラベルは不均衡です。そのため、foldごととout-of-foldのAUPRCで評価します。
 
-ブレンドは2通り行います。1つは0.35、0.35、0.30の固定重み、もう1つはout-of-fold予測で学習したロジスティック回帰のメタ学習器（C=0.1）です。最終スコアは、この2つの平均です。
+```text
+==================================================
+OOF AUPRC: 0.92739
+Mean Fold AUPRC: 0.93965 ± 0.01593
+==================================================
+```
 
-## 結果
+## テスト学生の予測
 
-スクリプトは最初から最後まで通して動き、各foldのAUPRCとout-of-foldのAUPRCを出力したうえで、383件の予測を書き出します。
-
-今後は、提出の系列を扱うLSTM、特徴量選択、リアルタイム予測に取り組む予定です。
+<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="テスト学生382人の予測合格確率のヒストグラム。大半は0.9付近で、平均0.763に破線が引かれている" loading="lazy" /><figcaption><b>テスト学生の大半は、高い確信度で合格と予測されています。</b> 実験レポートのある382人のうち、少数が0.3から0.7の間に分布し、平均は0.763です。</figcaption></figure>

@@ -3,10 +3,10 @@ title: "Started VinBEVFusion with VinFast"
 date: 2026-01-01
 month_only: true
 summary: "I became technical lead of a five-person team building bird's-eye-view maps from VinFast driving data."
-thumb: /images/fig_heading.jpg
+thumb: /images/work/vinbev.jpg
 images:
-  - src: /images/fig_heading.jpg
-    alt: "The same drive with yaw from the direction of motion (left) and from the inertial heading (right)"
+  - src: /images/vinbev/evidence.jpg
+    alt: "Three blurred front camera views above the label map and the predicted map for one validation frame"
 ---
 In January 2026 I started [VinBEVFusion](/portfolio/vinbevfusion/), a project between the URA group at VNPT Lab and VinFast. I was the technical lead of a team of five.
 

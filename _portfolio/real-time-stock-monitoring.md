@@ -9,53 +9,92 @@ stack: [Java, Maven, org.json]
 code: "https://github.com/khoadangnguyenn/Real-time-Stock-Monitoring-System"
 card_summary: "A Java service that pulls stock prices from HOSE and HNX adapters and pushes them to alert, real-time and ticker views."
 permalink: /portfolio/real-time-stock-monitoring/
+teaser: /images/work/real-time-stock-monitoring/dashboard.jpg
+teaser_video: /images/work/real-time-stock-monitoring/dashboard.mp4   # 2026-12-15 demo UI (PR #1), Java SSE feed, simulated prices
+teaser_alt: "The web dashboard: a live price chart, alert list and one card per stock code, marked simulated HOSE / HNX feed"
+teaser_caption: "The web dashboard I added streams every price, alert and ticker line from the Java monitor. The feed is simulated."
 ---
+I built a Java 8 and Maven service that polls two exchange feeds, HOSE and HNX, and turns their formats into one price type. It pushes prices to alert, live and ticker views. The demo runs on simulated feeds.
 
-This small Java 8 and Maven service is built around design patterns. It polls two exchange feeds, HOSE and HNX, converts their different formats into one price type, and pushes every price to the viewers registered for that stock. The feeds are simulated, so it shows the architecture, not live market data.
+## What the monitor prints
 
-The two Vietnamese exchanges return prices in their own shapes, yet an alert, a live price line and a periodic summary all want the same stream. The code keeps sources and consumers independent, so adding one touches little else.
+Three viewers watch each price. The alert fires when the price crosses a high or low threshold, and only on the crossing. The real-time view logs a price when it changes. The ticker prints open, high, low, close, volume and average every 10 seconds.
 
-Two patterns carry the design.
+Console of the running monitor for VIC:
 
-- Adapter: one adapter per exchange turns that exchange's data into the common price type behind a shared fetcher interface.
-- Observer: a singleton feeder holds the stocks and the viewers of each stock code. It rejects a second viewer of the same kind per code and notifies the rest on each new price.
+```text
+[ALERT] VIC price changed significantly to $61250.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61250.00 | Open: 61250.00 | Close: 61250.00 | Volume:    12000 | Avg Price: 61250.00 | Timestamp: 2024-03-25 18:00:00
+[REALTIME] Realtime Price Update: VIC is now $61000.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61000.00 | Open: 61250.00 | Close: 61000.00 | Volume:    10500 | Avg Price: 61125.00 | Timestamp: 2024-03-25 17:00:00
+[REALTIME] Realtime Price Update: VIC is now $61250.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61000.00 | Open: 61250.00 | Close: 61250.00 | Volume:    12000 | Avg Price: 61166.67 | Timestamp: 2024-03-25 18:00:00
+```
 
-There are three viewers. The alert fires when the price crosses a high or low threshold, and only on the crossing, not on every tick. The real-time view logs a price when it changes. The ticker prints open, high, low, close, volume and average every 10 seconds. A fetch manager runs all fetchers once a minute.
+## The alert thresholds
 
-The demo watches Vingroup (VIC) with a high and a low alert threshold. It fetches four HOSE and three HNX codes on a schedule.
+The demo watches Vingroup (VIC) with a high and a low alert threshold. A fetch manager runs all fetchers once a minute, for four HOSE and three HNX codes.
 
-Sample prices in a JSON file drive the feeds. Real-time use needs real exchange clients behind the same fetcher interface.
+<figure><img src="{{ site.baseurl }}/images/work/real-time-stock-monitoring/dashboard-cards.jpg" alt="Stock cards with price, change, session high and low, and alert thresholds, above the ticker lines" loading="lazy" /><figcaption><b>Every code gets a live card, and VIC shows its alert band of 55,000 to 60,000.</b> The ticker lines below come from the same run.</figcaption></figure>
+
+## How it is built
+
+One adapter per exchange turns its data into the common price type behind a shared fetcher interface. A singleton feeder keeps the viewers of each stock code, rejects a second viewer of the same kind per code and notifies the rest on each new price.
 
 <!--lang:vi-->
 
-Đây là một dịch vụ nhỏ viết bằng Java 8 và Maven, dựng quanh các mẫu thiết kế (design pattern). Dịch vụ định kỳ lấy giá từ hai nguồn dữ liệu của sàn HOSE và HNX, đưa hai định dạng khác nhau về một kiểu giá chung, rồi đẩy từng mức giá tới các màn hình đã đăng ký theo dõi mã cổ phiếu đó. Các nguồn giá đều là giả lập, nên dự án minh hoạ kiến trúc, không chạy trên dữ liệu thị trường thật.
+Mình viết một dịch vụ bằng Java 8 và Maven, định kỳ lấy giá từ hai nguồn dữ liệu của sàn HOSE và HNX, rồi đưa hai định dạng khác nhau về một kiểu giá chung. Dịch vụ đẩy giá tới các màn hình cảnh báo, giá trực tiếp và bảng giá chạy. Bản demo chạy trên các nguồn giá giả lập.
 
-Hai sàn ở Việt Nam trả giá theo định dạng riêng của mình, trong khi cảnh báo, dòng giá trực tiếp và bản tổng hợp định kỳ đều cần cùng một luồng giá. Code giữ nguồn dữ liệu và bên dùng dữ liệu độc lập với nhau, nên thêm một nguồn hay một bên dùng chỉ phải sửa rất ít chỗ khác.
+## Màn hình in ra gì
 
-Thiết kế dựa trên hai mẫu.
+Ba loại màn hình theo dõi mỗi mức giá. Cảnh báo bật khi giá vượt ngưỡng trên hoặc ngưỡng dưới, và chỉ bật đúng lúc vượt. Màn hình thời gian thực ghi log khi giá đổi. Bảng giá chạy (ticker) in giá mở cửa, cao nhất, thấp nhất, đóng cửa, khối lượng và giá trung bình sau mỗi 10 giây.
 
-- Adapter: mỗi sàn có một adapter chuyển dữ liệu của sàn đó về kiểu giá chung, đặt sau một interface fetcher dùng chung.
-- Observer: một feeder dạng singleton giữ danh sách cổ phiếu và các màn hình theo dõi từng mã. Feeder từ chối màn hình thứ hai cùng loại trên một mã, và báo cho các màn hình còn lại mỗi khi có giá mới.
+Console của monitor đang chạy cho mã VIC:
 
-Có ba loại màn hình. Cảnh báo bật khi giá vượt ngưỡng trên hoặc ngưỡng dưới, và chỉ bật đúng lúc giá vượt qua ngưỡng, không bật lại ở mỗi tick. Màn hình thời gian thực ghi log mỗi khi giá đổi. Bảng giá chạy (ticker) in giá mở cửa, cao nhất, thấp nhất, đóng cửa, khối lượng và giá trung bình sau mỗi 10 giây. Một fetch manager chạy tất cả fetcher mỗi phút một lần.
+```text
+[ALERT] VIC price changed significantly to $61250.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61250.00 | Open: 61250.00 | Close: 61250.00 | Volume:    12000 | Avg Price: 61250.00 | Timestamp: 2024-03-25 18:00:00
+[REALTIME] Realtime Price Update: VIC is now $61000.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61000.00 | Open: 61250.00 | Close: 61000.00 | Volume:    10500 | Avg Price: 61125.00 | Timestamp: 2024-03-25 17:00:00
+[REALTIME] Realtime Price Update: VIC is now $61250.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61000.00 | Open: 61250.00 | Close: 61250.00 | Volume:    12000 | Avg Price: 61166.67 | Timestamp: 2024-03-25 18:00:00
+```
 
-Bản demo theo dõi Vingroup (VIC) với một ngưỡng cảnh báo trên và một ngưỡng cảnh báo dưới. Demo lấy giá của bốn mã trên HOSE và ba mã trên HNX theo lịch định sẵn.
+## Ngưỡng cảnh báo
 
-Các nguồn giá chạy bằng giá mẫu lấy từ một file JSON. Muốn dùng thời gian thực thật thì cần client thật của từng sàn, đặt sau cùng interface fetcher.
+Bản demo theo dõi Vingroup (VIC) với một ngưỡng cảnh báo trên và một ngưỡng dưới. Fetch manager chạy tất cả fetcher mỗi phút một lần, cho bốn mã HOSE và ba mã HNX.
+
+<figure><img src="{{ site.baseurl }}/images/work/real-time-stock-monitoring/dashboard-cards.jpg" alt="Các thẻ cổ phiếu với giá, mức thay đổi, giá cao và thấp trong phiên, ngưỡng cảnh báo, phía trên các dòng ticker" loading="lazy" /><figcaption><b>Mỗi mã có một thẻ cập nhật trực tiếp, và thẻ VIC hiện vùng cảnh báo từ 55.000 đến 60.000.</b> Các dòng ticker bên dưới lấy từ cùng lần chạy.</figcaption></figure>
+
+## Cách xây
+
+Mỗi sàn có một adapter chuyển dữ liệu về kiểu giá chung, đặt sau một interface fetcher dùng chung. Một feeder dạng singleton giữ các màn hình theo dõi của từng mã, từ chối màn hình thứ hai cùng loại trên một mã và báo cho các màn hình còn lại mỗi khi có giá mới.
 
 <!--lang:ja-->
 
-Java 8とMavenで作った小さなサービスで、デザインパターンを軸に設計しています。HOSEとHNXという2つの取引所のフィードを定期的に取得し、形式の違うデータを1つの価格型にそろえ、その銘柄に登録されたビューアーにすべての価格を配信します。フィードはシミュレーションなので、このサービスで示せるのはアーキテクチャで、実際の市場データは扱っていません。
+私はJava 8とMavenで、HOSEとHNXという2つの取引所のフィードを定期的に取得し、形式の違うデータを1つの価格型にそろえるサービスを作りました。価格はアラート、リアルタイム表示、ティッカーのビューに配信します。デモはシミュレーションのフィードで動きます。
 
-ベトナムの2つの取引所は、それぞれ独自の形式で価格を返します。一方で、アラート、リアルタイムの価格表示、定期的なサマリーはどれも同じ価格の流れを必要とします。コードはデータの取得元と利用側を切り離しているので、どちらかを追加してもほかへの影響はわずかです。
+## モニターの出力
 
-設計の中心は2つのパターンです。
+ビューアーは3つあり、すべての価格を見ています。アラートは価格が上限か下限のしきい値をまたいだときだけ発火します。リアルタイム表示は価格が変わったときにログに出力します。ティッカーは10秒ごとに始値、高値、安値、終値、出来高、平均を表示します。
 
-- Adapter：取引所ごとにアダプタを1つ用意し、その取引所のデータを共通の価格型に変換します。アダプタは共通のフェッチャーインターフェースの背後に置いています。
-- Observer：シングルトンのフィーダーが、銘柄と銘柄コードごとのビューアーを管理します。同じコードに同じ種類のビューアーが2つ目に登録されようとすると拒否し、新しい価格が届くたびに残りのビューアーに通知します。
+VICを監視中のモニターのコンソール出力です。
 
-ビューアーは3つあります。アラートは価格が上限か下限のしきい値をまたいだときに発火します。発火するのはまたいだ瞬間だけで、ティックごとではありません。リアルタイム表示は、価格が変わったときにログに出力します。ティッカーは10秒ごとに始値、高値、安値、終値、出来高、平均を表示します。フェッチマネージャーは1分に1回、すべてのフェッチャーを実行します。
+```text
+[ALERT] VIC price changed significantly to $61250.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61250.00 | Open: 61250.00 | Close: 61250.00 | Volume:    12000 | Avg Price: 61250.00 | Timestamp: 2024-03-25 18:00:00
+[REALTIME] Realtime Price Update: VIC is now $61000.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61000.00 | Open: 61250.00 | Close: 61000.00 | Volume:    10500 | Avg Price: 61125.00 | Timestamp: 2024-03-25 17:00:00
+[REALTIME] Realtime Price Update: VIC is now $61250.0
+[TICKER] Stock: VIC   | High: 61250.00 | Low: 61000.00 | Open: 61250.00 | Close: 61250.00 | Volume:    12000 | Avg Price: 61166.67 | Timestamp: 2024-03-25 18:00:00
+```
 
-デモではVingroup（VIC）を監視し、アラートのしきい値を上限と下限に1つずつ設定しています。HOSEの4銘柄とHNXの3銘柄を、スケジュールに沿って取得します。
+## アラートのしきい値
 
-フィードはJSONファイルのサンプル価格で動いています。リアルタイムで使うには、同じフェッチャーインターフェースの背後に実際の取引所クライアントが必要です。
+デモではVingroup（VIC）を監視し、アラートのしきい値を上限と下限に1つずつ設定しています。フェッチマネージャーは1分に1回、HOSEの4銘柄とHNXの3銘柄ですべてのフェッチャーを実行します。
+
+<figure><img src="{{ site.baseurl }}/images/work/real-time-stock-monitoring/dashboard-cards.jpg" alt="価格、変動、セッションの高値・安値、アラートしきい値を示す銘柄カードと、その下のティッカー行" loading="lazy" /><figcaption><b>銘柄ごとにライブ更新のカードがあり、VICには55,000〜60,000のアラート帯が表示されます。</b>下のティッカー行は同じ実行のものです。</figcaption></figure>
+
+## 構成
+
+取引所ごとにアダプタが1つあり、共通のフェッチャーインターフェースの背後でデータを共通の価格型に変換します。シングルトンのフィーダーが銘柄コードごとのビューアーを管理し、同じコードに同じ種類のビューアーが2つ目に登録されようとすると拒否して、新しい価格が届くたびに残りに通知します。

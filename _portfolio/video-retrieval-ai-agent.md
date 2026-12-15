@@ -9,38 +9,60 @@ context: "AI Challenge 2025"
 stack: [Python, FastAPI, CLIP, FAISS, React, TypeScript, Vite, Tailwind, Docker]
 code: "https://github.com/khoadangnguyenn/Video-Retrieval-AI-Agent"
 card_summary: "Text-to-frame video search for Vietnamese content: CLIP embeddings, FAISS index, OCR-aware filtering, FastAPI backend and React frontend."
+teaser: /images/work/video-retrieval-ai-agent/search-en-rabbit.jpg
+teaser_alt: "The React search UI showing ten frames returned for the query a rabbit under a tree, each with frame number, score and timestamp"
+teaser_caption: "The React search UI returns the top 10 matches for a text query in 0.03 s. These screens use a demo index built from Big Buck Bunny."
 permalink: /portfolio/video-retrieval-ai-agent/
 ---
-Finding one moment in hours of video by typing a description is slow without an index. The content is mostly Vietnamese, with on-screen text such as news tickers, and Vietnamese queries often arrive without diacritics. The system has to match all of that.
 
-Frames and detected objects are embedded with CLIP ViT-B/32 (512-d, OpenAI weights) and stored in FAISS indexes that can be searched by text or by image. A later version dropped the speech, OCR and scene signals from the embedding to reduce noise.
+I built a Vietnamese-first video search system for AI Challenge 2025. You type a description, and it finds the matching frame in hours of video through CLIP embeddings and a FAISS index, behind a FastAPI and React app.
 
-Queries about on-screen text get their own path. It detects words like "ticker" and "subtitle", filters on OCR text first, strips Vietnamese diacritics so unaccented queries match, and falls back to semantic search. An optional LLM step expands the keywords.
+## From a query to a frame
 
-A FastAPI backend serves text, image and audio search, plus ingest and health checks. The React frontend shows results, and each one opens the source YouTube video at the matching frame.
+CLIP ViT-B/32 (512-d) embeds frames and objects into FAISS indexes for text or image search. Queries about on-screen text, such as tickers, take an OCR-filtering path. Each result opens its source YouTube video at the matching frame.
 
-The public repo is a snapshot of the competition code. The indexed data is not included, so it does not run on its own.
+<figure><img src="{{ site.baseurl }}/images/work/video-retrieval-ai-agent/search-en-butterfly.jpg" alt="Search page showing ten frames returned for the query a butterfly, each with frame number, score and timestamp" loading="lazy" /><figcaption><b>A short query finds the butterfly frames.</b> The top three scores are 0.2958, 0.2856 and 0.2731.</figcaption></figure>
+
+## Four queries in the live interface
+
+I typed four queries into the real UI and recorded the run.
+
+<figure><video controls muted loop playsinline preload="metadata" src="{{ site.baseurl }}/images/work/video-retrieval-ai-agent/query-demo.mp4"></video><figcaption><b>Four queries typed into the real UI, in 9.5 seconds.</b> Each result shows its frame, score and timestamp.</figcaption></figure>
+
+<p class="pj-credit">Demo frames: Big Buck Bunny, © Blender Foundation, www.bigbuckbunny.org, CC BY 3.0.</p>
 
 <!--lang:vi-->
 
-Không có chỉ mục thì muốn tìm một khoảnh khắc trong hàng giờ video bằng câu mô tả sẽ chậm. Nội dung phần lớn là tiếng Việt, kèm chữ hiện trên màn hình như dòng tin chạy (ticker) của bản tin. Người dùng cũng hay gõ câu truy vấn tiếng Việt không dấu. Hệ thống phải khớp được tất cả những thứ đó.
+Mình làm một hệ thống tìm kiếm video ưu tiên tiếng Việt cho AI Challenge 2025. Gõ một câu mô tả, hệ thống tìm ra khung hình khớp trong hàng giờ video, qua embedding CLIP và chỉ mục FAISS, đằng sau một app FastAPI và React.
 
-Hệ thống dùng CLIP ViT-B/32 (vector 512 chiều, trọng số của OpenAI) để tạo embedding cho khung hình và cho các vật thể phát hiện được, rồi lưu vào các chỉ mục FAISS. Có thể tìm trên các chỉ mục này bằng văn bản hoặc bằng ảnh. Một phiên bản sau bỏ tín hiệu giọng nói, OCR và cảnh ra khỏi embedding để giảm nhiễu.
+## Từ câu truy vấn đến khung hình
 
-Câu truy vấn hỏi về chữ trên màn hình đi theo một nhánh riêng. Nhánh này nhận ra các từ như "ticker" hay "subtitle", lọc theo văn bản OCR trước, và bỏ dấu tiếng Việt để câu gõ không dấu vẫn khớp. Tìm kiếm ngữ nghĩa là phương án dự phòng. Nếu muốn, có thể bật thêm một bước LLM để mở rộng từ khóa.
+CLIP ViT-B/32 (512 chiều) tạo embedding cho khung hình và vật thể, lưu vào các chỉ mục FAISS để tìm bằng văn bản hoặc bằng ảnh. Câu hỏi về chữ trên màn hình, như dòng ticker, đi theo nhánh lọc OCR. Mỗi kết quả mở video YouTube gốc tại đúng khung hình khớp.
 
-Backend FastAPI phục vụ tìm kiếm bằng văn bản, hình ảnh và âm thanh, cùng các endpoint nạp dữ liệu (ingest) và kiểm tra tình trạng (health check). Frontend React hiển thị kết quả. Bấm vào kết quả nào thì video YouTube gốc mở ra đúng tại khung hình khớp.
+<figure><img src="{{ site.baseurl }}/images/work/video-retrieval-ai-agent/search-en-butterfly.jpg" alt="Trang tìm kiếm hiển thị mười khung hình trả về cho truy vấn a butterfly, mỗi khung có số thứ tự, điểm và mốc thời gian" loading="lazy" /><figcaption><b>Một truy vấn ngắn tìm ra các khung hình có con bướm.</b> Ba điểm cao nhất là 0,2958, 0,2856 và 0,2731.</figcaption></figure>
 
-Repo công khai là bản chụp mã nguồn dùng trong cuộc thi. Repo không kèm dữ liệu đã lập chỉ mục, nên không tự chạy được.
+## Bốn truy vấn trong giao diện thật
+
+Mình gõ bốn truy vấn vào giao diện thật và quay lại.
+
+<figure><video controls muted loop playsinline preload="metadata" src="{{ site.baseurl }}/images/work/video-retrieval-ai-agent/query-demo.mp4"></video><figcaption><b>Bốn truy vấn gõ trực tiếp vào giao diện thật, dài 9,5 giây.</b> Mỗi kết quả hiện khung hình, điểm và mốc thời gian.</figcaption></figure>
+
+<p class="pj-credit">Khung hình demo: Big Buck Bunny, © Blender Foundation, www.bigbuckbunny.org, CC BY 3.0.</p>
 
 <!--lang:ja-->
 
-説明文を入力して何時間分もの動画から一場面を探すのは、インデックスがなければ時間がかかります。コンテンツは主にベトナム語で、ニュースのテロップのような画面上の文字も含まれます。しかもベトナム語の検索クエリは、声調記号などの補助記号を付けずに入力されることがよくあります。システムはこれらすべてに対応する必要があります。
+私はAI Challenge 2025向けに、ベトナム語を第一に考えた動画検索システムを作りました。説明文を入力すると、CLIPの埋め込みとFAISSインデックスを通じて、何時間分もの動画から一致するフレームを探し出します。FastAPIとReactのアプリとして動きます。
 
-フレームと検出した物体は、CLIP ViT-B/32（512次元、OpenAIの重み）で埋め込みに変換し、FAISSインデックスに保存します。検索はテキストでも画像でもできます。後のバージョンでは、ノイズを減らすために、音声・OCR・シーンの情報を埋め込みから外しました。
+## クエリからフレームへ
 
-画面上の文字についてのクエリは、専用の経路で処理します。「ticker」や「subtitle」といった語を検出すると、まずOCRテキストで絞り込みます。このときベトナム語の補助記号を取り除くので、記号なしのクエリでも一致します。うまくいかない場合は意味検索にフォールバックします。オプションで、LLMによるキーワード拡張も使えます。
+CLIP ViT-B/32（512次元）でフレームと物体を埋め込みに変換し、FAISSインデックスに保存して、テキストでも画像でも検索できます。画面上の文字に関するクエリ（テロップなど）は、OCRで絞り込む経路を通ります。各結果からは、元のYouTube動画を該当フレームの位置で開けます。
 
-FastAPIのバックエンドは、テキスト・画像・音声による検索に加えて、データ取り込み（ingest）とヘルスチェックのエンドポイントも提供します。Reactのフロントエンドには検索結果が並び、各結果からは元のYouTube動画を該当フレームの位置で開けます。
+<figure><img src="{{ site.baseurl }}/images/work/video-retrieval-ai-agent/search-en-butterfly.jpg" alt="クエリ a butterfly で返された10フレームの検索ページ。各フレームにフレーム番号、スコア、時刻が表示されている" loading="lazy" /><figcaption><b>短いクエリで、蝶が映るフレームが見つかります。</b> 上位3件のスコアは0.2958、0.2856、0.2731です。</figcaption></figure>
 
-公開リポジトリは、大会で使ったコードのスナップショットです。インデックス済みのデータは含まれていないため、リポジトリ単体では動きません。
+## 実際の画面での4つのクエリ
+
+実際のUIに4つのクエリを入力し、その様子を録画しました。
+
+<figure><video controls muted loop playsinline preload="metadata" src="{{ site.baseurl }}/images/work/video-retrieval-ai-agent/query-demo.mp4"></video><figcaption><b>実際のUIに4つのクエリを入力した9.5秒の録画です。</b> 各結果にフレーム、スコア、時刻が表示されます。</figcaption></figure>
+
+<p class="pj-credit">デモ用フレーム: Big Buck Bunny, © Blender Foundation, www.bigbuckbunny.org, CC BY 3.0.</p>

@@ -19,57 +19,66 @@ card_summary: "Redone feature analysis for D-LAPA depth injection: Ridge probes,
 card_result: "RGB R² 0.454 to 0.520 with depth features"
 permalink: /portfolio/d-lapa-feature-analysis/
 ---
-This is a rerun of the feature analysis behind the D-LAPA paper. It asks whether adding depth features helps a probe on LIBERO-10 frames. The earlier appendix used a finetuned-LAPA reference. The cache provided for the rerun matched the pre-VQ LAPA-LAQ scale, so the analysis was redone and its claims rewritten.
+I redid the feature analysis for the D-LAPA depth-injection paper. Adding Model 2 or Model 6.1 depth features lifts a Ridge probe's R² on LIBERO-10 frames from 0.454 to 0.520. I also rewrote the claims.
 
-The script streams 138,090 consecutive frame pairs, split by video into 400 for training and 100 for testing, with seed 42. It runs four checks:
+## Probe scores
 
-- Ridge probes that predict translation magnitude from RGB, from depth, and from RGB plus each of seven model variants.
-- Alignment of each model's depth feature to the ground-truth one, by MSE and cosine.
-- Token and sequence accuracy of the predicted depth indices.
-- UMAP of 3,000 held-out pairs, scored with Moran's I.
+Ridge probes predict translation magnitude from RGB and from RGB plus each of seven model variants. The data is 138,090 frame pairs, split by video into 400 for training and 100 for testing (seed 42).
 
-## Results
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/repo-ridge-r2-probe-bars.jpg" alt="Bar chart of held-out Ridge R² on LIBERO-10: RGB alone, RGB plus ground-truth depth and RGB plus each of the Model 1 to 7.1 features" loading="lazy" /><figcaption><b>Model 2 or Model 6.1 features lift R² from 0.454 to 0.520, a gain of 0.066.</b> RGB plus ground-truth depth gives 0.478, and Model 3, an RGB-only control, gains just 0.003.</figcaption></figure>
 
-RGB alone reaches R² 0.454. Adding Model 2 or Model 6.1 features raises it to 0.520, while ground-truth depth gives only 0.478. Model 3, an RGB-only control, gains just 0.003, so extra capacity alone does not explain the lift.
+## Depth alignment
 
-Alignment points the other way. Only Model 7.1 tracks the teacher depth feature (cosine 0.806, MSE 0.025). Models 2 and 6.1 have cosine near zero (0.023 and -0.003) yet give the largest gain. Model 4 has the smoothest UMAP (Moran's I 0.472) but a probe R² of only 0.481.
+Alignment points the other way. Only Model 7.1 tracks the teacher depth feature, with cosine 0.806 and MSE 0.025. Models 2 and 6.1 have cosine near zero (0.023 and -0.003) yet give the largest gain.
 
-The report calls the gain modest and asks for a downstream policy evaluation. All results come from one split with one seed.
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/chart-depth-cosine-alignment.jpg" alt="Bar chart of mean cosine to the ground-truth depth feature for Models 1 to 7.1, with Model 7.1 far above the rest" loading="lazy" /><figcaption><b>Only Model 7.1 reproduces the ground-truth depth feature.</b></figcaption></figure>
+
+## UMAP smoothness
+
+A UMAP of 3,000 held-out pairs is scored with Moran's I. Model 4 has the smoothest map (0.472) and a probe R² of 0.481.
+
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/chart-moran-vs-r2.jpg" alt="Scatter plot of probe R² against Moran's I on UMAP for RGB and Models 1 to 7.1" loading="lazy" /><figcaption><b>Smoother UMAP structure goes with higher R².</b> Model 4 is the smoothest, with a modest R².</figcaption></figure>
 
 <!--lang:vi-->
 
-Đây là bản chạy lại phần phân tích đặc trưng làm nền cho bài báo D-LAPA. Câu hỏi đặt ra là thêm đặc trưng độ sâu có giúp probe làm tốt hơn trên khung hình của LIBERO-10 hay không. Phụ lục trước đó lấy LAPA đã finetune làm mốc tham chiếu. Còn cache dùng cho lần chạy lại thì khớp với thang giá trị của LAPA-LAQ trước bước VQ, nên phân tích phải làm lại và các nhận định phải viết lại.
+Mình làm lại phần phân tích đặc trưng cho bài báo D-LAPA về depth injection. Thêm đặc trưng độ sâu của Model 2 hoặc Model 6.1 đưa R² của Ridge probe trên khung hình LIBERO-10 từ 0,454 lên 0,520. Mình cũng viết lại các nhận định.
 
-Script đọc dần (stream) 138.090 cặp khung hình liên tiếp, chia theo video thành 400 để huấn luyện và 100 để kiểm tra, với seed 42. Script chạy bốn phép kiểm tra:
+## Điểm của probe
 
-- Ridge probe dự đoán độ lớn chuyển động tịnh tiến từ RGB, từ độ sâu, và từ RGB ghép với đặc trưng của từng biến thể trong bảy biến thể mô hình.
-- Độ khớp giữa đặc trưng độ sâu của từng mô hình và đặc trưng độ sâu thật (ground truth), đo bằng MSE và cosine.
-- Độ chính xác theo token và theo chuỗi của các chỉ số độ sâu mà mô hình dự đoán.
-- UMAP của 3.000 cặp thuộc phần dữ liệu giữ lại (held-out), chấm bằng Moran's I.
+Ridge probe dự đoán độ lớn chuyển động tịnh tiến từ RGB và từ RGB ghép với đặc trưng của từng biến thể trong bảy biến thể mô hình. Dữ liệu là 138.090 cặp khung hình, chia theo video thành 400 để huấn luyện và 100 để kiểm tra (seed 42).
 
-## Kết quả
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/repo-ridge-r2-probe-bars.jpg" alt="Biểu đồ cột R² của Ridge trên tập giữ lại LIBERO-10: chỉ RGB, RGB cộng độ sâu thật và RGB cộng đặc trưng của từng Model từ 1 đến 7.1" loading="lazy" /><figcaption><b>Đặc trưng của Model 2 hoặc Model 6.1 đưa R² từ 0,454 lên 0,520, tăng 0,066.</b> RGB cộng độ sâu thật đạt 0,478, còn Model 3, bản đối chứng chỉ dùng RGB, chỉ tăng 0,003.</figcaption></figure>
 
-Chỉ dùng RGB, R² đạt 0,454. Thêm đặc trưng của Model 2 hoặc Model 6.1 thì R² lên 0,520, còn thêm độ sâu thật chỉ được 0,478. Model 3 là bản đối chứng chỉ dùng RGB và chỉ tăng 0,003, nên riêng việc mô hình lớn hơn không giải thích được mức tăng này.
+## Độ khớp độ sâu
 
-Phép đo độ khớp cho kết quả ngược lại. Chỉ Model 7.1 bám theo đặc trưng độ sâu của teacher (cosine 0,806, MSE 0,025). Model 2 và Model 6.1 có cosine gần bằng 0 (0,023 và -0,003) nhưng lại cho mức tăng lớn nhất. Model 4 có UMAP mượt nhất (Moran's I 0,472) nhưng R² của probe chỉ đạt 0,481.
+Phép đo độ khớp cho kết quả ngược lại. Chỉ Model 7.1 bám theo đặc trưng độ sâu của teacher, với cosine 0,806 và MSE 0,025. Model 2 và Model 6.1 có cosine gần bằng 0 (0,023 và -0,003) nhưng lại cho mức tăng lớn nhất.
 
-Báo cáo nhận định mức tăng này không lớn và đề nghị đánh giá thêm policy trên tác vụ downstream. Mọi kết quả đều đến từ một lần chia dữ liệu với một seed.
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/chart-depth-cosine-alignment.jpg" alt="Biểu đồ cột cosine trung bình so với đặc trưng độ sâu thật của Model 1 đến 7.1, Model 7.1 cao hơn hẳn các mô hình còn lại" loading="lazy" /><figcaption><b>Chỉ Model 7.1 tái tạo được đặc trưng độ sâu thật.</b></figcaption></figure>
+
+## Độ mượt của UMAP
+
+UMAP của 3.000 cặp giữ lại được chấm bằng Moran's I. Model 4 có bản đồ mượt nhất (0,472) và R² của probe là 0,481.
+
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/chart-moran-vs-r2.jpg" alt="Biểu đồ phân tán R² của probe theo Moran's I trên UMAP cho RGB và Model 1 đến 7.1" loading="lazy" /><figcaption><b>Cấu trúc UMAP càng mượt thì R² càng cao.</b> Model 4 mượt nhất nhưng R² ở mức vừa phải.</figcaption></figure>
 
 <!--lang:ja-->
 
-D-LAPA論文のもとになった特徴量分析をやり直したものです。LIBERO-10のフレームで、深度特徴を加えるとプローブの性能が上がるのかを調べます。以前の付録では、ファインチューニング済みのLAPAを基準にしていました。ところが再実行用に用意されたキャッシュはVQ前のLAPA-LAQのスケールに合っていたため、分析をやり直し、主張も書き直しました。
+私はD-LAPAの深度注入論文のために、特徴量分析をやり直しました。Model 2かModel 6.1の深度特徴を加えると、LIBERO-10のフレームに対するRidgeプローブのR²は0.454から0.520に上がります。主張も書き直しました。
 
-スクリプトは連続する138,090組のフレームペアをストリーミングで読み込み、動画単位で学習用400、テスト用100に分けます（シードは42）。確認するのは次の4点です。
+## プローブのスコア
 
-- 並進量の大きさを予測するRidgeプローブ。入力はRGBのみ、深度のみ、RGBと7つのモデルバリアントそれぞれの特徴の組み合わせです。
-- 各モデルの深度特徴と正解の深度特徴との整合。MSEとコサイン類似度で測ります。
-- 予測した深度インデックスのトークン単位と系列単位の精度。
-- ホールドアウトした3,000ペアのUMAPと、そのMoran's Iによるスコア。
+Ridgeプローブは、RGBのみ、およびRGBと7つのモデルバリアントそれぞれの特徴を組み合わせた入力から、並進量の大きさを予測します。データは138,090組のフレームペアで、動画単位で学習用400、テスト用100に分けています（シード42）。
 
-## 結果
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/repo-ridge-r2-probe-bars.jpg" alt="LIBERO-10のホールドアウトでのRidge R²の棒グラフ。RGBのみ、RGBと正解の深度、RGBとModel 1から7.1までの各特徴" loading="lazy" /><figcaption><b>Model 2かModel 6.1の特徴で、R²は0.454から0.520に上がり、向上幅は0.066です。</b>RGBと正解の深度では0.478で、RGBのみの対照であるModel 3は0.003しか上がりません。</figcaption></figure>
 
-RGBのみではR²は0.454です。Model 2かModel 6.1の特徴を加えると0.520まで上がりますが、正解の深度を加えても0.478にとどまります。RGBのみの対照であるModel 3は0.003しか上がらないので、モデルの容量が増えたことだけでは向上を説明できません。
+## 深度の整合
 
-整合の結果は逆の傾向を示しています。教師の深度特徴に追従しているのはModel 7.1だけです（コサイン類似度0.806、MSE 0.025）。Model 2とModel 6.1はコサイン類似度がほぼゼロ（0.023と-0.003）なのに、向上幅は最も大きくなっています。Model 4はUMAPが最も滑らか（Moran's I 0.472）ですが、プローブのR²は0.481にとどまります。
+整合の結果は逆の傾向を示しています。教師の深度特徴に追従しているのはModel 7.1だけで、コサイン類似度は0.806、MSEは0.025です。Model 2とModel 6.1はコサイン類似度がほぼゼロ（0.023と-0.003）なのに、向上幅は最も大きくなっています。
 
-レポートではこの向上を小幅なものとし、下流タスクでのポリシー評価が必要だとしています。結果はすべて、1つのシードによる1回の分割から得たものです。
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/chart-depth-cosine-alignment.jpg" alt="Model 1から7.1の、正解の深度特徴との平均コサイン類似度の棒グラフ。Model 7.1だけが突出して高い" loading="lazy" /><figcaption><b>正解の深度特徴を再現できているのはModel 7.1だけです。</b></figcaption></figure>
+
+## UMAPの滑らかさ
+
+ホールドアウトした3,000ペアのUMAPを、Moran's Iでスコア化します。Model 4はUMAPが最も滑らか（0.472）で、プローブのR²は0.481です。
+
+<figure><img src="{{ site.baseurl }}/images/work/d-lapa-feature-analysis/chart-moran-vs-r2.jpg" alt="UMAPのMoran's Iに対するプローブR²の散布図。RGBとModel 1から7.1" loading="lazy" /><figcaption><b>UMAPの構造が滑らかなほど、R²は高くなる傾向があります。</b>Model 4は最も滑らかですが、R²は中程度です。</figcaption></figure>

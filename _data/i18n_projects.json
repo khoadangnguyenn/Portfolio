@@ -63,10 +63,6 @@
   "Lỗi ở mô hình hay ở tư thế xe? Gỡ lỗi bản đồ góc nhìn từ trên xuống",
   "原因はモデルか、姿勢か？ 鳥瞰図マップのデバッグ"
  ],
- "Debugging a bird's-eye-view road map on Vietnamese driving data: the labels' heading held mean IoU near 0.40, and the model was fine.": [
-  "Gỡ lỗi bản đồ đường góc nhìn từ trên xuống trên dữ liệu lái xe ở Việt Nam: chính hướng xe ghi trong nhãn đã giữ mean IoU ở quanh 0,40, còn mô hình không có lỗi.",
-  "ベトナムの走行データで作る鳥瞰図の道路マップをデバッグ。平均IoUを0.40前後に抑えていたのはラベルの向きで、モデルに問題はありませんでした。"
- ],
  "URA group, VNPT Lab × VinFast": [
   "Nhóm URA, VNPT Lab × VinFast",
   "VNPT LabのURAグループ× VinFast"
@@ -98,14 +94,6 @@
  "Scenario 14 from the simulator: the planner overtakes an obstacle (risk score 0.63).": [
   "Kịch bản 14 trong trình mô phỏng: bộ lập kế hoạch vượt qua một vật cản (điểm rủi ro 0,63).",
   "シミュレータのシナリオ14：プランナーが障害物を追い越します（リスクスコア0.63）。"
- ],
- "XGBoost reaches 78.1% accuracy on five-class traffic-behaviour prediction (Random Forest 76.0%, Naive Bayes 67.9%).": [
-  "XGBoost đạt độ chính xác 78,1% khi dự đoán năm lớp hành vi giao thông (Random Forest 76,0%, Naive Bayes 67,9%).",
-  "5クラスの交通行動予測で、XGBoostの精度は78.1%（Random Forest 76.0%、Naive Bayes 67.9%）。"
- ],
- "XGBoost risk regression reaches R² 0.9946 and MAE 0.0078 (Decision Tree R² 0.9549).": [
-  "Khi hồi quy rủi ro, XGBoost đạt R² 0,9946 và MAE 0,0078 (Decision Tree: R² 0,9549).",
-  "リスク回帰では、XGBoostがR² 0.9946、MAE 0.0078（Decision TreeはR² 0.9549）。"
  ],
  "A* search takes 24–33 ms per scenario. It found a valid path in 90% of urban runs and 100% of highway and fog runs.": [
   "Tìm kiếm A* mất 24–33 ms cho mỗi kịch bản. Thuật toán tìm được đường đi hợp lệ trong 90% lượt chạy đô thị và 100% lượt chạy cao tốc và sương mù.",
@@ -614,5 +602,173 @@
  "pandas": [
   "pandas",
   "pandas"
+ ],
+ "Lane detection rate rose from 62.8% to 99.3%, against a 70% target.": [
+  "Tỷ lệ phát hiện làn tăng từ 62,8% lên 99,3%, so với mục tiêu 70%.",
+  "車線検出率は62.8%から99.3%に上がりました（目標は70%）。"
+ ],
+ "VinBEVFusion: bird's-eye-view maps from VinFast test drives": [
+  "VinBEVFusion: bản đồ góc nhìn từ trên xuống từ dữ liệu lái thử VinFast",
+  "VinBEVFusion：VinFastの試験走行データから作る鳥瞰図マップ"
+ ],
+ "BEVFusion road maps trained on VinFast test drives in Vietnam: 0.74 mean IoU and 99.3% lane detection.": [
+  "Bản đồ đường từ BEVFusion, huấn luyện trên dữ liệu lái thử VinFast ở Việt Nam: mean IoU 0,74 và phát hiện làn 99,3%.",
+  "ベトナムでのVinFast試験走行データで学習したBEVFusionの道路マップ：平均IoU 0.74、車線検出率99.3%。"
+ ],
+ "Demo from an earlier training run, on validation frames. Top: the six cameras, blurred. Bottom left: the label. Bottom right: the model's map. Blue is drivable area, pink is pedestrian crossings, purple is lane dividers. About five times real speed.": [
+  "Demo từ một lần huấn luyện trước, trên các khung kiểm định. Trên: sáu camera, đã làm mờ. Dưới trái: nhãn. Dưới phải: bản đồ của mô hình. Xanh dương là vùng xe đi được, hồng là vạch qua đường, tím là vạch phân làn. Nhanh khoảng năm lần so với thực tế.",
+  "以前の学習でのデモ（検証フレーム）。上：6台のカメラ（ぼかし済み）。左下：ラベル。右下：モデルのマップ。青は走行可能領域、ピンクは横断歩道、紫は車線区分線です。実時間の約5倍速。"
+ ],
+ "BEVFusion bird's-eye-view maps of lanes, crossings and drivable area, trained on VinFast test drives in Vietnam.": [
+  "BEVFusion vẽ bản đồ góc nhìn từ trên xuống gồm làn, vạch qua đường và vùng xe đi được, huấn luyện trên dữ liệu lái thử VinFast ở Việt Nam.",
+  "ベトナムでのVinFast試験走行データで学習した、車線・横断歩道・走行可能領域の鳥瞰図マップを出力するBEVFusion。"
+ ],
+ "A BEVFusion model that maps lanes, crossings and drivable area around a VinFast test car. Fixing the car's heading in the training labels raised mean IoU from 0.40 to 0.74.": [
+  "Mô hình BEVFusion vẽ làn, vạch qua đường và vùng xe đi được quanh một xe thử của VinFast. Sửa hướng xe trong nhãn huấn luyện nâng mean IoU từ 0,40 lên 0,74.",
+  "VinFastの試験車の周囲の車線、横断歩道、走行可能領域をマップ化するBEVFusionモデル。学習ラベルの車の向きを修正し、平均IoUを0.40から0.74に引き上げました。"
+ ],
+ "Three blurred front camera views above the label map and the predicted map for one validation frame": [
+  "Ba ảnh camera trước đã làm mờ, bên dưới là bản đồ nhãn và bản đồ dự đoán của một khung kiểm định",
+  "ぼかした前方カメラ3台の映像と、ある検証フレームのラベルマップと予測マップ"
+ ],
+ "The API docs that FastAPI generates for the service.": [
+  "FastAPI tự sinh trang tài liệu API này cho dịch vụ.",
+  "FastAPIがこのサービス向けに自動生成するAPIドキュメントです。"
+ ],
+ "Interactive API documentation page listing the webhook, chatbot, chat history, token tracker and health check routes": [
+  "Trang tài liệu API tương tác liệt kê các route webhook, chatbot, lịch sử chat, theo dõi token và kiểm tra tình trạng",
+  "webhook、チャットボット、チャット履歴、トークントラッカー、ヘルスチェックの各ルートを一覧するインタラクティブなAPIドキュメントページ"
+ ],
+ "A 15-second scroll through the live Cloud Arena site: home, products, news list and an article": [
+  "Cuộn qua trang Cloud Arena đang chạy thật trong 15 giây: trang chủ, sản phẩm, danh sách tin và một bài viết",
+  "公開中のCloud Arenaサイトを15秒でスクロール。ホーム、商品、ニュース一覧、記事を順に表示"
+ ],
+ "A 15-second scroll through the live site, from the home page to the news section.": [
+  "15 giây cuộn qua trang đang chạy thật, từ trang chủ đến mục tin tức.",
+  "公開中のサイトを15秒でスクロールします。ホームからニュースセクションまでを順に表示します。"
+ ],
+ "The HCMUT Tutoring home page: a blue hero with a search box, a start button and a row of statistics": [
+  "Trang chủ HCMUT Tutoring: phần hero nền xanh với ô tìm kiếm, nút kêu gọi bắt đầu và một hàng số liệu thống kê",
+  "HCMUT Tutoringのホームページ。検索ボックスと開始ボタンのある青いヒーローと、統計の行"
+ ],
+ "The public landing page of the tutoring portal.": [
+  "Trang chủ công khai của cổng tutor.",
+  "チューター制度ポータルの公開ランディングページ。"
+ ],
+ "The Oracle popup: a title, a box for a website URL and a Check button": [
+  "Popup Oracle: tiêu đề, ô nhập URL website và nút Check",
+  "Oracleのポップアップ。タイトル、WebサイトのURL入力欄、Checkボタン"
+ ],
+ "XGBoost reaches 78.2% accuracy on five-class traffic-behaviour prediction (Random Forest 76.2%, Naive Bayes 67.9%).": [
+  "XGBoost đạt độ chính xác 78,2% khi dự đoán năm lớp hành vi giao thông (Random Forest 76,2%, Naive Bayes 67,9%).",
+  "5クラスの交通行動予測で、XGBoostの精度は78.2%（Random Forest 76.2%、Naive Bayes 67.9%）。"
+ ],
+ "XGBoost risk regression reaches R² 0.9944 and MAE 0.0077 (Decision Tree R² 0.9534).": [
+  "Khi hồi quy rủi ro, XGBoost đạt R² 0,9944 và MAE 0,0077 (Decision Tree: R² 0,9534).",
+  "リスク回帰では、XGBoostがR² 0.9944、MAE 0.0077（Decision TreeはR² 0.9534）。"
+ ],
+ "Scheduler timeline from a real run: 8 processes time-sliced across 4 CPUs, parsed from the simulator's own output.": [
+  "Dòng thời gian của bộ lập lịch trong một lần chạy thật: 8 tiến trình chia khe thời gian trên 4 CPU, đọc từ chính output của bộ mô phỏng.",
+  "実際の実行から作ったスケジューラのタイムラインです。8つのプロセスが4つのCPUにタイムスライスで割り当てられ、シミュレータ自身の出力を解析しています。"
+ ],
+ "Timeline of 8 processes scheduled on 4 CPUs, one colour per process": [
+  "Dòng thời gian của 8 tiến trình được lập lịch trên 4 CPU, mỗi tiến trình một màu",
+  "4つのCPU上で8つのプロセスがスケジューリングされるタイムライン。プロセスごとに色分け"
+ ],
+ "The Flask demo's chat page after login, with a demo account.": [
+  "Trang chat của bản demo Flask sau khi đăng nhập, với một tài khoản demo.",
+  "ログイン後のFlaskデモのチャットページです。デモ用アカウントを使っています。"
+ ],
+ "Chat page of the Flask demo after login, with one message sent": [
+  "Trang chat của bản demo Flask sau khi đăng nhập, đã gửi một tin nhắn",
+  "ログイン後のFlaskデモのチャットページ。メッセージを1件送信済み"
+ ],
+ "The backend's interactive API page: one endpoint registers a device's public key, the other uploads a signed reading.": [
+  "Trang API tương tác của backend: một endpoint đăng ký khoá công khai của thiết bị, endpoint kia tải lên một số liệu đã ký.",
+  "バックエンドの対話型APIページです。1つのエンドポイントはデバイスの公開鍵を登録し、もう1つは署名付きの測定値をアップロードします。"
+ ],
+ "Swagger page of the backend listing the register and upload endpoints": [
+  "Trang Swagger của backend liệt kê endpoint đăng ký và endpoint tải lên",
+  "登録用とアップロード用のエンドポイントを一覧表示したバックエンドのSwaggerページ"
+ ],
+ "Validation AUPRC per fold stays between 0.89 and 0.96. The fold means are 0.941 for LightGBM, 0.934 for XGBoost, 0.947 for CatBoost and 0.940 for the blend.": [
+  "AUPRC validation của từng fold nằm trong khoảng 0,89 đến 0,96. Trung bình các fold là 0,941 với LightGBM, 0,934 với XGBoost, 0,947 với CatBoost và 0,940 với bản blend.",
+  "foldごとの検証AUPRCは0.89から0.96の範囲に収まっています。foldの平均は、LightGBMが0.941、XGBoostが0.934、CatBoostが0.947、ブレンドが0.940です。"
+ ],
+ "The React search UI returns the top 10 matches for a text query in 0.03 s. These screens use a demo index built from Big Buck Bunny.": [
+  "Giao diện tìm kiếm React trả về 10 kết quả khớp nhất cho một câu truy vấn văn bản trong 0,03 giây. Các màn hình này dùng một chỉ mục demo dựng từ Big Buck Bunny.",
+  "Reactの検索UIは、テキストクエリに対して上位10件の一致結果を0.03秒で返します。これらの画面は、Big Buck Bunnyから作ったデモ用インデックスを使っています。"
+ ],
+ "Grouped bars of validation AUPRC for LightGBM, XGBoost, CatBoost and their blend across 7 folds": [
+  "Biểu đồ cột nhóm AUPRC validation của LightGBM, XGBoost, CatBoost và bản blend qua 7 fold",
+  "LightGBM、XGBoost、CatBoost、およびそのブレンドの検証AUPRCを7 foldにわたって示した棒グラフ"
+ ],
+ "The React search UI showing ten frames returned for the query a rabbit under a tree, each with frame number, score and timestamp": [
+  "Giao diện tìm kiếm React hiển thị mười khung hình trả về cho truy vấn a rabbit under a tree, mỗi khung có số thứ tự, điểm và mốc thời gian",
+  "クエリ a rabbit under a tree で返された10フレームを表示するReactの検索UI。各フレームにフレーム番号、スコア、時刻が表示されている"
+ ],
+ "Vision Interface for Lite 3": [
+  "Vision Interface for Lite 3",
+  "Vision Interface for Lite 3"
+ ],
+ "A browser interface that drives the Lite3 quadruped robot and streams its camera live, built at VNPT Lab with Coteccons.": [
+  "Giao diện trình duyệt lái robot bốn chân Lite3 và phát camera trực tiếp, làm ở VNPT Lab cùng Coteccons.",
+  "四足歩行ロボットLite3をブラウザから操作し、カメラ映像をライブ配信するインターフェース。VNPT LabとCotecconsで開発しました。"
+ ],
+ "Jan – Mar 2026": [
+  "01 – 03/2026",
+  "2026年1月 – 3月"
+ ],
+ "Backend, 3 people": [
+  "Backend, nhóm 3 người",
+  "バックエンド、3人"
+ ],
+ "VNPT Lab × Coteccons": [
+  "VNPT Lab × Coteccons",
+  "VNPT Lab × Coteccons"
+ ],
+ "The Lite3 robot dog pulling a wheeled cart across a lab floor": [
+  "Robot chó Lite3 kéo một xe đẩy có bánh trên sàn phòng lab",
+  "ラボの床で車輪付きカートを引くロボット犬Lite3"
+ ],
+ "The Lite3 pulls a loaded cart across the lab, driven from the web interface.": [
+  "Lite3 kéo một xe đẩy chở đồ qua phòng lab, điều khiển từ giao diện web.",
+  "Webインターフェースから操作し、Lite3が荷物を載せたカートを引いてラボを横切ります。"
+ ],
+ "A Flask and JavaScript interface that drives the Lite3 quadruped over UDP and streams its camera to the browser.": [
+  "Giao diện Flask và JavaScript lái robot bốn chân Lite3 qua UDP và phát camera của nó lên trình duyệt.",
+  "UDPで四足歩行ロボットLite3を操作し、カメラ映像をブラウザに配信するFlaskとJavaScriptのインターフェース。"
+ ],
+ "The Lite3 quadruped robot standing on a paved path": [
+  "Robot bốn chân Lite3 đứng trên lối đi lát gạch",
+  "舗装された道に立つ四足歩行ロボットLite3"
+ ],
+ "Backend, 3 people · VNPT Lab × Coteccons": [
+  "Backend, nhóm 3 người · VNPT Lab × Coteccons",
+  "バックエンド、3人 · VNPT Lab × Coteccons"
+ ],
+ "The web dashboard: a live price chart, alert list and one card per stock code, marked simulated HOSE / HNX feed": [
+  "Bảng điều khiển web: biểu đồ giá trực tiếp, danh sách cảnh báo và một thẻ cho mỗi mã cổ phiếu, có nhãn nguồn giá HOSE / HNX giả lập",
+  "Webダッシュボード。ライブ価格チャート、アラート一覧、銘柄ごとのカードがあり、HOSE / HNXのシミュレーションフィードと表示されています"
+ ],
+ "The web dashboard I added streams every price, alert and ticker line from the Java monitor. The feed is simulated.": [
+  "Bảng điều khiển web mình thêm vào phát trực tiếp mọi mức giá, cảnh báo và dòng ticker từ bộ theo dõi viết bằng Java. Nguồn giá là giả lập.",
+  "私が追加したWebダッシュボードは、Javaのモニターから価格、アラート、ティッカー行をすべてライブで受け取ります。フィードはシミュレーションです。"
+ ],
+ "The IoT blockchain dashboard: on-chain record count, registered device and a table of readings with transaction hash, block, IPFS CID and a check mark": [
+  "Bảng điều khiển IoT blockchain: số bản ghi trên chuỗi, thiết bị đã đăng ký và bảng số liệu kèm mã giao dịch, số block, CID trên IPFS và dấu tích",
+  "IoTブロックチェーンのダッシュボード。オンチェーンのレコード数、登録済みデバイス、トランザクションハッシュ・ブロック・IPFS CID・チェックマーク付きの測定値の表"
+ ],
+ "The dashboard fills in live as the device simulator sends readings. A check mark means the data read back from IPFS matches the hash stored on-chain.": [
+  "Bảng điều khiển cập nhật trực tiếp khi bộ mô phỏng thiết bị gửi số liệu. Dấu tích nghĩa là dữ liệu đọc lại từ IPFS khớp với mã băm lưu trên chuỗi.",
+  "デバイスシミュレータが測定値を送るたびに、ダッシュボードがライブで更新されます。チェックマークは、IPFSから読み戻したデータがオンチェーンのハッシュと一致したことを示します。"
+ ],
+ "Two grids of stock sheets side by side, First Fit Decreasing on the left and Best Fit Decreasing on the right, with coloured pieces being placed": [
+  "Hai lưới tấm vật liệu đặt cạnh nhau, First Fit Decreasing bên trái và Best Fit Decreasing bên phải, các mảnh màu đang được xếp vào",
+  "2つの素材シートのグリッドを並べたもの。左がFirst Fit Decreasing、右がBest Fit Decreasingで、色付きのピースが配置されていきます"
+ ],
+ "Both policies placing pieces in the same episode, drawn by the environment's own renderer. Left: First Fit Decreasing. Right: Best Fit Decreasing.": [
+  "Hai chính sách xếp mảnh trong cùng một episode, do chính bộ vẽ của môi trường tạo ra. Trái: First Fit Decreasing. Phải: Best Fit Decreasing.",
+  "同じエピソードで両ポリシーがピースを配置する様子を、環境自身のレンダラーで描いたものです。左：First Fit Decreasing。右：Best Fit Decreasing。"
  ]
 }

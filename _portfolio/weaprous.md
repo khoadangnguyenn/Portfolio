@@ -9,49 +9,132 @@ end: "2025-11"
 context: "Course assignment, CO3093/CO3094 (HCMUT)"
 stack: [Python, TCP sockets, threading, Flask]
 code: "https://github.com/khoadangnguyenn/WeApRous"
+teaser: /images/work/weaprous/flask-chat.jpg
+teaser_alt: "Chat page of the Flask demo after login, with one message sent"
+teaser_caption: "The Flask demo's chat page after login, with a demo account."
 card_summary: "Network programming assignment: a threaded HTTP backend, a round-robin reverse proxy and two peer-to-peer chats on raw Python sockets."
 permalink: /portfolio/weaprous/
 ---
+I wrote the core of WeApRous, a small HTTP stack on raw TCP sockets in Python: a threaded backend, a round-robin reverse proxy and two peer-to-peer chats. It is a networking course assignment (CO3093/CO3094 at HCMUT).
 
-WeApRous is a networking course assignment (CO3093/CO3094 at HCMUT) on the client-server and peer-to-peer models. The core is built directly on TCP sockets, and the repo contains both models.
+## Round-robin across three backends
 
-The client-server half is a threaded HTTP backend. It accepts a connection, starts one thread for that client, parses the request, calls the matching route handler and builds the reply. Routes are registered with a decorator that takes a method and a path, much like a small web framework.
+Each backend starts one thread per client and routes by method and path. The proxy in front picks a backend from the Host header, with a counter per host. An unknown host gets a 404. The sample config lists two backends, and this run used three.
 
-In front of it sits a reverse proxy that picks a backend from the Host header. One virtual host in the config lists two backends and uses round-robin, with a counter per host to choose the next one. An unknown host or an unreachable backend gets a 404.
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="Bar chart of 10 requests per backend and a dot plot showing the three backends taking turns across 30 requests" loading="lazy" /><figcaption><b>The proxy spread 30 requests evenly, 10 to each of the three backends.</b> Each dot on the right is one request, and the backends take turns in strict rotation.</figcaption></figure>
 
-The peer-to-peer half has two chats:
+Proxy log for the first three requests, each sent to the next backend:
 
-- A one-to-one TCP chat where one side listens on a port and the other connects to it.
-- A tracker-based chat where each peer registers with a tracker, asks it for the peer list as JSON, and then messages every peer directly.
+```text
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9002
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9003
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9004
+```
 
-A Flask demo adds login and registration. It issues a signed token valid for one hour and serves a chat page.
+## Two peer-to-peer chats
+
+One chat is one-to-one over TCP: one side listens on a port and the other connects. The other chat uses a tracker. Each peer registers, asks for the peer list as JSON and messages every peer directly.
+
+Consoles of two peers on one machine, the listening peer first, then the connecting peer:
+
+```text
+Listening on 0.0.0.0:9101 — waiting for peer...
+Connected by ('127.0.0.1', 49620)
+Peer: hello A, this is peer B
+Connecting to 127.0.0.1:9101 ...
+Connected — you can type messages. Type /quit to exit.
+Peer: hi from peer A
+```
+
+## Flask demo with login
+
+A Flask demo adds login and registration. It issues a signed token valid for one hour and serves the chat page shown at the top.
+
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Login form of the Flask demo with username and password fields" loading="lazy" /><figcaption><b>The demo's login form, with a link to register.</b></figcaption></figure>
 
 <!--lang:vi-->
 
-WeApRous là bài tập lớn của môn mạng máy tính (CO3093/CO3094 ở ĐH Bách khoa), xoay quanh hai mô hình client-server và peer-to-peer. Phần lõi viết thẳng trên socket TCP, và repo có đủ cả hai mô hình.
+Mình viết phần lõi của WeApRous, một chồng HTTP nhỏ chạy thẳng trên socket TCP bằng Python: backend đa luồng, reverse proxy chia tải round-robin và hai ứng dụng chat peer-to-peer. Đây là bài tập lớn của môn mạng máy tính (CO3093/CO3094 ở ĐH Bách khoa).
 
-Nửa client-server là một backend HTTP đa luồng. Mỗi khi nhận một kết nối, backend mở riêng một thread cho client đó, phân tích request, gọi handler của route tương ứng rồi dựng response. Route được đăng ký bằng một decorator nhận method và path, cách làm giống một web framework thu nhỏ.
+## Round-robin trên ba backend
 
-Đứng trước backend là một reverse proxy, chọn backend dựa vào header Host. Trong file cấu hình, một virtual host khai báo hai backend và chia request theo round-robin, với một bộ đếm riêng cho từng host để chọn backend kế tiếp. Request tới host lạ, hoặc tới backend không kết nối được, sẽ nhận về 404.
+Mỗi backend mở một thread cho mỗi client và định tuyến theo method và path. Proxy đứng trước chọn backend từ header Host, với một bộ đếm riêng cho từng host. Host lạ nhận về 404. Config mẫu khai báo hai backend, còn lần chạy này dùng ba.
 
-Nửa peer-to-peer có hai ứng dụng chat:
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="Biểu đồ cột 10 request cho mỗi backend và biểu đồ chấm cho thấy ba backend nhận lần lượt qua 30 request" loading="lazy" /><figcaption><b>Proxy chia đều 30 request, mỗi backend trong ba backend nhận 10.</b> Mỗi chấm bên phải là một request, và các backend nhận lần lượt theo vòng.</figcaption></figure>
 
-- Chat TCP một-một: một bên lắng nghe trên một cổng, bên kia kết nối vào cổng đó.
-- Chat qua tracker: mỗi peer đăng ký với tracker, xin tracker danh sách peer dạng JSON, rồi nhắn trực tiếp cho từng peer.
+Log của proxy cho ba request đầu, mỗi request đi tới một backend kế tiếp:
 
-Một bản demo Flask bổ sung đăng nhập và đăng ký. Bản này cấp token có chữ ký, hiệu lực một giờ, và phục vụ một trang chat.
+```text
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9002
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9003
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9004
+```
+
+## Hai ứng dụng chat peer-to-peer
+
+Một chat là một-một qua TCP: một bên lắng nghe trên một cổng, bên kia kết nối vào. Chat còn lại dùng tracker. Mỗi peer đăng ký, xin danh sách peer dạng JSON rồi nhắn trực tiếp cho từng peer.
+
+Console của hai peer trên cùng một máy, peer lắng nghe trước, rồi tới peer kết nối:
+
+```text
+Listening on 0.0.0.0:9101 — waiting for peer...
+Connected by ('127.0.0.1', 49620)
+Peer: hello A, this is peer B
+Connecting to 127.0.0.1:9101 ...
+Connected — you can type messages. Type /quit to exit.
+Peer: hi from peer A
+```
+
+## Bản demo Flask có đăng nhập
+
+Bản demo Flask bổ sung đăng nhập và đăng ký. Nó cấp token có chữ ký, hiệu lực một giờ, và phục vụ trang chat ở đầu bài.
+
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Form đăng nhập của bản demo Flask với ô tên đăng nhập và mật khẩu" loading="lazy" /><figcaption><b>Form đăng nhập của bản demo, có liên kết sang trang đăng ký.</b></figcaption></figure>
 
 <!--lang:ja-->
 
-WeApRousは、HCMUTのネットワーク科目（CO3093/CO3094）の課題で、クライアント・サーバ型とピアツーピア型の2つのモデルを扱います。中核部分はTCPソケットの上に直接組んでいて、リポジトリには両方のモデルが入っています。
+私はWeApRousの中核部分を書きました。PythonでTCPソケットの上に直接作った小さなHTTPスタックで、マルチスレッドのバックエンド、ラウンドロビンのリバースプロキシ、2種類のピアツーピアチャットを備えています。HCMUTのネットワーク科目（CO3093/CO3094）の課題です。
 
-クライアント・サーバ側は、マルチスレッドのHTTPバックエンドです。接続を受け付けるとそのクライアント専用のスレッドを1つ立て、リクエストを解析し、対応するルートのハンドラを呼んでレスポンスを組み立てます。ルートはメソッドとパスを受け取るデコレータで登録するので、小さなWebフレームワークに近い使い心地です。
+## 3つのバックエンドへのラウンドロビン
 
-その手前には、Hostヘッダーを見て転送先のバックエンドを選ぶリバースプロキシがあります。設定ファイルでは1つのバーチャルホストに2つのバックエンドを割り当て、ラウンドロビンで振り分けます。次の転送先は、ホストごとに持つカウンタで決めます。未知のホスト宛てのリクエストや、接続できないバックエンドへのリクエストには404を返します。
+各バックエンドはクライアントごとにスレッドを1つ立て、メソッドとパスでルーティングします。手前のプロキシはHostヘッダーでバックエンドを選び、ホストごとにカウンタを持ちます。未知のホストには404を返します。サンプル設定のバックエンドは2つで、この実行では3つ使いました。
 
-ピアツーピア側には2種類のチャットがあります。
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="バックエンドごとに10件のリクエストを示す棒グラフと、30件のリクエストで3つのバックエンドが交代する様子を示す点のグラフ" loading="lazy" /><figcaption><b>プロキシは30件のリクエストを均等に振り分け、3つのバックエンドが各10件ずつ受け取りました。</b> 右の点が1リクエストで、バックエンドは厳密な順番で交代します。</figcaption></figure>
 
-- 1対1のTCPチャット：一方がポートで待ち受け、もう一方がそこに接続します。
-- トラッカー型のチャット：各ピアがトラッカーに登録し、ピアの一覧をJSONで受け取ってから、それぞれのピアに直接メッセージを送ります。
+最初の3リクエストのプロキシログです。リクエストごとに次のバックエンドへ転送されています。
 
-Flaskのデモでは、ログインとユーザー登録を追加しています。有効期限1時間の署名付きトークンを発行し、チャットページを配信します。
+```text
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9002
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9003
+[Proxy] Applying round-robin for app2.local
+[Proxy] Host name app2.local is forwarded to 127.0.0.1:9004
+```
+
+## 2種類のピアツーピアチャット
+
+1つは1対1のTCPチャットで、一方がポートで待ち受け、もう一方が接続します。もう1つはトラッカーを使います。各ピアが登録し、ピア一覧をJSONで受け取って、それぞれのピアに直接メッセージを送ります。
+
+同じマシン上の2つのピアのコンソールです。先に待ち受け側、次に接続側です。
+
+```text
+Listening on 0.0.0.0:9101 — waiting for peer...
+Connected by ('127.0.0.1', 49620)
+Peer: hello A, this is peer B
+Connecting to 127.0.0.1:9101 ...
+Connected — you can type messages. Type /quit to exit.
+Peer: hi from peer A
+```
+
+## ログイン付きのFlaskデモ
+
+Flaskのデモでは、ログインとユーザー登録を追加しています。有効期限1時間の署名付きトークンを発行し、冒頭のチャットページを配信します。
+
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Flaskデモのログインフォーム。ユーザー名とパスワードの入力欄がある" loading="lazy" /><figcaption><b>デモのログインフォームです。登録ページへのリンクがあります。</b></figcaption></figure>
