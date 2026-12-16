@@ -36,7 +36,7 @@ items:
     summary: "A neuro-symbolic hybrid database behind retrieval-augmented generation, to stop LLM hallucinations on logic and physics questions."
     result: "22 of 25 physics problems (88%) in round 1 of the IEEE IJCNN 2026 EXACT challenge."
     repo: "Neuro-Symbolic-RAG"
-    url: /portfolio/neuro-symbolic-rag/
+    url: /projects/neuro-symbolic-rag/
     thumb: /images/work/nsrag.jpg   # 2026-11-26, same picture as the homepage card
     lang: Python
   - title: "Video Retrieval AI Agent"
@@ -48,7 +48,7 @@ items:
     summary: "A multimodal AI model for video retrieval from a national big data repository."
     skills: [learning]
     repo: "Video-Retrieval-AI-Agent"
-    url: /portfolio/video-retrieval-ai-agent/
+    url: /projects/video-retrieval-ai-agent/
     lang: Jupyter Notebook
   # ---------- Computer vision
   - title: "ADAS-L4-VinBEVFusion"
@@ -63,7 +63,7 @@ items:
     summary: "Lane and free-space detection, and multi-modal BEVFusion trained for bird's-eye-view segmentation on Vietnamese driving data. Found that wrong heading in the labels, not the model, caused a broken map."
     result: "74.2% mIoU and 89.4% drivable-area IoU."
     skills: [learning]
-    url: /portfolio/vinbevfusion/
+    url: /projects/vinbevfusion/
     thumb: /images/work/vinbev.jpg   # 2026-11-26, same picture as the homepage card
   # ---------- Robotics and autonomous driving
   - title: "Vision Interface for Lite 3"
@@ -76,7 +76,7 @@ items:
     role: "Backend, 3 people · VNPT Lab × Coteccons"
     summary: "A Flask and JavaScript interface that drives the Lite3 quadruped over UDP and streams its camera to the browser."
     skills: [robotics]
-    url: /portfolio/lite3-vision-interface/
+    url: /projects/lite3-vision-interface/
     thumb: /images/work/lite3/robot.jpg
     lang: Python
   - title: "NeuroDrive-K: path planning for autonomous driving"
@@ -91,7 +91,7 @@ items:
     result: "XGBoost: 78.2% accuracy on traffic behaviour prediction, R² 0.9944 on dynamic risk scoring."
     skills: [learning, robotics]
     repo: "NeuroDrive-K"
-    url: /portfolio/neurodrive-k/
+    url: /projects/neurodrive-k/
     thumb: /images/work/neurodrive.jpg   # 2026-11-26, same picture as the homepage card
     lang: Jupyter Notebook
   # ---------- Machine learning and data
@@ -104,7 +104,7 @@ items:
     summary: "An ensemble pipeline (LightGBM, XGBoost, CatBoost with stacking) that predicts the probability a student passes; tuned for AUPRC with stratified 7-fold cross-validation."
     skills: [learning]
     repo: "EduCast-AI"
-    url: /portfolio/educast-ai/
+    url: /projects/educast-ai/
     lang: Python
   # ---------- Web and apps
   - title: "Freelance Studio"
@@ -115,7 +115,7 @@ items:
     date_src: site
     role: "Team lead, team of three"
     summary: "The website of our three-person freelance studio, with services, pricing, past work and a client area."
-    url: /portfolio/freelance-studio/
+    url: /projects/freelance-studio/
     thumb: /images/work/auratyc/home.jpg
   - title: "Cloud Arena"
     area: web
@@ -125,7 +125,7 @@ items:
     date_src: github
     summary: "A game server rental platform with modpack support and easy server management."
     repo: "Cloud-Arena"
-    url: /portfolio/cloud-arena/
+    url: /projects/cloud-arena/
     thumb: /images/work/cloud-arena/home.jpg
     lang: PHP
   # ---------- Systems and algorithms
@@ -137,7 +137,7 @@ items:
     date_src: github
     summary: "Network programming: the client–server and peer-to-peer paradigms built from the main components of a computer network."
     repo: "WeApRous"
-    url: /portfolio/weaprous/
+    url: /projects/weaprous/
     lang: Python
   - title: "Cutting stock heuristics"
     area: systems
@@ -147,7 +147,7 @@ items:
     date_src: github
     summary: "A cutting stock solver with improved First Fit Decreasing and Best Fit Decreasing, to use less material and cut waste."
     repo: "CSP-FitHeuristics"
-    url: /portfolio/csp-fit-heuristics/
+    url: /projects/csp-fit-heuristics/
     lang: Python
   - title: "Simple operating system"
     area: systems
@@ -157,5 +157,5 @@ items:
     date_src: github
     summary: "Operating system simulations in C."
     repo: "Simple-Operation-System"
-    url: /portfolio/simple-os/
+    url: /projects/simple-os/
     lang: C

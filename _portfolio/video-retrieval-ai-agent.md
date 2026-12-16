@@ -12,7 +12,9 @@ card_summary: "Text-to-frame video search for Vietnamese content: CLIP embedding
 teaser: /images/work/video-retrieval-ai-agent/search-en-rabbit.jpg
 teaser_alt: "The React search UI showing ten frames returned for the query a rabbit under a tree, each with frame number, score and timestamp"
 teaser_caption: "The React search UI returns the top 10 matches for a text query in 0.03 s. These screens use a demo index built from Big Buck Bunny."
-permalink: /portfolio/video-retrieval-ai-agent/
+permalink: /projects/video-retrieval-ai-agent/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/video-retrieval-ai-agent/
 ---
 
 I built a Vietnamese-first video search system for AI Challenge 2025. You type a description, and it finds the matching frame in hours of video through CLIP embeddings and a FAISS index, behind a FastAPI and React app.

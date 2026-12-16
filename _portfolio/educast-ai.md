@@ -12,7 +12,9 @@ card_summary: "Predicts student pass probability from lab-report logs with Light
 teaser: /images/work/educast-ai/dashboard-folds.jpg
 teaser_alt: "Grouped bars of validation AUPRC for LightGBM, XGBoost, CatBoost and their blend across 7 folds"
 teaser_caption: "Validation AUPRC per fold stays between 0.89 and 0.96. The fold means are 0.941 for LightGBM, 0.934 for XGBoost, 0.947 for CatBoost and 0.940 for the blend."
-permalink: /portfolio/educast-ai/
+permalink: /projects/educast-ai/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/educast-ai/
 ---
 
 I wrote EduCast AI, a gradient-boosting ensemble that predicts a student's pass probability from lab-report logs. One script blends LightGBM, XGBoost and CatBoost, reports AUPRC for each fold and writes predictions for 383 test students.

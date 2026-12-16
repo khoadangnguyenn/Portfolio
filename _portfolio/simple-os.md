@@ -14,7 +14,9 @@ teaser_alt: "Timeline of 8 processes scheduled on 4 CPUs, one colour per process
 teaser_caption: "Scheduler timeline from a real run: 8 processes time-sliced across 4 CPUs, parsed from the simulator's own output."
 card_summary: "C simulation of an OS: a 140-level multi-level queue scheduler on several CPUs, paged memory with swap, and system calls."
 card_result: "12 test configurations, each with a saved output"
-permalink: /portfolio/simple-os/
+permalink: /projects/simple-os/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/simple-os/
 ---
 I built the standard CO2018 operating-system simulation at HCMUT, about 2,550 lines of C. It has a multi-level queue scheduler on several CPUs, paged memory with swap and system calls. 12 test configurations each have a saved output trace.
 

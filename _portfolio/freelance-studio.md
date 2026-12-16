@@ -11,7 +11,9 @@ stack: [Next.js, nginx]
 live: "https://auratyc.info.vn"
 card_summary: "The website of our three-person freelance studio: services, pricing, past work, articles and a client area to follow each project."
 teaser: /images/work/auratyc/home.jpg
-permalink: /portfolio/freelance-studio/
+permalink: /projects/freelance-studio/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/freelance-studio/
 ---
 
 Freelance Studio is the live website, auratyc.info.vn, of our team of three HCMUT Computer Science students. Clients in Vietnam find and hire us there for websites, apps, AI chatbots and web games. I lead the team.

@@ -14,7 +14,9 @@ teaser: /images/work/cloud-arena/home.jpg
 teaser_video: /images/work/cloud-arena/walkthrough.mp4
 teaser_alt: "A 15-second scroll through the live Cloud Arena site: home, products, news list and an article"
 card_summary: "A game-server rental platform in PHP and MySQL: product shop, cart, news with comments, and an admin dashboard."
-permalink: /portfolio/cloud-arena/
+permalink: /projects/cloud-arena/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/cloud-arena/
 ---
 
 Cloud Arena is a game-server rental website that is live on Vercel under the brand G-SERVER. Four of us built it for a web programming course. I built the news section.

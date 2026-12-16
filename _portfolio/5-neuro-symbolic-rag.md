@@ -17,7 +17,9 @@ teaser: /images/work/neuro-symbolic-rag/pipeline.png   # 2026-12-16: redrawn wit
 teaser_alt: "Flow diagram: a question goes to a router. Easy questions take a fast path that never calls the LLM. Hard ones go through the HybridDB, one shared Qwen3-8B and a sandbox that runs Z3 or SymPy, then return a JSON answer."
 card_summary: "A neuro-symbolic hybrid database behind retrieval-augmented generation: an 8B LLM translates the question into code and Z3 and SymPy solve it."
 card_result: "22/25 (88%) physics problems, EXACT round 1"
-permalink: /portfolio/neuro-symbolic-rag/
+permalink: /projects/neuro-symbolic-rag/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/neuro-symbolic-rag/
 ---
 I led a four-person team that built Neuro-Symbolic RAG, which solved 22 of 25 physics problems (88%) in round 1 of the IEEE IJCNN 2026 EXACT challenge. I designed the hybrid database that both reasoning engines share.
 

@@ -13,7 +13,9 @@ teaser: /images/work/weaprous/flask-chat.jpg
 teaser_alt: "Chat page of the Flask demo after login, with one message sent"
 teaser_caption: "The Flask demo's chat page after login, with a demo account."
 card_summary: "Network programming assignment: a threaded HTTP backend, a round-robin reverse proxy and two peer-to-peer chats on raw Python sockets."
-permalink: /portfolio/weaprous/
+permalink: /projects/weaprous/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/weaprous/
 ---
 I wrote the core of WeApRous, a small HTTP stack on raw TCP sockets in Python: a threaded backend, a round-robin reverse proxy and two peer-to-peer chats. It is a networking course assignment (CO3093/CO3094 at HCMUT).
 

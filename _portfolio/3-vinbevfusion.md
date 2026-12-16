@@ -25,7 +25,9 @@ summary: "A BEVFusion model that maps lanes, crossings and drivable area around 
 thumb: /images/work/vinbev.jpg
 card_thumb: /images/work/vinbev.jpg   # 2026-12-16: crop of the Bayes-fused map (final-evidence, drive 2026-05-10)
 thumb_alt: "The model's road map over a neighbourhood: drivable area, crossings and lane dividers"
-permalink: /portfolio/vinbevfusion/
+permalink: /projects/vinbevfusion/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/vinbevfusion/
 ---
 I led a five-person team that trained BEVFusion to map Vietnamese streets from VinFast test drives. On the 460 validation frames, our final model reaches 0.74 mean IoU and detects the lane in 99.3% of them, above the 0.60 and 70% targets.
 

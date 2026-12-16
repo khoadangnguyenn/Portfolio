@@ -15,7 +15,9 @@ card_summary: "A Flask and JavaScript interface that drives the Lite3 quadruped 
 card_thumb: /images/work/lite3/robot.jpg
 thumb: /images/work/lite3/robot.jpg
 thumb_alt: "The Lite3 quadruped robot standing on a paved path"
-permalink: /portfolio/lite3-vision-interface/
+permalink: /projects/lite3-vision-interface/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/lite3-vision-interface/
 ---
 In a team of three at VNPT Lab, working with Coteccons, I wrote the backend of a web interface for the Lite3 quadruped robot. It drives the robot from a browser and shows its camera live.
 

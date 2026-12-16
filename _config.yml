@@ -236,7 +236,7 @@ collections:
     permalink: /:collection/:path/
   portfolio:
     output: true
-    permalink: /:collection/:path/
+    permalink: /projects/:path/   # 2026-12-16: was /:collection/:path/ (gave /portfolio/...)
   talks:
     output: true
     permalink: /:collection/:path/

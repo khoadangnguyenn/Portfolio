@@ -12,7 +12,7 @@ tags:
   - geometry
 related:   # 2026-12-16 (site audit). Camera geometry is the one link to the user's work; no paper on fisheye cameras exists yet, so no research link.
   - kind: "Project"
-    url: /portfolio/vinbevfusion/
+    url: /projects/vinbevfusion/
     title: "ADAS-L4-VinBEVFusion"
     note: "Six cameras and LiDAR fused into one bird's-eye-view map."
 ---

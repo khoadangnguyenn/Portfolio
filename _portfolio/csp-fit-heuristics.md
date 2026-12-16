@@ -15,7 +15,9 @@ teaser_alt: "Two grids of stock sheets side by side, First Fit Decreasing on the
 teaser_caption: "Both policies placing pieces in the same episode, drawn by the environment's own renderer. Left: First Fit Decreasing. Right: Best Fit Decreasing."
 card_result: "First Fit Decreasing used 12.6% of the sheets, Best Fit Decreasing 27.6%"
 card_summary: "Two bin-packing heuristics, First Fit Decreasing and Best Fit Decreasing, written as policies for a 2D cutting stock Gymnasium environment."
-permalink: /portfolio/csp-fit-heuristics/
+permalink: /projects/csp-fit-heuristics/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/csp-fit-heuristics/
 ---
 
 My team and I wrote two policies for a 2D cutting stock environment in a university course: First Fit Decreasing and Best Fit Decreasing. Both decide where each piece is cut, and a test script runs 100 episodes per policy.

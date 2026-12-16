@@ -19,7 +19,9 @@ teaser: /images/work/neurodrive-k/rerun-scenario-14.jpg
 teaser_alt: "Grid map of an overtake scenario: the ego vehicle steers around an obstacle to a goal along a cyan path"
 card_summary: "A hybrid driving planner: XGBoost behaviour and risk prediction, a Bayesian risk update, safety rules and A* search on a 120×80 cost grid."
 card_result: "78.2% behaviour accuracy, R² 0.9944, A* under 35 ms"
-permalink: /portfolio/neurodrive-k/
+permalink: /projects/neurodrive-k/
+redirect_from:   # 2026-12-16: the pages used to live under /portfolio/ (a leftover of the template)
+  - /portfolio/neurodrive-k/
 ---
 I led a four-person team that built NeuroDrive-K, a path planner for self-driving cars. Its XGBoost model predicts traffic behaviour at 78.2% accuracy. I designed the hybrid architecture, built the path-planning module and trained the models.
 
