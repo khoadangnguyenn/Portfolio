@@ -3,18 +3,15 @@ title: 'Understanding the Geometry of Fisheye Images'
 date: 2026-11-22
 thumb: /images/fig_projection.jpg
 thumb_alt: "A ray on the viewing sphere, its pinhole image and its equidistant image"
-permalink: /posts/2026/11/reading-a-fisheye-image/
+permalink: /posts/2026/11/understanding-the-geometry-of-fisheye-images/
+redirect_from:
+  - /posts/2026/11/reading-a-fisheye-image/   # old address (renamed 2026-12-16)
 math: true   # loads MathJax (_includes/footer/custom.html)
 excerpt: 'Why a pinhole model breaks past 90°, what the equidistant model does instead, and what that means for stereo depth.'
 tags:
   - fisheye
   - stereo
   - geometry
-related:   # 2026-12-16 (site audit). Camera geometry is the one link to the user's work; no paper on fisheye cameras exists yet, so no research link.
-  - kind: "Project"
-    url: /projects/vinbevfusion/
-    title: "ADAS-L4-VinBEVFusion"
-    note: "Six cameras and LiDAR fused into one bird's-eye-view map."
 ---
 
 A fisheye lens bends a whole hemisphere, sometimes more, onto one flat sensor. To get depth out of such an image you first need a rule that says which direction in the world each pixel looks at. That rule is the camera model, and the familiar one stops working at the edge of the picture.
