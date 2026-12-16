@@ -71,9 +71,9 @@
   "Cùng một đoạn lái, với yaw lấy theo hướng chuyển động (trái) và theo hướng của hệ quán tính (phải).",
   "同じ走行で、ヨー角を進行方向から求めた場合（左）と慣性航法の向きから求めた場合（右）。"
  ],
- "74.2% mIoU and 89.4% drivable-area IoU for BEVFusion trained on Vietnamese driving data.": [
-  "BEVFusion huấn luyện trên dữ liệu lái xe ở Việt Nam đạt mIoU 74,2% và IoU vùng xe đi được 89,4%.",
-  "ベトナムの走行データで学習したBEVFusionで、mIoU 74.2%、走行可能領域のIoU 89.4%。"
+ "74.2% mIoU and 89.4% drivable-area IoU on the 460 validation frames, for BEVFusion trained on Vietnamese driving data.": [
+  "Trên 460 khung hình kiểm định, BEVFusion huấn luyện trên dữ liệu lái xe ở Việt Nam đạt mIoU 74,2% và IoU vùng xe đi được 89,4%.",
+  "検証フレーム460枚で、ベトナムの走行データで学習したBEVFusionはmIoU 74.2%、走行可能領域のIoU 89.4%。"
  ],
  "Mean IoU rose from about 0.40 to about 0.74 on the same validation frames after the label heading was corrected.": [
   "Sau khi sửa hướng xe trong nhãn, mean IoU trên cùng các khung hình kiểm định tăng từ khoảng 0,40 lên khoảng 0,74.",

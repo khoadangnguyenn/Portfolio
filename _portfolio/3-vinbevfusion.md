@@ -11,7 +11,7 @@ role: "Technical lead, 5 people"
 context: "URA group, VNPT Lab × VinFast"
 stack: [BEVFusion, nuScenes format, LiDAR, six cameras]
 results:
-  - "74.2% mIoU and 89.4% drivable-area IoU for BEVFusion trained on Vietnamese driving data."
+  - "74.2% mIoU and 89.4% drivable-area IoU on the 460 validation frames, for BEVFusion trained on Vietnamese driving data."
   - "Mean IoU rose from about 0.40 to about 0.74 on the same validation frames after the label heading was corrected."
   - "Lane detection rate rose from 62.8% to 99.3%, against a 70% target."
 teaser: /images/vinbev/drive13-poster.jpg
@@ -27,7 +27,7 @@ card_thumb: /images/work/vinbev.jpg   # 2026-12-16: crop of the Bayes-fused map 
 thumb_alt: "The model's road map over a neighbourhood: drivable area, crossings and lane dividers"
 permalink: /portfolio/vinbevfusion/
 ---
-I led a five-person team that trained BEVFusion to map Vietnamese streets from VinFast test drives. Our final model reaches 0.74 mean IoU and detects the lane in 99.3% of frames, above the 0.60 and 70% targets.
+I led a five-person team that trained BEVFusion to map Vietnamese streets from VinFast test drives. On the 460 validation frames, our final model reaches 0.74 mean IoU and detects the lane in 99.3% of them, above the 0.60 and 70% targets.
 
 ## From a 22-minute drive to 2,354 training frames
 
@@ -47,7 +47,7 @@ Below 0.1 m/s the single-antenna GPS writes a heading of 0°. The car was that s
 
 ## From one drive to 13 maps
 
-After the fix, the project lead extended training to about 13 maps, including Ocean Park 1 and 2, so the model no longer learns from a single drive.
+After the fix, the project lead extended training to about 13 maps, including Ocean Park 1 and 2, so the model no longer learns from a single drive. The scores below come from a different test, over about 13 maps, so they are not comparable with the 0.74 on the 460 validation frames.
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU per class over about 13 maps for three views: per frame, merged map averaged, merged map with Bayesian fusion" loading="lazy" /><figcaption><b>Over about 13 maps, mean IoU stays above the 60% target in every view.</b> It reaches 70.1% per frame and 70.4% when the frames are fused into one large map.</figcaption></figure>
 
@@ -59,7 +59,7 @@ After the fix, the project lead extended training to about 13 maps, including Oc
 
 <!--lang:vi-->
 
-Mình dẫn một nhóm năm người huấn luyện BEVFusion để vẽ bản đồ đường phố Việt Nam từ dữ liệu lái thử của VinFast. Mô hình cuối cùng đạt mean IoU 0,74 và phát hiện được làn ở 99,3% khung hình, vượt mục tiêu 0,60 và 70%.
+Mình dẫn một nhóm năm người huấn luyện BEVFusion để vẽ bản đồ đường phố Việt Nam từ dữ liệu lái thử của VinFast. Trên 460 khung hình kiểm định, mô hình cuối cùng đạt mean IoU 0,74 và phát hiện được làn ở 99,3% số khung hình, vượt mục tiêu 0,60 và 70%.
 
 ## Từ 22 phút lái xe đến 2.354 khung huấn luyện
 
@@ -79,7 +79,7 @@ Dưới 0,1 m/s, GPS một ăng-ten ghi hướng là 0°. Xe chạy chậm như 
 
 ## Từ một chuyến lái đến 13 bản đồ
 
-Sau khi sửa lỗi, anh trưởng dự án mở rộng dữ liệu huấn luyện lên khoảng 13 bản đồ, trong đó có Ocean Park 1 và 2. Nhờ vậy mô hình không còn học từ một chuyến lái duy nhất.
+Sau khi sửa lỗi, anh trưởng dự án mở rộng dữ liệu huấn luyện lên khoảng 13 bản đồ, trong đó có Ocean Park 1 và 2. Nhờ vậy mô hình không còn học từ một chuyến lái duy nhất. Các điểm số bên dưới đến từ một phép đo khác, trên khoảng 13 bản đồ, nên không so sánh trực tiếp được với 0,74 trên 460 khung hình kiểm định.
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU theo từng lớp trên khoảng 13 bản đồ, theo ba cách tính: từng khung hình, bản đồ lớn gộp trung bình, bản đồ lớn gộp Bayes" loading="lazy" /><figcaption><b>Trên khoảng 13 bản đồ, mean IoU vượt mục tiêu 60% ở cả ba cách tính.</b> Mean IoU đạt 70,1% khi tính theo từng khung hình và 70,4% khi gộp các khung thành một bản đồ lớn.</figcaption></figure>
 
@@ -91,7 +91,7 @@ Sau khi sửa lỗi, anh trưởng dự án mở rộng dữ liệu huấn luy�
 
 <!--lang:ja-->
 
-5人チームを率いて、VinFastの試験走行データからベトナムの道路マップを作るようBEVFusionを学習させました。最終モデルは平均IoU 0.74、車線検出率99.3%を達成し、目標の0.60と70%を上回りました。
+5人チームを率いて、VinFastの試験走行データからベトナムの道路マップを作るようBEVFusionを学習させました。検証フレーム460枚で、最終モデルは平均IoU 0.74、車線検出率99.3%を達成し、目標の0.60と70%を上回りました。
 
 ## 22分の走行から2,354の学習フレームへ
 
@@ -111,7 +111,7 @@ Sau khi sửa lỗi, anh trưởng dự án mở rộng dữ liệu huấn luy�
 
 ## 1回の走行から13のマップへ
 
-修正後、プロジェクトリーダーが学習データをOcean Park 1と2を含む約13のマップに広げました。これにより、モデルは1回の走行だけから学習するのではなくなりました。
+修正後、プロジェクトリーダーが学習データをOcean Park 1と2を含む約13のマップに広げました。これにより、モデルは1回の走行だけから学習するのではなくなりました。以下のスコアは別のテスト（約13のマップ）によるもので、検証フレーム460枚での0.74とは直接比較できません。
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="約13のマップでのクラス別IoU。フレームごと、統合マップ（平均）、統合マップ（ベイズ融合）の3つの見方" loading="lazy" /><figcaption><b>約13のマップで、平均IoUはどの見方でも目標の60%を上回りました。</b>フレームごとでは70.1%、フレームを1枚の大きなマップに統合すると70.4%です。</figcaption></figure>
 
