@@ -34,7 +34,9 @@ Mean Fold AUPRC: 0.93965 ± 0.01593
 
 ## Predictions for the test students
 
-<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="Histogram of predicted pass probability for 382 test students, mostly near 0.9, with a dashed line at the mean of 0.763" loading="lazy" /><figcaption><b>Most test students are predicted to pass with high confidence.</b> Among the 382 students with lab reports, a small tail sits between 0.3 and 0.7 and the mean is 0.763.</figcaption></figure>
+Most test students are predicted to pass with high confidence. Among the 382 students with lab reports, a small tail sits between 0.3 and 0.7 and the mean is 0.763.
+
+<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="Histogram of predicted pass probability for 382 test students, mostly near 0.9, with a dashed line at the mean of 0.763" loading="lazy" /></figure>
 
 <!--lang:vi-->
 
@@ -57,7 +59,9 @@ Mean Fold AUPRC: 0.93965 ± 0.01593
 
 ## Dự đoán cho sinh viên trong tập test
 
-<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="Histogram xác suất qua môn dự đoán cho 382 sinh viên trong tập test, phần lớn gần 0,9, có đường nét đứt ở giá trị trung bình 0,763" loading="lazy" /><figcaption><b>Phần lớn sinh viên test được dự đoán qua môn với độ tin cậy cao.</b> Trong 382 sinh viên có báo cáo thí nghiệm, một đuôi nhỏ nằm giữa 0,3 và 0,7, và giá trị trung bình là 0,763.</figcaption></figure>
+Phần lớn sinh viên test được dự đoán qua môn với độ tin cậy cao. Trong 382 sinh viên có báo cáo thí nghiệm, một đuôi nhỏ nằm giữa 0,3 và 0,7, và giá trị trung bình là 0,763.
+
+<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="Histogram xác suất qua môn dự đoán cho 382 sinh viên trong tập test, phần lớn gần 0,9, có đường nét đứt ở giá trị trung bình 0,763" loading="lazy" /></figure>
 
 <!--lang:ja-->
 
@@ -80,4 +84,6 @@ Mean Fold AUPRC: 0.93965 ± 0.01593
 
 ## テスト学生の予測
 
-<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="テスト学生382人の予測合格確率のヒストグラム。大半は0.9付近で、平均0.763に破線が引かれている" loading="lazy" /><figcaption><b>テスト学生の大半は、高い確信度で合格と予測されています。</b> 実験レポートのある382人のうち、少数が0.3から0.7の間に分布し、平均は0.763です。</figcaption></figure>
+テスト学生の大半は、高い確信度で合格と予測されています。実験レポートのある382人のうち、少数が0.3から0.7の間に分布し、平均は0.763です。
+
+<figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="テスト学生382人の予測合格確率のヒストグラム。大半は0.9付近で、平均0.763に破線が引かれている" loading="lazy" /></figure>

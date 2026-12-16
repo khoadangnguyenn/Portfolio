@@ -623,10 +623,6 @@
   "Cuộn qua trang Cloud Arena đang chạy thật trong 15 giây: trang chủ, sản phẩm, danh sách tin và một bài viết",
   "公開中のCloud Arenaサイトを15秒でスクロール。ホーム、商品、ニュース一覧、記事を順に表示"
  ],
- "A 15-second scroll through the live site, from the home page to the news section.": [
-  "15 giây cuộn qua trang đang chạy thật, từ trang chủ đến mục tin tức.",
-  "公開中のサイトを15秒でスクロールします。ホームからニュースセクションまでを順に表示します。"
- ],
  "The HCMUT Tutoring home page: a blue hero with a search box, a start button and a row of statistics": [
   "Trang chủ HCMUT Tutoring: phần hero nền xanh với ô tìm kiếm, nút kêu gọi bắt đầu và một hàng số liệu thống kê",
   "HCMUT Tutoringのホームページ。検索ボックスと開始ボタンのある青いヒーローと、統計の行"
@@ -786,9 +782,5 @@
  "83% of the last 100 training episodes reached the goal.": [
   "83% của 100 episode huấn luyện cuối tới được đích.",
   "最後の100学習エピソードの83%がゴールに到達。"
- ],
- "How a question becomes an answer. The router sends easy questions down a fast path and hard ones through the hybrid database, one shared Qwen3-8B and a sandbox.": [
-  "Từ câu hỏi đến câu trả lời. Bộ định tuyến đưa câu dễ vào nhánh nhanh, còn câu khó đi qua cơ sở dữ liệu lai, một Qwen3-8B dùng chung và sandbox.",
-  "質問から回答までの流れ。ルーターは簡単な質問を高速パスへ、難しい質問をハイブリッドデータベース、共有のQwen3-8B、サンドボックスへ振り分けます。"
  ]
 }

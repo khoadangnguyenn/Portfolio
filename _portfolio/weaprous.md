@@ -19,9 +19,9 @@ I wrote the core of WeApRous, a small HTTP stack on raw TCP sockets in Python: a
 
 ## Round-robin across three backends
 
-Each backend starts one thread per client and routes by method and path. The proxy in front picks a backend from the Host header, with a counter per host. An unknown host gets a 404. The sample config lists two backends, and this run used three.
+Each backend starts one thread per client and routes by method and path. The proxy in front picks a backend from the Host header, with a counter per host. An unknown host gets a 404. The sample config lists two backends, and this run used three. The proxy spread 30 requests evenly, 10 to each of the three backends.
 
-<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="Bar chart of 10 requests per backend and a dot plot showing the three backends taking turns across 30 requests" loading="lazy" /><figcaption><b>The proxy spread 30 requests evenly, 10 to each of the three backends.</b> Each dot on the right is one request, and the backends take turns in strict rotation.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="Bar chart of 10 requests per backend and a dot plot showing the three backends taking turns across 30 requests" loading="lazy" /><figcaption>Each dot on the right is one request, and the backends take turns in strict rotation.</figcaption></figure>
 
 Proxy log for the first three requests, each sent to the next backend:
 
@@ -53,7 +53,7 @@ Peer: hi from peer A
 
 A Flask demo adds login and registration. It issues a signed token valid for one hour and serves the chat page shown at the top.
 
-<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Login form of the Flask demo with username and password fields" loading="lazy" /><figcaption><b>The demo's login form, with a link to register.</b></figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Login form of the Flask demo with username and password fields" loading="lazy" /></figure>
 
 <!--lang:vi-->
 
@@ -61,9 +61,9 @@ Mình viết phần lõi của WeApRous, một chồng HTTP nhỏ chạy thẳng
 
 ## Round-robin trên ba backend
 
-Mỗi backend mở một thread cho mỗi client và định tuyến theo method và path. Proxy đứng trước chọn backend từ header Host, với một bộ đếm riêng cho từng host. Host lạ nhận về 404. Config mẫu khai báo hai backend, còn lần chạy này dùng ba.
+Mỗi backend mở một thread cho mỗi client và định tuyến theo method và path. Proxy đứng trước chọn backend từ header Host, với một bộ đếm riêng cho từng host. Host lạ nhận về 404. Config mẫu khai báo hai backend, còn lần chạy này dùng ba. Proxy chia đều 30 request, mỗi backend trong ba backend nhận 10.
 
-<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="Biểu đồ cột 10 request cho mỗi backend và biểu đồ chấm cho thấy ba backend nhận lần lượt qua 30 request" loading="lazy" /><figcaption><b>Proxy chia đều 30 request, mỗi backend trong ba backend nhận 10.</b> Mỗi chấm bên phải là một request, và các backend nhận lần lượt theo vòng.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="Biểu đồ cột 10 request cho mỗi backend và biểu đồ chấm cho thấy ba backend nhận lần lượt qua 30 request" loading="lazy" /><figcaption>Mỗi chấm bên phải là một request, và các backend nhận lần lượt theo vòng.</figcaption></figure>
 
 Log của proxy cho ba request đầu, mỗi request đi tới một backend kế tiếp:
 
@@ -95,7 +95,7 @@ Peer: hi from peer A
 
 Bản demo Flask bổ sung đăng nhập và đăng ký. Nó cấp token có chữ ký, hiệu lực một giờ, và phục vụ trang chat ở đầu bài.
 
-<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Form đăng nhập của bản demo Flask với ô tên đăng nhập và mật khẩu" loading="lazy" /><figcaption><b>Form đăng nhập của bản demo, có liên kết sang trang đăng ký.</b></figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Form đăng nhập của bản demo Flask với ô tên đăng nhập và mật khẩu" loading="lazy" /></figure>
 
 <!--lang:ja-->
 
@@ -103,9 +103,9 @@ Bản demo Flask bổ sung đăng nhập và đăng ký. Nó cấp token có ch�
 
 ## 3つのバックエンドへのラウンドロビン
 
-各バックエンドはクライアントごとにスレッドを1つ立て、メソッドとパスでルーティングします。手前のプロキシはHostヘッダーでバックエンドを選び、ホストごとにカウンタを持ちます。未知のホストには404を返します。サンプル設定のバックエンドは2つで、この実行では3つ使いました。
+各バックエンドはクライアントごとにスレッドを1つ立て、メソッドとパスでルーティングします。手前のプロキシはHostヘッダーでバックエンドを選び、ホストごとにカウンタを持ちます。未知のホストには404を返します。サンプル設定のバックエンドは2つで、この実行では3つ使いました。プロキシは30件のリクエストを均等に振り分け、3つのバックエンドが各10件ずつ受け取りました。
 
-<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="バックエンドごとに10件のリクエストを示す棒グラフと、30件のリクエストで3つのバックエンドが交代する様子を示す点のグラフ" loading="lazy" /><figcaption><b>プロキシは30件のリクエストを均等に振り分け、3つのバックエンドが各10件ずつ受け取りました。</b> 右の点が1リクエストで、バックエンドは厳密な順番で交代します。</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="バックエンドごとに10件のリクエストを示す棒グラフと、30件のリクエストで3つのバックエンドが交代する様子を示す点のグラフ" loading="lazy" /><figcaption>右の点が1リクエストで、バックエンドは厳密な順番で交代します。</figcaption></figure>
 
 最初の3リクエストのプロキシログです。リクエストごとに次のバックエンドへ転送されています。
 
@@ -137,4 +137,4 @@ Peer: hi from peer A
 
 Flaskのデモでは、ログインとユーザー登録を追加しています。有効期限1時間の署名付きトークンを発行し、冒頭のチャットページを配信します。
 
-<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Flaskデモのログインフォーム。ユーザー名とパスワードの入力欄がある" loading="lazy" /><figcaption><b>デモのログインフォームです。登録ページへのリンクがあります。</b></figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Flaskデモのログインフォーム。ユーザー名とパスワードの入力欄がある" loading="lazy" /></figure>

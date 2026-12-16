@@ -22,13 +22,13 @@ In a team of three at VNPT Lab, working with Coteccons, I wrote the backend of a
 
 ## Driving from the browser
 
-<figure><img src="{{ site.baseurl }}/images/work/lite3/dashboard.jpg" alt="The control page on a laptop: the robot's live camera view above the movement keys and speed settings" loading="lazy" /><figcaption><b>The control page shows the robot's camera and turns key presses into motion.</b> The status bar reads connected and controlling.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/lite3/dashboard.jpg" alt="The control page on a laptop: the robot's live camera view above the movement keys and speed settings" loading="lazy" /></figure>
 
 W, A, S and D move the robot, Q and E turn it. Three speed modes scale motion to 75%, 100% or 120%. Buttons make it stand, sit or stop at once.
 
 ## On the floor
 
-<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/corridor-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/corridor.mp4"></video><figcaption><b>Walking down a corridor.</b></figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/turns-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/turns.mp4"></video><figcaption><b>Turning between chairs.</b></figcaption></figure></div>
+<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/corridor-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/corridor.mp4"></video><figcaption>Walking down a corridor.</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/turns-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/turns.mp4"></video><figcaption>Turning between chairs.</figcaption></figure></div>
 
 ## How the backend talks to the robot
 
@@ -40,13 +40,13 @@ Trong một nhóm ba người ở VNPT Lab, hợp tác với Coteccons, mình vi
 
 ## Lái robot trên trình duyệt
 
-<figure><img src="{{ site.baseurl }}/images/work/lite3/dashboard.jpg" alt="Trang điều khiển trên laptop: hình camera trực tiếp của robot nằm trên các phím di chuyển và phần chỉnh tốc độ" loading="lazy" /><figcaption><b>Trang điều khiển hiện camera của robot và biến từng lần bấm phím thành chuyển động.</b> Thanh trạng thái báo đã kết nối và đang điều khiển.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/lite3/dashboard.jpg" alt="Trang điều khiển trên laptop: hình camera trực tiếp của robot nằm trên các phím di chuyển và phần chỉnh tốc độ" loading="lazy" /></figure>
 
 W, A, S, D để đi, Q và E để xoay. Ba chế độ tốc độ đưa chuyển động về 75%, 100% hoặc 120%. Các nút bấm cho robot đứng dậy, ngồi xuống hoặc dừng ngay.
 
 ## Chạy thật
 
-<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/corridor-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/corridor.mp4"></video><figcaption><b>Đi dọc hành lang.</b></figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/turns-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/turns.mp4"></video><figcaption><b>Xoay người giữa các dãy ghế.</b></figcaption></figure></div>
+<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/corridor-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/corridor.mp4"></video><figcaption>Đi dọc hành lang.</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/turns-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/turns.mp4"></video><figcaption>Xoay người giữa các dãy ghế.</figcaption></figure></div>
 
 ## Backend nói chuyện với robot thế nào
 
@@ -58,13 +58,13 @@ VNPT LabでCotecconsと協力した3人チームで、私は四足歩行ロボ�
 
 ## ブラウザからの操作
 
-<figure><img src="{{ site.baseurl }}/images/work/lite3/dashboard.jpg" alt="ノートPCに表示した操作ページ。ロボットのライブカメラ映像の下に移動キーと速度設定があります" loading="lazy" /><figcaption><b>操作ページはロボットのカメラ映像を表示し、キー入力を動きに変えます。</b>ステータスバーには接続中・操作中と表示されています。</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/lite3/dashboard.jpg" alt="ノートPCに表示した操作ページ。ロボットのライブカメラ映像の下に移動キーと速度設定があります" loading="lazy" /></figure>
 
 W、A、S、Dで移動し、QとEで旋回します。3つの速度モードで、動きを75%、100%、120%に切り替えます。ボタンで立つ、座る、即時停止ができます。
 
 ## 実際の動き
 
-<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/corridor-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/corridor.mp4"></video><figcaption><b>廊下を歩く様子。</b></figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/turns-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/turns.mp4"></video><figcaption><b>椅子の間で向きを変える様子。</b></figcaption></figure></div>
+<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/corridor-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/corridor.mp4"></video><figcaption>廊下を歩く様子。</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/turns-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/turns.mp4"></video><figcaption>椅子の間で向きを変える様子。</figcaption></figure></div>
 
 ## バックエンドとロボットの通信
 

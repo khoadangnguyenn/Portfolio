@@ -37,7 +37,7 @@ Time slot   2
 
 Each process gets a page table with 256-byte pages, with RAM and up to four swap devices behind it. When RAM is full, the oldest page is swapped out (FIFO). Three system calls list the calls, map memory and kill all processes.
 
-<figure><img src="{{ site.baseurl }}/images/work/simple-os/viewer-memory.jpg" alt="Stacked bytes allocated over time for processes 1, 3 and 5, reaching a peak of 900 bytes" loading="lazy" /><figcaption><b>Bytes allocated per process over the run, peaking at 900.</b> Taken from the simulator's own allocation log, with processes 1, 3 and 5.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/simple-os/viewer-memory.jpg" alt="Stacked bytes allocated over time for processes 1, 3 and 5, reaching a peak of 900 bytes" loading="lazy" /><figcaption>Taken from the simulator's own allocation log, with processes 1, 3 and 5.</figcaption></figure>
 
 ## Test configurations
 
@@ -66,7 +66,7 @@ Time slot   2
 
 Mỗi tiến trình có một bảng trang với trang 256 byte, phía sau là RAM và tối đa bốn thiết bị swap. Khi RAM đầy, trang cũ nhất bị đẩy ra swap (FIFO). Ba lời gọi hệ thống liệt kê các lời gọi, ánh xạ bộ nhớ và kết thúc mọi tiến trình.
 
-<figure><img src="{{ site.baseurl }}/images/work/simple-os/viewer-memory.jpg" alt="Biểu đồ chồng số byte đã cấp phát theo thời gian của tiến trình 1, 3 và 5, đạt đỉnh 900 byte" loading="lazy" /><figcaption><b>Số byte đã cấp phát cho từng tiến trình theo thời gian, cao nhất 900.</b> Lấy từ chính log cấp phát của bộ mô phỏng, gồm tiến trình 1, 3 và 5.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/simple-os/viewer-memory.jpg" alt="Biểu đồ chồng số byte đã cấp phát theo thời gian của tiến trình 1, 3 và 5, đạt đỉnh 900 byte" loading="lazy" /><figcaption>Lấy từ chính log cấp phát của bộ mô phỏng, gồm tiến trình 1, 3 và 5.</figcaption></figure>
 
 ## Cấu hình kiểm thử
 
@@ -95,7 +95,7 @@ Time slot   2
 
 各プロセスは256バイト単位のページを持つページテーブルを持ち、その先にRAMと最大4台のスワップデバイスがあります。RAMがいっぱいになると最も古いページをスワップアウトします（FIFO）。システムコールは3つで、一覧表示、メモリのマッピング、全プロセスの終了です。
 
-<figure><img src="{{ site.baseurl }}/images/work/simple-os/viewer-memory.jpg" alt="プロセス1、3、5の確保バイト数を積み上げた時間推移。ピークは900バイト" loading="lazy" /><figcaption><b>プロセスごとに確保されたバイト数の推移で、最大は900です。</b> シミュレータ自身の確保ログから作成しており、対象はプロセス1、3、5です。</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/simple-os/viewer-memory.jpg" alt="プロセス1、3、5の確保バイト数を積み上げた時間推移。ピークは900バイト" loading="lazy" /><figcaption>シミュレータ自身の確保ログから作成しており、対象はプロセス1、3、5です。</figcaption></figure>
 
 ## テスト設定
 

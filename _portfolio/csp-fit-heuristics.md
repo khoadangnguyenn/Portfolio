@@ -32,7 +32,7 @@ The environment describes each sheet as a grid, with different codes for padding
 
 I ran both policies for 100 episodes each, seeded by the episode index. First Fit Decreasing used 12.6% of the stock sheets on average against 27.6% for Best Fit Decreasing, with lower trim loss too (0.157 against 0.189).
 
-<figure><img src="{{ site.baseurl }}/images/work/csp-fit-heuristics/ffd-vs-bfd.jpg" alt="Two scatter plots over 100 episodes: share of stock sheets used and trim loss, for both policies, with their means" loading="lazy" /><figcaption><b>First Fit Decreasing used fewer sheets and wasted less of each sheet it cut.</b> Each dot is one episode, lines are the means.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/csp-fit-heuristics/ffd-vs-bfd.jpg" alt="Two scatter plots over 100 episodes: share of stock sheets used and trim loss, for both policies, with their means" loading="lazy" /><figcaption>Each dot is one episode, lines are the means.</figcaption></figure>
 
 <!--lang:vi-->
 
@@ -50,7 +50,7 @@ Môi trường biểu diễn mỗi tấm vật liệu thành một lưới, dùn
 
 Mình chạy mỗi chính sách 100 episode, lấy chỉ số episode làm seed. Trung bình, First Fit Decreasing dùng 12,6% số tấm vật liệu, còn Best Fit Decreasing dùng 27,6%. Phần hao hụt (trim loss) của First Fit Decreasing cũng thấp hơn: 0,157 so với 0,189.
 
-<figure><img src="{{ site.baseurl }}/images/work/csp-fit-heuristics/ffd-vs-bfd.jpg" alt="Hai biểu đồ chấm qua 100 episode: tỷ lệ số tấm vật liệu đã dùng và trim loss của hai chính sách, kèm giá trị trung bình" loading="lazy" /><figcaption><b>First Fit Decreasing dùng ít tấm hơn và hao hụt ít hơn trên mỗi tấm đã cắt.</b> Mỗi chấm là một episode, đường ngang là giá trị trung bình.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/csp-fit-heuristics/ffd-vs-bfd.jpg" alt="Hai biểu đồ chấm qua 100 episode: tỷ lệ số tấm vật liệu đã dùng và trim loss của hai chính sách, kèm giá trị trung bình" loading="lazy" /><figcaption>Mỗi chấm là một episode, đường ngang là giá trị trung bình.</figcaption></figure>
 
 <!--lang:ja-->
 
@@ -68,4 +68,4 @@ Best Fit Decreasingは、すべてのシートのすべての位置を調べ、�
 
 両方のポリシーを、エピソード番号をシードにしてそれぞれ100エピソード実行しました。使用した素材シートの割合は平均でFirst Fit Decreasingが12.6%、Best Fit Decreasingが27.6%で、トリムロスもFirst Fit Decreasingの方が低くなりました（0.157対0.189）。
 
-<figure><img src="{{ site.baseurl }}/images/work/csp-fit-heuristics/ffd-vs-bfd.jpg" alt="100エピソードにわたる2つの散布図。両ポリシーの使用シートの割合とトリムロス、およびその平均" loading="lazy" /><figcaption><b>First Fit Decreasingは使うシートが少なく、切ったシートごとの無駄も少なくなりました。</b>点は1エピソード、線は平均です。</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/csp-fit-heuristics/ffd-vs-bfd.jpg" alt="100エピソードにわたる2つの散布図。両ポリシーの使用シートの割合とトリムロス、およびその平均" loading="lazy" /><figcaption>点は1エピソード、線は平均です。</figcaption></figure>
