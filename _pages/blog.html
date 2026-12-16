@@ -1,0 +1,41 @@
+---
+layout: page-resume
+permalink: /blog/
+title: "Blog"
+author_profile: false
+redirect_from:
+  - /year-archive/
+  - /wordpress/blog-posts/
+---
+{% include base_path %}
+{% comment %}
+  Blog (2026-12-16, site audit): one sentence on what the blog is about, the newest post as a featured article with a large picture
+  (it had been one small row on an empty page), then the older posts as rows (_includes/post-card.html, jonbarron.info style).
+  The address moved from /year-archive/ to /blog/; jekyll-redirect-from keeps the old one working (a page-level redirect, not an HTTP 301:
+  GitHub Pages cannot send one).
+{% endcomment %}
+<p class="blog-intro">{% include t.html s="Notes on robotics, computer vision, mathematics and the engineering that makes them work." %} <span class="blog-intro__see">{% include t.html s="See also:" %} <a href="{{ base_path }}/projects/">{% include t.html s="Projects" %}</a> · <a href="{{ base_path }}/publications/">{% include t.html s="Publications" %}</a></span></p>
+{% assign latest = site.posts | first %}
+{% if latest %}
+{% assign words = latest.content | split: "<!--lang:vi-->" | first | strip_html | number_of_words %}
+{% assign mins = words | divided_by: 200 | at_least: 1 %}
+{% assign ex0 = latest.excerpt | strip_html | strip %}
+<article class="bf">
+  {% if latest.thumb %}<a class="bf__img" href="{{ base_path }}{{ latest.url }}" tabindex="-1" aria-hidden="true"><img src="{{ base_path }}{{ latest.thumb }}" alt="" width="1304" height="500" loading="eager"></a>{% endif %}
+  <div class="bf__body">
+    <p class="bf__meta"><span class="pcard__mark">★ {% include t.html s="Featured" %}</span> · <time datetime="{{ latest.date | date: '%Y-%m-%d' }}">{% include tdate.html d=latest.date %}</time> · <span class="t has-vi has-ja" lang="en">{{ mins }} min read</span><span class="t" lang="vi">{{ mins }} phút đọc</span><span class="t" lang="ja">読了 {{ mins }}分</span></p>
+    <h2 class="bf__title"><a href="{{ base_path }}{{ latest.url }}">{% include t.html s=latest.title %}</a></h2>
+    <p class="bf__sum">{% include t.html s=ex0 %}</p>
+    <p class="bf__act"><a class="bf__btn" href="{{ base_path }}{{ latest.url }}">{% include t.html s="Read the article" %} →</a></p>
+  </div>
+</article>
+{% endif %}
+<div class="pc-list">
+{% for post in site.posts offset: 1 %}
+  {% assign words = post.content | split: "<!--lang:vi-->" | first | strip_html | number_of_words %}
+  {% assign mins = words | divided_by: 200 | at_least: 1 %}
+  {% capture meta %}<span class="t has-vi has-ja" lang="en">{{ mins }} min read</span><span class="t" lang="vi">{{ mins }} phút đọc</span><span class="t" lang="ja">読了 {{ mins }}分</span>{% endcapture %}
+  {% assign ex0 = post.excerpt | strip_html | strip %}{% capture ex %}{% include t.html s=ex0 %}{% endcapture %}{% capture ttl %}{% include t.html s=post.title %}{% endcapture %}
+  {% include post-card.html url=post.url title=ttl date=post.date meta=meta excerpt=ex img=post.thumb thumbleft=true %}
+{% endfor %}
+</div>

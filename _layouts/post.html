@@ -27,6 +27,8 @@ layout: default
     <article class="dpost__body">
       {% include tc.html html=content %}
     </article>
-    <p class="dpost__foot"><a href="{{ base_path }}/year-archive/">{% include t.html s="← All posts" %}</a></p>
+    {% comment %} 2026-12-16 (site audit): links from a post to the work it relates to. Front matter `related:` = list of kind, url, title, note. {% endcomment %}
+    {% if page.related %}<aside class="dpost__rel" aria-labelledby="dpost-rel"><h2 id="dpost-rel" class="rs-h">{% include t.html s="Related" %}</h2><ul>{% for r in page.related %}<li><b>{% include t.html s=r.kind %}</b> <a href="{{ base_path }}{{ r.url }}">{{ r.title }}</a>. {% include t.html s=r.note %}</li>{% endfor %}</ul></aside>{% endif %}
+    <p class="dpost__foot"><a href="{{ base_path }}/blog/">{% include t.html s="← All posts" %}</a></p>
   </div>
 </main>

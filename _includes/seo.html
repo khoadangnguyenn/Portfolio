@@ -8,8 +8,8 @@
 
 {% if page.title %}
   {% if page.title == site.title %}
-    {% comment %} 2026-12-16 audit: the home page title repeated the name twice. {% endcomment %}
-    {% assign seo_title = site.title | append: " – Robot Perception and Navigation" %}
+    {% comment %} 2026-12-16 audit: the home page title repeated the name twice; wording from the second audit: "Robotics &amp; Computer Vision Engineer". {% endcomment %}
+    {% assign seo_title = site.title | append: " – Robotics &amp; Computer Vision Engineer" %}
   {% else %}
     {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
   {% endif %}

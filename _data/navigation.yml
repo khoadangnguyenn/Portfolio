@@ -1,5 +1,7 @@
-# Top menu. Portfolio removed 2026-11-25; Projects (/projects/) lists everything by area;
-# CV opens the PDF (files/NguyenDangKhoaCV.pdf, the CV of 2026-11-08).
+# Top menu. Portfolio removed 2026-11-25; Projects (/projects/) lists everything by area.
+# 2026-12-16 (user): the CV item is gone because the CV page repeated the homepage; /cv/ now redirects to the homepage,
+# and the two CV PDFs (files/NguyenDangKhoaCV.pdf, files/NguyenDangKhoaCV_JP.pdf) are download buttons in the homepage header.
+# 2026-12-16 (site audit): Blog moved from /year-archive/ to /blog/ (the old address redirects).
 main:
   - title: "Publications"
     url: /publications/
@@ -8,10 +10,7 @@ main:
     url: /projects/
 
   - title: "Blog"
-    url: /year-archive/
+    url: /blog/
 
   - title: "News"
     url: /news/
-
-  - title: "CV"
-    url: /cv/   # 2026-11-27: CV page like al-folio's; the PDF is linked from its top right

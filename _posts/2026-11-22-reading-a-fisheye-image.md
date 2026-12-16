@@ -10,6 +10,11 @@ tags:
   - fisheye
   - stereo
   - geometry
+related:   # 2026-12-16 (site audit). Camera geometry is the one link to the user's work; no paper on fisheye cameras exists yet, so no research link.
+  - kind: "Project"
+    url: /portfolio/vinbevfusion/
+    title: "ADAS-L4-VinBEVFusion"
+    note: "Six cameras and LiDAR fused into one bird's-eye-view map."
 ---
 
 A fisheye lens bends a whole hemisphere, sometimes more, onto one flat sensor. To get depth out of such an image you first need a rule that says which direction in the world each pixel looks at. That rule is the camera model, and the familiar one stops working at the edge of the picture.
