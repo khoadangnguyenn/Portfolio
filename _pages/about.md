@@ -12,7 +12,7 @@ redirect_from:
 tagline: "AI Engineer · Robotics & Computer Vision"   # user wording 2026-11-26 (LinkedIn headline: "Robotics & Computer Vision")
 ---
 
-Hi, I'm Kane! I'm a final-year Computer Science student at Ho Chi Minh City University of Technology (HCMUT, VNU-HCM) and an AI engineer at Hypmotion. Since 2024 I've also been doing research with the URA Research Group at VNPT Lab, advised by Assoc. Prof. Quan Thanh Tho.
+Hi, I'm Khoa! You can call me by my English name, Kane. I'm a final-year Computer Science student at Ho Chi Minh City University of Technology (HCMUT, VNU-HCM) and an AI engineer at Hypmotion. Since 2024 I've also been doing research with the URA Research Group at VNPT Lab, advised by Assoc. Prof. Quan Thanh Tho.
 
 My current research focuses on **omnidirectional depth estimation** and **visual-inertial 3D reconstruction**, and on efficient perception and navigation models for robots.
 
