@@ -22,8 +22,8 @@
     <div class="work__year pgrid__group" data-area="{{ a.id }}">
       <h3 class="work__y pgrid__h">{% include t.html s=a.name %} <span>{{ list.size }}</span></h3>
       <div class="pgrid">
-        {% for it in list %}{% if it.featured %}{% include project-card.html it=it %}{% endif %}{% endfor %}
-        {% for it in list %}{% unless it.featured %}{% include project-card.html it=it %}{% endunless %}{% endfor %}
+        {% for it in list %}{% if it.featured %}{% capture ci %}{% increment cardn %}{% endcapture %}{% assign cn = ci | plus: 0 %}{% if cn < 3 %}{% assign ld = "eager" %}{% else %}{% assign ld = "lazy" %}{% endif %}{% include project-card.html it=it load=ld %}{% endif %}{% endfor %}
+        {% for it in list %}{% unless it.featured %}{% capture ci %}{% increment cardn %}{% endcapture %}{% assign cn = ci | plus: 0 %}{% if cn < 3 %}{% assign ld = "eager" %}{% else %}{% assign ld = "lazy" %}{% endif %}{% include project-card.html it=it load=ld %}{% endunless %}{% endfor %}
       </div>
     </div>
     {% endif %}

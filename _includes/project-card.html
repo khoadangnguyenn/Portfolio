@@ -1,4 +1,5 @@
 {% comment %}
+  Card images: images/thumbs/<slug>-480.webp and -960.webp (made by tools/make_card_thumbs.py) are used as srcset when they exist.
   One equal-size project card (2026-12-16, user chose the uniform card grid; ref: al-folio /projects/ 3-column grid).
   Call with it = an item of _data/projects.yml. Text and image come from the project page (collection portfolio) when it exists.
 {% endcomment %}
@@ -10,19 +11,23 @@
 {% assign c_about = pg.about | default: it.about %}
 {% assign c_code = pg.code %}{% if c_code == nil and it.repo %}{% assign c_code = gh | append: it.repo %}{% endif %}
 {% assign c_live = pg.live %}
+{% assign c_result = pg.card_result %}
+{% assign c_tid = "pt-" | append: it.title | slugify %}
 {% if it.url %}{% capture c_href %}{{ base_path }}{{ it.url }}{% endcapture %}{% else %}{% assign c_href = c_code %}{% endif %}
 <article class="pcard" data-kind="{{ it.area }}">
-  {% if c_img %}<a class="pcard__img" href="{{ c_href }}" tabindex="-1" aria-hidden="true"><img src="{{ base_path }}{{ c_img }}" alt="" width="960" height="480" loading="{{ include.load | default: 'lazy' }}" decoding="async"></a>{% endif %}
+  {% if c_img %}{% assign c_slug = it.url | split: '/' | last %}{% capture c_t480 %}/images/thumbs/{{ c_slug }}-480.webp{% endcapture %}{% assign c_thumb = site.static_files | where: "path", c_t480 | first %}
+  <a class="pcard__img" href="{{ c_href }}" tabindex="-1" aria-hidden="true">{% if c_thumb %}<img src="{{ base_path }}/images/thumbs/{{ c_slug }}-960.webp" srcset="{{ base_path }}/images/thumbs/{{ c_slug }}-480.webp 480w, {{ base_path }}/images/thumbs/{{ c_slug }}-960.webp 960w" sizes="(max-width: 600px) 92vw, (max-width: 900px) 46vw, 296px" alt="" width="960" height="480" loading="{{ include.load | default: 'lazy' }}" decoding="async">{% else %}<img src="{{ base_path }}{{ c_img }}" alt="" width="960" height="480" loading="{{ include.load | default: 'lazy' }}" decoding="async">{% endif %}</a>{% endif %}
   <div class="pcard__body">
     <p class="pcard__meta">{% if it.featured %}<span class="pcard__mark">★ {% include t.html s="Featured" %}</span> · {% endif %}{% include trange.html start=it.start end=it.end %} · {% case it.kind %}{% when 'paper' %}{% include t.html s="Paper" %}{% when 'writing' %}{% include t.html s="Writing" %}{% when 'repo' %}{% include t.html s="Repo" %}{% else %}{% include t.html s="Project" %}{% endcase %}</p>
-    <h3 class="pcard__title"><a href="{{ c_href }}">{% include t.html s=it.title %}</a></h3>
+    <h3 class="pcard__title" id="{{ c_tid }}"><a href="{{ c_href }}">{% include t.html s=it.title %}</a></h3>
     {% if c_about %}<p class="pcard__about">{% include t.html s=c_about %}</p>{% endif %}
     <p class="pcard__sum">{% include t.html s=c_sum %}</p>
+    {% if c_result %}<p class="pcard__result">{% include t.html s=c_result %}</p>{% endif %}
     {% if pg.stack %}<ul class="pcard__tags" aria-label="Tech stack">{% for s in pg.stack limit: 4 %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
     <p class="pcard__actions">
-      {% if it.url %}<a class="pcard__btn pcard__btn--primary" href="{{ c_href }}">{% include t.html s="View project" %}</a>{% endif %}
-      {% if c_code %}<a class="pcard__btn" href="{{ c_code }}" rel="noopener">{% include icon.html name="github" %}<span class="pcard__lbl">GitHub</span></a>{% endif %}
-      {% if c_live %}{% capture c_site %}{% include t.html s="Site" %}{% endcapture %}<a class="pcard__btn" href="{{ c_live }}" rel="noopener">{% include icon.html name="external" %}<span class="pcard__lbl">{{ c_site }}</span></a>{% endif %}
+      {% if it.url %}<a class="pcard__btn pcard__btn--primary" href="{{ c_href }}" aria-describedby="{{ c_tid }}">{% include t.html s="View project" %}</a>{% endif %}
+      {% if c_code %}<a class="pcard__btn" href="{{ c_code }}" rel="noopener" aria-describedby="{{ c_tid }}">{% include icon.html name="github" %}<span class="pcard__lbl">GitHub</span></a>{% endif %}
+      {% if c_live %}{% capture c_site %}{% include t.html s="Site" %}{% endcapture %}<a class="pcard__btn" href="{{ c_live }}" rel="noopener" aria-describedby="{{ c_tid }}">{% include icon.html name="external" %}<span class="pcard__lbl">{{ c_site }}</span></a>{% endif %}
     </p>
   </div>
 </article>

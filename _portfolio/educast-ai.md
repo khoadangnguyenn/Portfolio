@@ -7,6 +7,7 @@ start: "2026-03"
 end: "2026-03"
 stack: [Python, LightGBM, XGBoost, CatBoost, scikit-learn, pandas]
 code: "https://github.com/khoadangnguyenn/EduCast-AI"
+card_result: "AUPRC 0.89 to 0.96 on every validation fold"
 card_summary: "Predicts student pass probability from lab-report logs with LightGBM, XGBoost and CatBoost, stacked and scored by AUPRC."
 teaser: /images/work/educast-ai/dashboard-folds.jpg
 teaser_alt: "Grouped bars of validation AUPRC for LightGBM, XGBoost, CatBoost and their blend across 7 folds"

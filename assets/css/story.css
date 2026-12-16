@@ -673,6 +673,7 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 .pcard__title a:hover { color: var(--st-link); text-decoration: underline; text-underline-offset: 3px; }
 .pcard__about { margin: 0; font-size: 13.5px; color: var(--st-muted); font-style: italic; }
 .pcard__sum { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--st-ink); }
+.pcard__result { margin: 2px 0 0; padding-left: 9px; border-left: 3px solid var(--st-kicker, var(--st-link)); font-size: 13.5px; line-height: 1.4; font-weight: 600; color: var(--st-ink); }
 .pcard__tags { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
 .pcard__tags li { margin: 0; padding: 3px 8px; border-radius: 999px; background: var(--st-bg-alt); border: 1px solid var(--st-line); font-size: 12px; color: var(--st-ink); }
 .pcard__actions { margin: auto 0 0; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; }

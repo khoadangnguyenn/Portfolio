@@ -127,7 +127,6 @@ Team of four; owner of the news module: [Nhóm 4 người; phụ trách mô-đun
 : ['Cơ sở dữ liệu lai thần kinh–biểu tượng (neuro-symbolic) làm nền cho hệ thống RAG, để LLM không bịa đáp án (hiện tượng ảo giác) ở các câu hỏi logic và vật lý.', 検索拡張生成（RAG）を支えるニューロシンボリックなハイブリッドデータベース。論理や物理の問題でLLMがハルシネーションを起こすのを防ぎます。]
 22 of 25 physics problems (88%) in round 1 of the IEEE IJCNN 2026 EXACT challenge.: [Giải đúng 22/25 bài vật lý (88%) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026., IEEE IJCNN 2026 EXACTチャレンジの第1ラウンドで、物理問題25問中22問（88%）に正解。]
 A multimodal AI model for video retrieval from a national big data repository.: [Mô hình AI đa phương thức tìm kiếm video trong kho dữ liệu lớn quốc gia., 国のビッグデータリポジトリから動画を検索するマルチモーダルAIモデル。]
-A chatbot that integrates with major e-commerce platforms.: [Chatbot kết nối với các sàn thương mại điện tử lớn., 主要なECプラットフォームと連携するチャットボット。]
 ? Lane and free-space detection, and multi-modal BEVFusion trained for bird's-eye-view segmentation on Vietnamese driving data. Found that wrong heading in the labels, not the model, caused a broken map.
 : ['Phát hiện làn đường và vùng xe đi được, rồi huấn luyện BEVFusion đa phương thức để phân đoạn bản đồ góc nhìn từ trên xuống (BEV) trên dữ liệu lái xe ở Việt Nam. Bản đồ bị hỏng vì nhãn ghi sai hướng xe, không phải do mô hình.', 車線と走行可能領域の検出に加え、ベトナムの走行データでマルチモーダルBEVFusionを学習させ、鳥瞰図（BEV）のセグメンテーションを行いました。地図が崩れた原因はモデルではなく、ラベルの向き（ヘディング）の誤りでした。]
 74.2% mIoU and 89.4% drivable-area IoU.: ['mIoU 74,2% và IoU vùng xe đi được 89,4%.', mIoU 74.2%、走行可能領域のIoU 89.4%。]
@@ -161,8 +160,6 @@ Operating system simulations in C.: [Mô phỏng hệ điều hành bằng C., C
 ? 'Redone feature analysis for D-LAPA depth injection: Ridge probes, depth alignment and UMAP smoothness on 138,090 LIBERO-10 frame pairs.'
 : ['Làm lại phân tích đặc trưng khi thêm độ sâu vào D-LAPA: Ridge probe, độ khớp với độ sâu và độ mượt UMAP trên 138.090 cặp khung hình của LIBERO-10.', 'D-LAPAに深度を加えた場合の特徴量分析のやり直し：LIBERO-10の138,090フレームペアでのRidgeプローブ、深度との整合、UMAPの滑らかさ。']
 RGB R² 0.454 to 0.520 with depth features: ['R² của RGB tăng từ 0,454 lên 0,520 khi thêm đặc trưng độ sâu', 深度特徴の追加でRGBのR²が0.454から0.520に向上]
-? 'A FastAPI chatbot service for e-commerce: OpenAI assistant replies, MongoDB chat history and token tracking, Facebook Messenger webhook.'
-: ['Dịch vụ chatbot FastAPI cho thương mại điện tử: trợ lý OpenAI trả lời, MongoDB lưu lịch sử chat và theo dõi token, webhook Facebook Messenger.', EC向けFastAPIチャットボットサービス：OpenAIアシスタントによる返信、MongoDBでのチャット履歴とトークン管理、Facebook Messengerのwebhook。]
 Predicts student pass probability from lab-report logs with LightGBM, XGBoost and CatBoost, stacked and scored by AUPRC.: ['Dự đoán xác suất sinh viên qua môn từ nhật ký bài thí nghiệm bằng LightGBM, XGBoost và CatBoost, ghép bằng stacking và chấm theo AUPRC.', 実験レポートのログから、LightGBM、XGBoost、CatBoostのスタッキングで学生の合格確率を予測し、AUPRCで評価。]
 ? 'The website of our three-person freelance studio: services, pricing, past work, articles and a client area to follow each project.'
 : ['Website của studio freelance ba người: dịch vụ, bảng giá, dự án đã làm, bài viết, và khu vực để khách hàng theo dõi từng dự án.', 3人のフリーランススタジオのWebサイト：サービス、料金、過去の実績、記事、各プロジェクトの進行を確認できるクライアントエリア。]
@@ -198,3 +195,5 @@ More projects, by area: ['Các dự án khác, theo lĩnh vực', その他の�
 View code on GitHub: [Xem mã nguồn trên GitHub, GitHubでコードを見る]
 View project: [Xem dự án, プロジェクトを見る]
 All projects: [Tất cả dự án, すべてのプロジェクト]
+AUPRC 0.89 to 0.96 on every validation fold: ["AUPRC từ 0,89 đến 0,96 ở mọi fold kiểm định", "検証の全フォールドでAUPRC 0.89〜0.96"]
+First Fit Decreasing used 12.6% of the sheets, Best Fit Decreasing 27.6%: ["First Fit Decreasing dùng 12,6% số tấm, Best Fit Decreasing dùng 27,6%", "First Fit Decreasingは素材シートの12.6%、Best Fit Decreasingは27.6%を使用"]

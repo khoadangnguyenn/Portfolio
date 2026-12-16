@@ -13,6 +13,7 @@ teaser: /images/work/csp-fit-heuristics/ffd-bfd-step48.jpg
 teaser_video: /images/work/csp-fit-heuristics/ffd-bfd.mp4   # 2026-12-15, env's own renderer, episode 0, FFD left, BFD right
 teaser_alt: "Two grids of stock sheets side by side, First Fit Decreasing on the left and Best Fit Decreasing on the right, with coloured pieces being placed"
 teaser_caption: "Both policies placing pieces in the same episode, drawn by the environment's own renderer. Left: First Fit Decreasing. Right: Best Fit Decreasing."
+card_result: "First Fit Decreasing used 12.6% of the sheets, Best Fit Decreasing 27.6%"
 card_summary: "Two bin-packing heuristics, First Fit Decreasing and Best Fit Decreasing, written as policies for a 2D cutting stock Gymnasium environment."
 permalink: /portfolio/csp-fit-heuristics/
 ---

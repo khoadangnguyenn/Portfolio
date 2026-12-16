@@ -199,10 +199,6 @@
   "Cuộc thi EXACT của IEEE IJCNN 2026",
   "IEEE IJCNN 2026 EXACTチャレンジ"
  ],
- "The routing and retrieval half of the pipeline. The solver half sits to the right.": [
-  "Nửa định tuyến và truy xuất của pipeline. Nửa bộ giải nằm ở bên phải.",
-  "パイプラインのうち、ルーティングと検索を担う部分です。ソルバー側は右にあります。"
- ],
  "22 of 25 physics problems solved (88%) in round 1 of the IEEE IJCNN 2026 EXACT challenge.": [
   "Giải đúng 22/25 bài vật lý (88%) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026.",
   "IEEE IJCNN 2026 EXACTチャレンジの第1ラウンドで、物理問題25問中22問（88%）に正解。"
@@ -282,10 +278,6 @@
  "E-Commerce Chatbot AI": [
   "E-Commerce Chatbot AI",
   "E-Commerce Chatbot AI"
- ],
- "A FastAPI chatbot backend that answers users with an OpenAI assistant, stores chat history and token usage in MongoDB, and replies on Facebook Messenger.": [
-  "Backend chatbot viết bằng FastAPI: dùng một trợ lý OpenAI để trả lời người dùng, lưu lịch sử chat và lượng token đã dùng vào MongoDB, và nhắn lại trên Facebook Messenger.",
-  "OpenAIのアシスタントでユーザーに返信し、チャット履歴とトークン使用量をMongoDBに保存して、Facebook Messengerでも応答するFastAPI製のチャットボットバックエンド。"
  ],
  "Reading a fisheye image": [
   "Đọc một ảnh mắt cá",
@@ -627,14 +619,6 @@
   "Ba ảnh camera trước đã làm mờ, bên dưới là bản đồ nhãn và bản đồ dự đoán của một khung kiểm định",
   "ぼかした前方カメラ3台の映像と、ある検証フレームのラベルマップと予測マップ"
  ],
- "The API docs that FastAPI generates for the service.": [
-  "FastAPI tự sinh trang tài liệu API này cho dịch vụ.",
-  "FastAPIがこのサービス向けに自動生成するAPIドキュメントです。"
- ],
- "Interactive API documentation page listing the webhook, chatbot, chat history, token tracker and health check routes": [
-  "Trang tài liệu API tương tác liệt kê các route webhook, chatbot, lịch sử chat, theo dõi token và kiểm tra tình trạng",
-  "webhook、チャットボット、チャット履歴、トークントラッカー、ヘルスチェックの各ルートを一覧するインタラクティブなAPIドキュメントページ"
- ],
  "A 15-second scroll through the live Cloud Arena site: home, products, news list and an article": [
   "Cuộn qua trang Cloud Arena đang chạy thật trong 15 giây: trang chủ, sản phẩm, danh sách tin và một bài viết",
   "公開中のCloud Arenaサイトを15秒でスクロール。ホーム、商品、ニュース一覧、記事を順に表示"
@@ -802,5 +786,9 @@
  "83% of the last 100 training episodes reached the goal.": [
   "83% của 100 episode huấn luyện cuối tới được đích.",
   "最後の100学習エピソードの83%がゴールに到達。"
+ ],
+ "How a question becomes an answer. The router sends easy questions down a fast path and hard ones through the hybrid database, one shared Qwen3-8B and a sandbox.": [
+  "Từ câu hỏi đến câu trả lời. Bộ định tuyến đưa câu dễ vào nhánh nhanh, còn câu khó đi qua cơ sở dữ liệu lai, một Qwen3-8B dùng chung và sandbox.",
+  "質問から回答までの流れ。ルーターは簡単な質問を高速パスへ、難しい質問をハイブリッドデータベース、共有のQwen3-8B、サンドボックスへ振り分けます。"
  ]
 }

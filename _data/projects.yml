@@ -50,16 +50,6 @@ items:
     repo: "Video-Retrieval-AI-Agent"
     url: /portfolio/video-retrieval-ai-agent/
     lang: Jupyter Notebook
-  - title: "E-Commerce Chatbot AI"
-    area: llm
-    kind: repo
-    start: "2025-11"
-    end: "2026-03"
-    date_src: github
-    summary: "A chatbot that integrates with major e-commerce platforms."
-    repo: "E-Commerce-Chatbot-AI"
-    url: /portfolio/e-commerce-chatbot-ai/
-    lang: Python
   # ---------- Computer vision
   - title: "ADAS-L4-VinBEVFusion"
     about: "Lane & Freespace 3D Segmentation Detection Models"
