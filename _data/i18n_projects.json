@@ -91,10 +91,6 @@
   "Đồ án môn Introduction to AI, ĐH Bách khoa",
   "授業課題（Introduction to AI、HCMUT）"
  ],
- "Scenario 14 from the simulator: the planner overtakes an obstacle (risk score 0.63).": [
-  "Kịch bản 14 trong trình mô phỏng: bộ lập kế hoạch vượt qua một vật cản (điểm rủi ro 0,63).",
-  "シミュレータのシナリオ14：プランナーが障害物を追い越します（リスクスコア0.63）。"
- ],
  "A* search takes 24–33 ms per scenario. It found a valid path in 90% of urban runs and 100% of highway and fog runs.": [
   "Tìm kiếm A* mất 24–33 ms cho mỗi kịch bản. Thuật toán tìm được đường đi hợp lệ trong 90% lượt chạy đô thị và 100% lượt chạy cao tốc và sương mù.",
   "A*探索の所要時間はシナリオごとに24〜33 ms。有効な経路が見つかった割合は、市街地で90%、高速道路と霧で100%でした。"
@@ -706,10 +702,6 @@
  "The Lite3 robot dog pulling a wheeled cart across a lab floor": [
   "Robot chó Lite3 kéo một xe đẩy có bánh trên sàn phòng lab",
   "ラボの床で車輪付きカートを引くロボット犬Lite3"
- ],
- "The Lite3 pulls a loaded cart across the lab, driven from the web interface.": [
-  "Lite3 kéo một xe đẩy chở đồ qua phòng lab, điều khiển từ giao diện web.",
-  "Webインターフェースから操作し、Lite3が荷物を載せたカートを引いてラボを横切ります。"
  ],
  "A Flask and JavaScript interface that drives the Lite3 quadruped over UDP and streams its camera to the browser.": [
   "Giao diện Flask và JavaScript lái robot bốn chân Lite3 qua UDP và phát camera của nó lên trình duyệt.",

@@ -11,7 +11,6 @@ stack: [Python, Flask, OpenCV, UDP, RTSP, JavaScript, Docker]
 teaser: /images/work/lite3/towing-poster.jpg
 teaser_video: /images/work/lite3/towing.mp4   # 2026-12-15, team demo video (Downloads/Demo_robotDog/Demo.mp4), audio removed
 teaser_alt: "The Lite3 robot dog pulling a wheeled cart across a lab floor"
-teaser_caption: "The Lite3 pulls a loaded cart across the lab, driven from the web interface."
 card_summary: "A Flask and JavaScript interface that drives the Lite3 quadruped over UDP and streams its camera to the browser."
 card_thumb: /images/work/lite3/robot.jpg
 thumb: /images/work/lite3/robot.jpg

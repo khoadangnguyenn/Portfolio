@@ -17,7 +17,6 @@ results:
   - "A* search takes 24–33 ms per scenario. It found a valid path in 90% of urban runs and 100% of highway and fog runs."
 teaser: /images/work/neurodrive-k/rerun-scenario-14.jpg
 teaser_alt: "Grid map of an overtake scenario: the ego vehicle steers around an obstacle to a goal along a cyan path"
-teaser_caption: "Scenario 14 from the simulator: the planner overtakes an obstacle (risk score 0.63)."
 card_summary: "A hybrid driving planner: XGBoost behaviour and risk prediction, a Bayesian risk update, safety rules and A* search on a 120×80 cost grid."
 card_result: "78.2% behaviour accuracy, R² 0.9944, A* under 35 ms"
 permalink: /portfolio/neurodrive-k/
@@ -40,7 +39,7 @@ XGBoost reaches 78.2% accuracy on five-class behaviour prediction, ahead of Rand
 
 ## An overtake, step by step
 
-In scenario 14 the planner routes around an obstacle on a risk-weighted cost grid. The vehicle then drives the path to the goal.
+In scenario 14 (risk score 0.63) the planner routes around an obstacle on a risk-weighted cost grid. The vehicle then drives the path to the goal.
 
 <figure><video controls muted loop playsinline preload="metadata" src="{{ site.baseurl }}/images/work/neurodrive-k/scenario-14.mp4"></video></figure>
 
@@ -73,7 +72,7 @@ XGBoost đạt độ chính xác 78,2% khi dự đoán năm nhóm hành vi, cao 
 
 ## Một pha vượt xe, từng bước
 
-Ở kịch bản 14, bộ lập kế hoạch tìm đường vòng qua vật cản trên lưới chi phí có trọng số rủi ro. Sau đó xe chạy theo đường đó đến đích.
+Ở kịch bản 14 (điểm rủi ro 0,63), bộ lập kế hoạch tìm đường vòng qua vật cản trên lưới chi phí có trọng số rủi ro. Sau đó xe chạy theo đường đó đến đích.
 
 <figure><video controls muted loop playsinline preload="metadata" src="{{ site.baseurl }}/images/work/neurodrive-k/scenario-14.mp4"></video></figure>
 
@@ -106,7 +105,7 @@ XGBoostは5種類の行動予測で精度78.2%に達し、Random Forest（76.2%�
 
 ## 追い越しをステップごとに
 
-シナリオ14では、プランナーがリスクで重み付けしたコストグリッド上で障害物を避ける経路を作ります。車両はその経路をたどってゴールに向かいます。
+シナリオ14（リスクスコア0.63）では、プランナーがリスクで重み付けしたコストグリッド上で障害物を避ける経路を作ります。車両はその経路をたどってゴールに向かいます。
 
 <figure><video controls muted loop playsinline preload="metadata" src="{{ site.baseurl }}/images/work/neurodrive-k/scenario-14.mp4"></video></figure>
 
