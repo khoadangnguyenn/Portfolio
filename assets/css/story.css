@@ -238,6 +238,10 @@ a.work__title:hover { color: var(--st-link); text-decoration: underline; text-un
 .rs-glance dd { margin: 0; display: flex; flex-direction: column; gap: 2px; font-size: 15.5px; color: var(--st-scene-muted); }
 .rs-glance dd b { font-size: 17px; color: var(--st-scene-ink); font-weight: 600; }
 .rs-glance time { font-variant-numeric: tabular-nums; font-size: 14px; }
+/* 2026-12-16: the company name in the Now cell links to its site; same look as the other plain links (inherit colour, thin underline), header colours. */
+.rs-glance dd a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--st-scene-accent) 40%, transparent); transition: color 160ms, text-decoration-color 160ms; }
+.rs-glance dd a:hover, .rs-glance dd a:focus-visible { color: var(--st-scene-accent); text-decoration-color: var(--st-scene-accent); }
 .rs-body { padding-top: 48px; padding-bottom: 8px; }
 .rs-sec { margin-bottom: 44px; }
 .rs-h { font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--st-kicker); margin: 0 0 6px; padding-bottom: 10px; border-bottom: 1.5px solid var(--st-ink); }

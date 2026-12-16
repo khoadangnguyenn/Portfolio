@@ -5,7 +5,7 @@
 glance:
   - label: "Now"
     title: "AI Engineer, R&D"
-    org: "Hypmotion"
+    org: '<a href="https://www.hypmotion.com/">Hypmotion</a>'   # links to the company site (user, 2026-12-16); no i18n entry, so t.html prints it as is
     when: "Oct 2026 – present"
   - label: "Research"
     title: "Student researcher"
@@ -18,7 +18,7 @@ glance:
 experience:
   - when: "Oct 2026 – present"
     title: "AI Engineer, R&D Department"
-    org: "Hypmotion Co., Ltd."
+    org: '<a href="https://www.hypmotion.com/">Hypmotion Co., Ltd.</a>'
     aside: "Ho Chi Minh City, Vietnam"   # right-hand italic, as in the CV PDF (2026-11-27)
   - when: "Feb 2024 – present"
     title: "Student researcher"
