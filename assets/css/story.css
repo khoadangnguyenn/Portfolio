@@ -692,9 +692,11 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 :is(.pgrid, .pcard--paper) a.pcard__btn--primary:hover { background: var(--st-link); border-color: var(--st-link); color: #fff; }
 :is(.pgrid, .pcard--paper) a.pcard__btn:focus-visible, .pcard__title a:focus-visible { outline: 2px solid var(--st-link); outline-offset: 2px; }
 .pgrid-sec .work__head { margin-top: 28px; }
-/* 2026-12-16: with three buttons (project, GitHub, site) the two secondary ones show only their icon, so the row never wraps (Cloud Arena wrapped at 1280). */
-.pcard__actions:has(> :nth-child(3)) .pcard__btn:not(.pcard__btn--primary) .pcard__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pcard__actions:has(> :nth-child(3)) a.pcard__btn:not(.pcard__btn--primary) { width: 36px; padding: 0; justify-content: center; }
+/* 2026-12-16: with three buttons (project, GitHub, site) only the GitHub button (2nd) shows its icon alone; "Site" keeps its label, like on the Freelance Studio card
+   (user). The row still never wraps: measured widths of the row at desktop width, English / Vietnamese / Japanese: 213 / 241 / 263 px of 267 px available (before the 4 px gap). */
+.pcard__actions:has(> :nth-child(3)) { gap: 4px; }
+.pcard__actions:has(> :nth-child(3)) > a.pcard__btn:nth-child(2) .pcard__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pcard__actions:has(> :nth-child(3)) > a.pcard__btn:nth-child(2) { width: 36px; padding: 0; justify-content: center; }
 @media (max-width: 900px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .pgrid-sec { padding: 8px 16px 20px; } .pgrid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .pcard__img img { transition: none; } }
