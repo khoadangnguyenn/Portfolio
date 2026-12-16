@@ -39,7 +39,7 @@ One Qwen3-8B serves every generative step, which keeps the system inside the 8B 
 
 <!--lang:vi-->
 
-Mình là trưởng nhóm bốn người đã xây Neuro-Symbolic RAG, hệ thống giải đúng 22 trên 25 bài vật lý (88%) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026. Mình thiết kế cơ sở dữ liệu lai mà cả hai bộ máy suy luận cùng dùng.
+Mình đã dẫn dắt nhóm bốn người xây dựng Neuro-Symbolic RAG, hệ thống giải đúng 22 trên 25 bài vật lý (88%) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026. Mình thiết kế cơ sở dữ liệu lai dùng chung cho cả hai bộ máy suy luận.
 
 ## Toàn bộ pipeline
 
@@ -49,7 +49,7 @@ Mỗi câu hỏi đi qua một bộ định tuyến thích ứng. Câu dễ đi 
 
 ## Kết quả vòng 1
 
-Ban tổ chức chấm 25 bài vật lý ở vòng 1. 22 bài đúng, 2 bài sai đáp án và 1 bài sai đơn vị. Mỗi bài trả lời trong 7 đến 23 giây.
+Ban tổ chức chấm 25 bài vật lý ở vòng 1: 22 bài đúng, 2 bài sai đáp án và 1 bài sai đơn vị. Mỗi bài trả lời trong 7 đến 23 giây.
 
 <figure><img src="{{ site.baseurl }}/images/work/neuro-symbolic-rag/results-round1.png" alt="Biểu đồ cột 25 bài vật lý vòng 1: 22 bài đúng, 2 bài sai đáp án và 1 bài sai đơn vị, thời gian trả lời mỗi bài từ 7 đến 23 giây" width="2400" height="1140" loading="lazy" /></figure>
 

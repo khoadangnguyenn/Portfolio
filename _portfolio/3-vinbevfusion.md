@@ -63,17 +63,17 @@ Mean IoU stays above the 60% target in every view, reaching 70.1% per frame and 
 
 <!--lang:vi-->
 
-Mình dẫn một nhóm năm người huấn luyện BEVFusion để vẽ bản đồ đường phố Việt Nam từ dữ liệu lái thử của VinFast. Trên 460 khung hình kiểm định, mô hình cuối cùng đạt mean IoU 0,74 và phát hiện được làn ở 99,3% số khung hình, vượt mục tiêu 0,60 và 70%.
+Mình đã dẫn dắt nhóm năm người huấn luyện BEVFusion để vẽ bản đồ đường phố Việt Nam từ dữ liệu lái thử của VinFast. Trên 460 khung hình kiểm định, mô hình cuối cùng đạt mean IoU 0,74 và phát hiện được làn ở 99,3% số khung hình, vượt mục tiêu 0,60 và 70%.
 
 ## Từ 22 phút lái xe đến 2.354 khung huấn luyện
 
-Một chuyến lái 22 phút cho 13.200 lượt quét LiDAR. Mình viết bộ công cụ biến chúng thành 2.354 keyframe theo định dạng nuScenes, kèm nhãn cắt từ HD map của khu thử nghiệm: 1.894 khung để huấn luyện và 460 khung để kiểm định. Trên đường đi, chúng mình còn sửa lỗi cắt ảnh làm mất đường chân trời và lỗi nhãn lẫn mép đường vào vạch phân làn.
+Một chuyến lái 22 phút ghi được 13.200 lượt quét LiDAR. Mình viết bộ công cụ biến chúng thành 2.354 keyframe theo định dạng nuScenes, kèm nhãn cắt từ HD map của khu thử nghiệm: 1.894 khung để huấn luyện và 460 khung để kiểm định. Trong quá trình đó, chúng mình còn sửa lỗi cắt ảnh làm mất đường chân trời và lỗi nhãn lẫn mép đường vào vạch phân làn.
 
 ## Tìm ra lỗi trong nhãn
 
-<figure><img src="{{ site.baseurl }}/images/vinbev/evidence.jpg" alt="Ba ảnh camera trước đã làm mờ, bên dưới là bản đồ nhãn và bản đồ dự đoán của một khung kiểm định" loading="lazy" /><figcaption>Xe vừa dừng ở chỗ sạc và hướng GPS ghi 0°, nên nhãn (bên trái) nằm chéo trên một con đường thẳng. Bên phải: bản đồ của mô hình đầu tiên cho cùng khung hình.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/vinbev/evidence.jpg" alt="Ba ảnh camera trước đã làm mờ, bên dưới là bản đồ nhãn và bản đồ dự đoán của một khung kiểm định" loading="lazy" /><figcaption>Xe vừa dừng ở chỗ sạc và hướng GPS ghi 0°, nên nhãn (bên trái) nằm chéo trên một con đường thẳng. Bên phải: bản đồ mà mô hình đầu tiên dự đoán cho cùng khung hình.</figcaption></figure>
 
-Dưới 0,1 m/s, GPS một ăng-ten ghi hướng là 0°. Xe chạy chậm như vậy trong 24,5% thời gian, nên 33.757 trên 138.009 bản ghi tư thế xe xoay nhãn về hướng Đông. Chúng mình chuyển sang hướng từ INS, vốn giữ đúng hướng xe cả khi đứng yên.
+Dưới 0,1 m/s, GPS một ăng-ten ghi hướng là 0°. Xe chạy chậm như vậy trong 24,5% thời gian, nên 33.757 trên 138.009 bản ghi tư thế xe xoay nhãn về đúng hướng Đông. Chúng mình chuyển sang hướng từ INS, vốn giữ đúng hướng xe cả khi đứng yên.
 
 ## Kết quả
 
@@ -85,17 +85,17 @@ Với nhãn đã sửa, mô hình vượt điểm cao nhất cũ sau hai epoch v
 
 ## Từ một chuyến lái đến 13 bản đồ
 
-Sau khi sửa lỗi, anh trưởng dự án mở rộng dữ liệu huấn luyện lên khoảng 13 bản đồ, trong đó có Ocean Park 1 và 2. Nhờ vậy mô hình không còn học từ một chuyến lái duy nhất. Các điểm số bên dưới đến từ một phép đo khác, trên khoảng 13 bản đồ, nên không so sánh trực tiếp được với 0,74 trên 460 khung hình kiểm định.
+Sau khi sửa lỗi, trưởng dự án mở rộng dữ liệu huấn luyện lên khoảng 13 bản đồ, trong đó có Ocean Park 1 và 2. Nhờ vậy mô hình không còn học từ một chuyến lái duy nhất. Các điểm số bên dưới đến từ một phép đo khác, trên khoảng 13 bản đồ, nên không so sánh được với 0,74 trên 460 khung hình kiểm định.
 
 Mean IoU vượt mục tiêu 60% ở cả ba cách tính, đạt 70,1% khi tính theo từng khung hình và 70,4% khi gộp các khung thành một bản đồ lớn.
 
-<figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU theo từng lớp trên khoảng 13 bản đồ, theo ba cách tính: từng khung hình, bản đồ lớn gộp trung bình, bản đồ lớn gộp Bayes" loading="lazy" /></figure>
+<figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU theo từng lớp trên khoảng 13 bản đồ, theo ba cách tính: từng khung hình, bản đồ lớn gộp bằng trung bình, bản đồ lớn gộp bằng Bayes" loading="lazy" /></figure>
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/map-whole.jpg" alt="Cả một khu phố từ chuyến lái ngày 10/5/2026: bản đồ nhãn bên trái, bản đồ gộp của mô hình bên phải" loading="lazy" /><figcaption>Chuyến lái ngày 10/5/2026. Trái: nhãn lấy từ HD map. Phải: các khung của mô hình gộp bằng Bayes. Vàng là vùng xe đi được, tím là vạch qua đường, xanh lá là vạch phân làn.</figcaption></figure>
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/map-t.jpg" alt="Hai con đường song song nối bằng một đường ngang, từ chuyến lái ngày 19/3/2026: nhãn bên trái, bản đồ gộp của mô hình bên phải" loading="lazy" /><figcaption>Chuyến lái ngày 19/3/2026. Trái: nhãn. Phải: các khung của mô hình gộp bằng trung bình.</figcaption></figure>
 
-<p class="pj-credit">Video camera và dữ liệu bản đồ thuộc về VinFast, được đăng ở đây khi đã có phép. Ảnh camera được thu nhỏ và làm mờ để không nhận ra được khuôn mặt và biển số xe. BEVFusion là công trình của MIT HAN Lab (Liu và cộng sự, ICRA 2023).</p>
+<p class="pj-credit">Video camera và dữ liệu bản đồ thuộc về VinFast, được đăng ở đây khi đã có phép. Ảnh camera được thu nhỏ và làm mờ để không ai nhận ra khuôn mặt hay đọc được biển số xe. BEVFusion là công trình của MIT HAN Lab (Liu và cộng sự, ICRA 2023).</p>
 
 <!--lang:ja-->
 

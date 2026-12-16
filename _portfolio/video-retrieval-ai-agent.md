@@ -33,7 +33,7 @@ I typed four queries into the real UI and recorded the 9.5-second run.
 
 <!--lang:vi-->
 
-Mình làm một hệ thống tìm kiếm video ưu tiên tiếng Việt cho AI Challenge 2025. Gõ một câu mô tả, hệ thống tìm ra khung hình khớp trong hàng giờ video, qua embedding CLIP và chỉ mục FAISS, đằng sau một app FastAPI và React.
+Mình làm một hệ thống tìm kiếm video ưu tiên tiếng Việt cho AI Challenge 2025. Gõ một câu mô tả, hệ thống tìm ra khung hình khớp trong hàng giờ video nhờ embedding CLIP và chỉ mục FAISS, nằm sau một ứng dụng FastAPI và React.
 
 ## Từ câu truy vấn đến khung hình
 
@@ -43,7 +43,7 @@ CLIP ViT-B/32 (512 chiều) tạo embedding cho khung hình và vật thể, lư
 
 ## Bốn truy vấn trong giao diện thật
 
-Mình gõ bốn truy vấn vào giao diện thật và quay lại, video dài 9,5 giây.
+Mình gõ bốn truy vấn vào giao diện thật và quay màn hình, được một video dài 9,5 giây.
 
 <figure><video controls muted loop playsinline preload="metadata" src="{{ site.baseurl }}/images/work/video-retrieval-ai-agent/query-demo.mp4"></video></figure>
 

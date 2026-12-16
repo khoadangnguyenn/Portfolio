@@ -84,7 +84,7 @@
   "NeuroDrive-K"
  ],
  "A modular path planner for autonomous driving that predicts behaviour, scores risk, applies safety rules and plans with A*.": [
-  "Bộ lập đường đi dạng mô-đun cho xe tự lái: dự đoán hành vi, chấm điểm rủi ro, áp luật an toàn và tìm đường bằng A*.",
+  "Bộ lập kế hoạch đường đi dạng mô-đun cho xe tự lái: dự đoán hành vi, chấm điểm rủi ro, áp luật an toàn và tìm đường bằng A*.",
   "行動を予測し、リスクを評価し、安全ルールを適用したうえでA*で経路を計画する、自動運転向けのモジュール型経路プランナー。"
  ],
  "Course project, Introduction to AI, HCMUT": [
@@ -156,7 +156,7 @@
   "WeApRous"
  ],
  "A small HTTP stack on raw TCP sockets: a virtual-host reverse proxy with round-robin, a REST router and two peer-to-peer chats.": [
-  "Một HTTP stack nhỏ viết trên socket TCP thuần: reverse proxy theo virtual host có chia tải round-robin, một router REST và hai ứng dụng chat peer-to-peer.",
+  "Một HTTP stack nhỏ viết trên socket TCP thuần: reverse proxy theo virtual host có chia tải round-robin, một bộ định tuyến REST và hai ứng dụng chat peer-to-peer.",
   "生のTCPソケットで組んだ小さなHTTPスタック。ラウンドロビン対応のバーチャルホスト型リバースプロキシ、RESTルーター、2つのP2Pチャットで構成しています。"
  ],
  "Course assignment, CO3093/CO3094 (HCMUT)": [
@@ -168,11 +168,11 @@
   "Freelance Studio"
  ],
  "Our studio's website: services, pricing, past projects and a client area for websites, apps, AI and games built to order.": [
-  "Website của studio chúng mình, nơi nhận làm theo yêu cầu website, ứng dụng, AI và game: dịch vụ, bảng giá, dự án đã làm và khu vực dành cho khách hàng.",
+  "Trang web của studio chúng mình: dịch vụ, bảng giá, các dự án đã làm và khu vực dành cho khách hàng đặt làm trang web, ứng dụng, AI và game.",
   "Webサイト、アプリ、AI、ゲームを受注制作するスタジオのサイト。サービス、料金、過去の実績、クライアントエリアを載せています。"
  ],
  "Freelance studio with two HCMUT classmates": [
-  "Studio freelance cùng hai bạn cùng lớp ở ĐH Bách khoa",
+  "Studio freelance cùng hai bạn học ở ĐH Bách khoa",
   "HCMUTの同級生2人と運営するフリーランススタジオ"
  ],
  "EduCast AI": [
@@ -180,7 +180,7 @@
   "EduCast AI"
  ],
  "A gradient-boosting ensemble that predicts the probability a student passes, from lab-report submission logs.": [
-  "Mô hình ensemble gradient boosting dự đoán xác suất sinh viên qua môn, dựa trên nhật ký nộp bài thí nghiệm.",
+  "Mô hình ensemble gradient boosting dự đoán xác suất sinh viên qua môn, dựa trên nhật ký nộp báo cáo thí nghiệm.",
   "実験レポートの提出ログから学生の合格確率を予測する、勾配ブースティングのアンサンブルモデル。"
  ],
  "Neuro-Symbolic RAG": [
@@ -188,7 +188,7 @@
   "Neuro-Symbolic RAG"
  ],
  "A retrieval and solver pipeline that answers physics and logic questions with Z3 and SymPy instead of letting a small LLM guess.": [
-  "Pipeline truy xuất kết hợp bộ giải: Z3 và SymPy trả lời câu hỏi vật lý và logic, thay vì để một LLM nhỏ tự đoán.",
+  "Pipeline truy xuất và giải, dùng Z3 và SymPy trả lời câu hỏi vật lý và logic thay vì để một LLM nhỏ tự đoán.",
   "検索とソルバーを組み合わせたパイプライン。小さなLLMに答えを推測させず、Z3とSymPyで物理と論理の問題を解きます。"
  ],
  "IEEE IJCNN 2026 EXACT challenge": [
@@ -232,7 +232,7 @@
   "Cloud Arena"
  ],
  "A game-server rental website with a shop, news section and admin dashboard, on a hand-written PHP MVC core.": [
-  "Website cho thuê máy chủ game, có cửa hàng, mục tin tức và trang quản trị, chạy trên lõi MVC viết tay bằng PHP.",
+  "Trang web cho thuê máy chủ game, có cửa hàng, mục tin tức và trang quản trị, chạy trên lõi MVC viết tay bằng PHP.",
   "ショップ、ニュース、管理ダッシュボードを備えたゲームサーバーレンタルサイト。PHPで自作したMVCコアの上で動きます。"
  ],
  "Web programming course project": [
@@ -264,7 +264,7 @@
   "Video Retrieval AI Agent"
  ],
  "A Vietnamese-first video search system: text queries find matching frames through CLIP embeddings and a FAISS index, behind a FastAPI and React app.": [
-  "Hệ thống tìm video ưu tiên tiếng Việt: gõ câu mô tả là tìm ra khung hình khớp nhờ embedding CLIP và chỉ mục FAISS, chạy sau một ứng dụng FastAPI và React.",
+  "Hệ thống tìm video ưu tiên tiếng Việt: gõ câu mô tả là tìm ra khung hình khớp nhờ embedding CLIP và chỉ mục FAISS, phục vụ qua một ứng dụng FastAPI và React.",
   "ベトナム語を主な対象にした動画検索システム。テキストのクエリから、CLIP埋め込みとFAISSインデックスで一致するフレームを探します。アプリはFastAPIとReactで構成しています。"
  ],
  "AI Challenge 2025": [
@@ -304,7 +304,7 @@
   "ADAS-L4 VinBEVFusion：VinFastとの鳥瞰図セグメンテーション"
  ],
  "NeuroDrive-K: path planning for autonomous driving": [
-  "NeuroDrive-K: lập đường đi cho xe tự lái",
+  "NeuroDrive-K: lập kế hoạch đường đi cho xe tự lái",
   "NeuroDrive-K：自動運転の経路計画"
  ],
  "Oracle: dangerous-link checker": [
@@ -352,7 +352,7 @@
   "前へ"
  ],
  "Next": [
-  "Sau",
+  "Tiếp",
   "次へ"
  ],
  "fisheye": [
@@ -616,7 +616,7 @@
   "ぼかした前方カメラ3台の映像と、ある検証フレームのラベルマップと予測マップ"
  ],
  "A 15-second scroll through the live Cloud Arena site: home, products, news list and an article": [
-  "Cuộn qua trang Cloud Arena đang chạy thật trong 15 giây: trang chủ, sản phẩm, danh sách tin và một bài viết",
+  "Cuộn qua trang Cloud Arena đang hoạt động trong 15 giây: trang chủ, sản phẩm, danh sách tin và một bài viết",
   "公開中のCloud Arenaサイトを15秒でスクロール。ホーム、商品、ニュース一覧、記事を順に表示"
  ],
  "The HCMUT Tutoring home page: a blue hero with a search box, a start button and a row of statistics": [
@@ -640,7 +640,7 @@
   "リスク回帰では、XGBoostがR² 0.9944、MAE 0.0077（Decision TreeはR² 0.9534）。"
  ],
  "Scheduler timeline from a real run: 8 processes time-sliced across 4 CPUs, parsed from the simulator's own output.": [
-  "Dòng thời gian của bộ lập lịch trong một lần chạy thật: 8 tiến trình chia khe thời gian trên 4 CPU, đọc từ chính output của bộ mô phỏng.",
+  "Dòng thời gian của bộ lập lịch trong một lần chạy thật: 8 tiến trình chia khe thời gian trên 4 CPU, đọc từ chính đầu ra của bộ mô phỏng.",
   "実際の実行から作ったスケジューラのタイムラインです。8つのプロセスが4つのCPUにタイムスライスで割り当てられ、シミュレータ自身の出力を解析しています。"
  ],
  "Timeline of 8 processes scheduled on 4 CPUs, one colour per process": [
@@ -664,7 +664,7 @@
   "登録用とアップロード用のエンドポイントを一覧表示したバックエンドのSwaggerページ"
  ],
  "Validation AUPRC per fold stays between 0.89 and 0.96. The fold means are 0.941 for LightGBM, 0.934 for XGBoost, 0.947 for CatBoost and 0.940 for the blend.": [
-  "AUPRC validation của từng fold nằm trong khoảng 0,89 đến 0,96. Trung bình các fold là 0,941 với LightGBM, 0,934 với XGBoost, 0,947 với CatBoost và 0,940 với bản blend.",
+  "AUPRC kiểm định của từng fold nằm trong khoảng 0,89 đến 0,96. Trung bình các fold là 0,941 với LightGBM, 0,934 với XGBoost, 0,947 với CatBoost và 0,940 với bản blend.",
   "foldごとの検証AUPRCは0.89から0.96の範囲に収まっています。foldの平均は、LightGBMが0.941、XGBoostが0.934、CatBoostが0.947、ブレンドが0.940です。"
  ],
  "The React search UI returns the top 10 matches for a text query in 0.03 s. These screens use a demo index built from Big Buck Bunny.": [
@@ -672,7 +672,7 @@
   "Reactの検索UIは、テキストクエリに対して上位10件の一致結果を0.03秒で返します。これらの画面は、Big Buck Bunnyから作ったデモ用インデックスを使っています。"
  ],
  "Grouped bars of validation AUPRC for LightGBM, XGBoost, CatBoost and their blend across 7 folds": [
-  "Biểu đồ cột nhóm AUPRC validation của LightGBM, XGBoost, CatBoost và bản blend qua 7 fold",
+  "Biểu đồ cột nhóm AUPRC kiểm định của LightGBM, XGBoost, CatBoost và bản blend qua 7 fold",
   "LightGBM、XGBoost、CatBoost、およびそのブレンドの検証AUPRCを7 foldにわたって示した棒グラフ"
  ],
  "The React search UI showing ten frames returned for the query a rabbit under a tree, each with frame number, score and timestamp": [
@@ -684,7 +684,7 @@
   "Vision Interface for Lite 3"
  ],
  "A browser interface that drives the Lite3 quadruped robot and streams its camera live, built at VNPT Lab with Coteccons.": [
-  "Giao diện trình duyệt lái robot bốn chân Lite3 và phát camera trực tiếp, làm ở VNPT Lab cùng Coteccons.",
+  "Giao diện trình duyệt lái robot bốn chân Lite3 và phát hình camera trực tiếp, làm ở VNPT Lab cùng Coteccons.",
   "四足歩行ロボットLite3をブラウザから操作し、カメラ映像をライブ配信するインターフェース。VNPT LabとCotecconsで開発しました。"
  ],
  "Jan – Mar 2026": [
@@ -704,11 +704,11 @@
   "ラボの床で車輪付きカートを引くロボット犬Lite3"
  ],
  "A Flask and JavaScript interface that drives the Lite3 quadruped over UDP and streams its camera to the browser.": [
-  "Giao diện Flask và JavaScript lái robot bốn chân Lite3 qua UDP và phát camera của nó lên trình duyệt.",
+  "Giao diện Flask và JavaScript lái robot bốn chân Lite3 qua UDP và phát hình camera của robot lên trình duyệt.",
   "UDPで四足歩行ロボットLite3を操作し、カメラ映像をブラウザに配信するFlaskとJavaScriptのインターフェース。"
  ],
  "The Lite3 quadruped robot standing on a paved path": [
-  "Robot bốn chân Lite3 đứng trên lối đi lát gạch",
+  "Robot bốn chân Lite3 đứng trên lối đi được lát",
   "舗装された道に立つ四足歩行ロボットLite3"
  ],
  "Backend, 3 people · VNPT Lab × Coteccons": [
@@ -736,7 +736,7 @@
   "2つの素材シートのグリッドを並べたもの。左がFirst Fit Decreasing、右がBest Fit Decreasingで、色付きのピースが配置されていきます"
  ],
  "Both policies placing pieces in the same episode, drawn by the environment's own renderer. Left: First Fit Decreasing. Right: Best Fit Decreasing.": [
-  "Hai chính sách xếp mảnh trong cùng một episode, do chính bộ vẽ của môi trường tạo ra. Trái: First Fit Decreasing. Phải: Best Fit Decreasing.",
+  "Hai chính sách xếp mảnh trong cùng một episode, do chính renderer của môi trường vẽ ra. Trái: First Fit Decreasing. Phải: Best Fit Decreasing.",
   "同じエピソードで両ポリシーがピースを配置する様子を、環境自身のレンダラーで描いたものです。左：First Fit Decreasing。右：Best Fit Decreasing。"
  ],
  "ADAS-L4-VinBEVFusion": [
@@ -744,7 +744,7 @@
   "ADAS-L4-VinBEVFusion"
  ],
  "Lane & Freespace 3D Segmentation Detection Models": [
-  "Mô hình phân đoạn 3D cho làn đường và vùng xe đi được",
+  "Mô hình phát hiện và phân đoạn 3D cho làn đường và vùng xe đi được",
   "車線と走行可能領域の3Dセグメンテーション検出モデル"
  ],
  "View project": [

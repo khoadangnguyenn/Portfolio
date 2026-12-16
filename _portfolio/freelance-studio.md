@@ -42,23 +42,23 @@ Hourly work is prepaid in packages. Only approved minutes are deducted, and time
 
 <!--lang:vi-->
 
-Freelance Studio là website đang chạy thật của nhóm chúng mình, ba sinh viên Khoa học Máy tính ở ĐH Bách khoa, tại auratyc.info.vn. Khách hàng ở Việt Nam tìm và thuê chúng mình ở đó để làm website, ứng dụng, chatbot AI và web game. Mình là trưởng nhóm.
+Freelance Studio là trang web đang hoạt động tại auratyc.info.vn của nhóm chúng mình, ba sinh viên ngành khoa học máy tính ở ĐH Bách khoa. Khách hàng ở Việt Nam vào đó để tìm và thuê nhóm làm trang web, ứng dụng, chatbot AI và game web. Mình là trưởng nhóm.
 
 ## Bốn dịch vụ
 
 Mỗi dịch vụ có trang riêng, viết cho những khách có thể chưa có bản mô tả yêu cầu.
 
-<figure><img src="{{ site.baseurl }}/images/work/auratyc/services-cards.jpg" alt="Bốn thẻ dịch vụ: thiết kế website, lập trình ứng dụng, chatbot và AI, lập trình game" loading="lazy" /></figure>
+<figure><img src="{{ site.baseurl }}/images/work/auratyc/services-cards.jpg" alt="Bốn thẻ dịch vụ: thiết kế trang web, lập trình ứng dụng, chatbot và AI, lập trình game" loading="lazy" /></figure>
 
 ## Các dự án đã làm
 
-Đến nay có năm dự án: một nền tảng học tiếng Anh, một cổng thông tin lớp học, một nền tảng học Vật lý cấp ba và hai web game giáo dục.
+Đến nay có năm dự án: một nền tảng học tiếng Anh, một cổng thông tin lớp học, một nền tảng học vật lý cấp ba và hai game web giáo dục.
 
 <figure><img src="{{ site.baseurl }}/images/work/auratyc/portfolio-cards.jpg" alt="Thẻ dự án Ms.Ngan Center và Sổ lớp NQĐ, mỗi thẻ có ảnh chụp sản phẩm" loading="lazy" /></figure>
 
 ## Một dự án chạy thế nào
 
-Dự án làm sản phẩm có báo giá với phạm vi cố định: khách cọc 10% sau khi chấp nhận báo giá, 90% còn lại trả sau khi bàn giao. Khu vực khách hàng gom các mốc tiến độ, tin nhắn và tài liệu vào một chỗ.
+Dự án làm sản phẩm được báo giá với phạm vi cố định: khách cọc 10% sau khi chấp nhận báo giá, 90% còn lại trả sau khi bàn giao. Khu vực dành cho khách hàng gom các mốc tiến độ, tin nhắn và tài liệu vào một chỗ.
 
 <figure><img src="{{ site.baseurl }}/images/work/auratyc/process.jpg" alt="Phần quy trình với ba bước đánh số, từ buổi trao đổi đầu tiên đến lúc bắt đầu làm" loading="lazy" /></figure>
 

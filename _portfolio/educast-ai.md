@@ -44,11 +44,11 @@ Mình viết EduCast AI, một mô hình tổ hợp (ensemble) gradient boosting
 
 ## Từ nhật ký đến một điểm số
 
-Khoảng 25.000 báo cáo thí nghiệm được gộp thành một dòng cho mỗi sinh viên. Ba mô hình boosting độ sâu 4 huấn luyện theo kiểm định chéo 7 phần phân tầng. Hai cách blend được lấy trung bình: trọng số cố định 0,35, 0,35 và 0,30, và một meta-learner hồi quy logistic (C=0.1).
+Khoảng 25.000 báo cáo thí nghiệm được gộp thành một dòng cho mỗi sinh viên. Ba mô hình boosting độ sâu 4 huấn luyện theo kiểm định chéo 7 phần phân tầng. Kết quả của hai cách blend được lấy trung bình: trọng số cố định 0,35, 0,35 và 0,30, và một meta-learner hồi quy logistic (C = 0,1).
 
 ## Điểm số của lần chạy
 
-Chỉ 893 sinh viên có nhãn qua môn, và nhãn bị mất cân bằng. Nên mình chấm bằng AUPRC, theo từng fold và theo out-of-fold.
+Chỉ 893 sinh viên có nhãn qua môn, và nhãn bị mất cân bằng. Vì vậy mình chấm bằng AUPRC, theo từng fold và theo out-of-fold.
 
 ```text
 ==================================================
@@ -59,7 +59,7 @@ Mean Fold AUPRC: 0.93965 ± 0.01593
 
 ## Dự đoán cho sinh viên trong tập test
 
-Phần lớn sinh viên test được dự đoán qua môn với độ tin cậy cao. Trong 382 sinh viên có báo cáo thí nghiệm, một đuôi nhỏ nằm giữa 0,3 và 0,7, và giá trị trung bình là 0,763.
+Phần lớn sinh viên test được dự đoán qua môn với độ tin cậy cao. Trong 382 sinh viên có báo cáo thí nghiệm, một nhóm nhỏ nằm trong khoảng 0,3 đến 0,7, và giá trị trung bình là 0,763.
 
 <figure><img src="{{ site.baseurl }}/images/work/educast-ai/dashboard-students.jpg" alt="Histogram xác suất qua môn dự đoán cho 382 sinh viên trong tập test, phần lớn gần 0,9, có đường nét đứt ở giá trị trung bình 0,763" loading="lazy" /></figure>
 

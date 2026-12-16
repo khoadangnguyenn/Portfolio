@@ -39,17 +39,17 @@ Plain PHP 8.2 and a hand-written MVC core run the shop and a separate admin dash
 
 <!--lang:vi-->
 
-Cloud Arena là website cho thuê máy chủ game, đang chạy thật trên Vercel dưới thương hiệu G-SERVER. Bốn người chúng mình làm nó cho môn lập trình web. Mình làm mục tin tức.
+Cloud Arena là trang web cho thuê máy chủ game, đang hoạt động trên Vercel dưới thương hiệu G-SERVER. Bốn người chúng mình làm nó cho môn lập trình web. Mình làm mục tin tức.
 
 ## Mục tin tức
 
-Người đọc lọc bài theo từ khoá và chuyên mục, kèm tin nóng và tin đang thịnh hành.
+Người đọc lọc bài theo từ khóa và chuyên mục, kèm tin nóng và tin đang thịnh hành.
 
 <figure><img src="{{ site.baseurl }}/images/work/cloud-arena/news-list.jpg" alt="Trang tin tức The Feed với các nút chuyên mục, ô tìm kiếm, một bài nổi bật và một bài bên cạnh" width="1280" height="800" loading="lazy" /></figure>
 
 ## Một bài viết và phía biên tập
 
-Trang bài viết đếm lượt xem theo IP và referrer, có bình luận và lượt thích. Ở phía quản trị, biên tập viên thêm, sửa, xoá bài, tải ảnh lên, và xem số liệu thống kê cùng điểm SEO của từng bài.
+Trang bài viết đếm lượt xem theo IP và referrer, có bình luận và lượt thích. Ở phía quản trị, biên tập viên thêm, sửa, xóa bài, tải ảnh lên, và xem số liệu thống kê cùng điểm SEO của từng bài.
 
 <figure><img src="{{ site.baseurl }}/images/work/cloud-arena/news-article.jpg" alt="Trang bài viết có tác giả, ngày đăng, bộ đếm lượt xem, nút chia sẻ và danh sách bài đang thịnh hành" width="1280" height="800" loading="lazy" /></figure>
 

@@ -57,15 +57,15 @@ A Flask demo adds login and registration. It issues a signed token valid for one
 
 <!--lang:vi-->
 
-Mình viết phần lõi của WeApRous, một chồng HTTP nhỏ chạy thẳng trên socket TCP bằng Python: backend đa luồng, reverse proxy chia tải round-robin và hai ứng dụng chat peer-to-peer. Đây là bài tập lớn của môn mạng máy tính (CO3093/CO3094 ở ĐH Bách khoa).
+Mình viết phần lõi của WeApRous, một HTTP stack nhỏ chạy thẳng trên socket TCP bằng Python: backend đa luồng, reverse proxy chia tải round-robin và hai ứng dụng chat peer-to-peer. Đây là bài tập lớn của môn mạng máy tính (CO3093/CO3094 ở ĐH Bách khoa).
 
 ## Round-robin trên ba backend
 
-Mỗi backend mở một thread cho mỗi client và định tuyến theo method và path. Proxy đứng trước chọn backend từ header Host, với một bộ đếm riêng cho từng host. Host lạ nhận về 404. Config mẫu khai báo hai backend, còn lần chạy này dùng ba. Proxy chia đều 30 request, mỗi backend trong ba backend nhận 10.
+Mỗi backend mở một luồng cho mỗi client và định tuyến theo method và path. Proxy đứng trước chọn backend từ header Host, với một bộ đếm riêng cho từng host. Host lạ nhận mã 404. Cấu hình mẫu khai báo hai backend, còn lần chạy này dùng ba. Proxy chia đều 30 yêu cầu cho ba backend, mỗi backend nhận 10.
 
-<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="Biểu đồ cột 10 request cho mỗi backend và biểu đồ chấm cho thấy ba backend nhận lần lượt qua 30 request" loading="lazy" /><figcaption>Mỗi chấm bên phải là một request, và các backend nhận lần lượt theo vòng.</figcaption></figure>
+<figure><img src="{{ site.baseurl }}/images/work/weaprous/rr-requests-per-backend.jpg" alt="Biểu đồ cột 10 yêu cầu cho mỗi backend và biểu đồ chấm cho thấy ba backend nhận lần lượt qua 30 yêu cầu" loading="lazy" /><figcaption>Mỗi chấm bên phải là một yêu cầu, và các backend nhận lần lượt theo đúng thứ tự vòng.</figcaption></figure>
 
-Log của proxy cho ba request đầu, mỗi request đi tới một backend kế tiếp:
+Log của proxy cho ba yêu cầu đầu, mỗi yêu cầu đi tới một backend kế tiếp:
 
 ```text
 [Proxy] Applying round-robin for app2.local
@@ -78,7 +78,7 @@ Log của proxy cho ba request đầu, mỗi request đi tới một backend k�
 
 ## Hai ứng dụng chat peer-to-peer
 
-Một chat là một-một qua TCP: một bên lắng nghe trên một cổng, bên kia kết nối vào. Chat còn lại dùng tracker. Mỗi peer đăng ký, xin danh sách peer dạng JSON rồi nhắn trực tiếp cho từng peer.
+Một ứng dụng chat nhắn một-một qua TCP: một bên lắng nghe trên một cổng, bên kia kết nối vào. Ứng dụng còn lại dùng tracker. Mỗi peer đăng ký, xin danh sách peer dạng JSON rồi nhắn trực tiếp cho từng peer.
 
 Console của hai peer trên cùng một máy, peer lắng nghe trước, rồi tới peer kết nối:
 
@@ -93,7 +93,7 @@ Peer: hi from peer A
 
 ## Bản demo Flask có đăng nhập
 
-Bản demo Flask bổ sung đăng nhập và đăng ký. Nó cấp token có chữ ký, hiệu lực một giờ, và phục vụ trang chat ở đầu bài.
+Bản demo Flask bổ sung đăng nhập và đăng ký. Bản demo cấp token có chữ ký, hiệu lực một giờ, và trả về trang chat như ở ảnh đầu trang.
 
 <figure><img src="{{ site.baseurl }}/images/work/weaprous/flask-login.jpg" alt="Form đăng nhập của bản demo Flask với ô tên đăng nhập và mật khẩu" loading="lazy" /></figure>
 

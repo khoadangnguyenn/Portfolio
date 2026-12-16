@@ -45,13 +45,13 @@ A plain-text config sets time slice, CPU count, RAM and swap sizes, and each pro
 
 <!--lang:vi-->
 
-Mình làm bài mô phỏng hệ điều hành chuẩn của môn CO2018 ở ĐH Bách khoa, viết bằng C, khoảng 2.550 dòng. Bài có bộ lập lịch hàng đợi đa mức chạy trên nhiều CPU, bộ nhớ phân trang có swap và các lời gọi hệ thống. Cả 12 cấu hình kiểm thử đều có sẵn output trace đã lưu.
+Mình làm bài mô phỏng hệ điều hành chuẩn của môn CO2018 ở ĐH Bách khoa, viết bằng C, khoảng 2.550 dòng. Bài có bộ lập lịch hàng đợi đa mức chạy trên nhiều CPU, bộ nhớ phân trang có swap và các lời gọi hệ thống. Cả 12 cấu hình kiểm thử đều có sẵn bản trace đầu ra đã lưu.
 
 ## Bộ lập lịch chạy thế nào
 
-Bộ lập lịch có 140 mức ưu tiên, có mutex bảo vệ. Hàng đợi thứ i được 140 trừ i khe thời gian mỗi vòng, và các bộ đếm đặt lại khi không còn hàng đợi nào chạy được. Mỗi CPU mô phỏng là một thread, và tất cả dùng chung một đồng hồ.
+Tập hàng đợi có 140 mức ưu tiên, được một mutex bảo vệ. Hàng đợi thứ i được 140 trừ i khe thời gian mỗi vòng, và các bộ đếm đặt lại khi không còn hàng đợi nào chạy được. Mỗi CPU mô phỏng là một luồng (thread), và tất cả dùng chung một đồng hồ.
 
-Output console của chính lần chạy này, hai khe thời gian đầu tiên:
+Đầu ra trên console của chính lần chạy này, hai khe thời gian đầu tiên:
 
 ```text
 Time slot   1
@@ -64,13 +64,13 @@ Time slot   2
 
 ## Bộ nhớ và lời gọi hệ thống
 
-Mỗi tiến trình có một bảng trang với trang 256 byte, phía sau là RAM và tối đa bốn thiết bị swap. Khi RAM đầy, trang cũ nhất bị đẩy ra swap (FIFO). Ba lời gọi hệ thống liệt kê các lời gọi, ánh xạ bộ nhớ và kết thúc mọi tiến trình.
+Mỗi tiến trình có một bảng trang, mỗi trang 256 byte, phía sau là RAM và tối đa bốn thiết bị swap. Khi RAM đầy, trang cũ nhất bị đẩy ra swap (FIFO). Ba lời gọi hệ thống lần lượt liệt kê các lời gọi, ánh xạ bộ nhớ và kết thúc mọi tiến trình.
 
 <figure><img src="{{ site.baseurl }}/images/work/simple-os/viewer-memory.jpg" alt="Biểu đồ chồng số byte đã cấp phát theo thời gian của tiến trình 1, 3 và 5, đạt đỉnh 900 byte" loading="lazy" /><figcaption>Lấy từ chính log cấp phát của bộ mô phỏng, gồm tiến trình 1, 3 và 5.</figcaption></figure>
 
 ## Cấu hình kiểm thử
 
-Một file cấu hình dạng văn bản thuần đặt time slice, số CPU, dung lượng RAM và swap, cùng thời điểm bắt đầu, chương trình và độ ưu tiên của từng tiến trình. 14 file chương trình chứa các bước. 12 cấu hình chạy từ 1 CPU đến 4 CPU, có phân trang với RAM 1 KB, 4 KB và 1 MB.
+Một tệp cấu hình dạng văn bản thuần đặt time slice, số CPU, dung lượng RAM và swap, cùng thời điểm bắt đầu, chương trình và độ ưu tiên của từng tiến trình. Có 14 tệp chương trình chứa các bước. Cả 12 cấu hình chạy từ 1 CPU đến 4 CPU, có phân trang với RAM 1 KB, 4 KB và 1 MB.
 
 <!--lang:ja-->
 

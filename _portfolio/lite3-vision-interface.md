@@ -35,21 +35,21 @@ The Flask API sends each command to the robot's motion host as a UDP packet and 
 
 <!--lang:vi-->
 
-Trong một nhóm ba người ở VNPT Lab, hợp tác với Coteccons, mình viết backend cho giao diện web điều khiển robot bốn chân Lite3. Giao diện lái robot ngay trên trình duyệt và hiện hình camera trực tiếp.
+Trong một nhóm ba người ở VNPT Lab, hợp tác với Coteccons, mình viết backend cho giao diện web điều khiển robot bốn chân Lite3. Giao diện lái robot ngay trên trình duyệt và hiển thị trực tiếp hình ảnh từ camera của robot.
 
 ## Lái robot trên trình duyệt
 
 <figure><img src="{{ site.baseurl }}/images/work/lite3/dashboard.jpg" alt="Trang điều khiển trên laptop: hình camera trực tiếp của robot nằm trên các phím di chuyển và phần chỉnh tốc độ" loading="lazy" /></figure>
 
-W, A, S, D để đi, Q và E để xoay. Ba chế độ tốc độ đưa chuyển động về 75%, 100% hoặc 120%. Các nút bấm cho robot đứng dậy, ngồi xuống hoặc dừng ngay.
+W, A, S, D để đi, Q và E để xoay. Ba chế độ tốc độ điều chỉnh chuyển động xuống 75%, giữ 100% hoặc tăng lên 120%. Các nút bấm cho robot đứng dậy, ngồi xuống hoặc dừng ngay.
 
 ## Chạy thật
 
-<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/corridor-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/corridor.mp4"></video><figcaption>Đi dọc hành lang.</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/turns-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/turns.mp4"></video><figcaption>Xoay người giữa các dãy ghế.</figcaption></figure></div>
+<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/corridor-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/corridor.mp4"></video><figcaption>Đi dọc hành lang.</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/lite3/turns-poster.jpg" src="{{ site.baseurl }}/images/work/lite3/turns.mp4"></video><figcaption>Xoay hướng giữa những chiếc ghế.</figcaption></figure></div>
 
 ## Backend nói chuyện với robot thế nào
 
-API Flask gửi từng lệnh tới bộ điều khiển chuyển động của robot dưới dạng gói UDP, và giữ kết nối bằng heartbeat hai lần mỗi giây. OpenCV đọc luồng camera RTSP của robot rồi phát lên trang dưới dạng MJPEG. Ứng dụng được đóng gói trong một Docker image.
+API Flask gửi từng lệnh tới motion host của robot dưới dạng gói UDP, và giữ kết nối bằng heartbeat hai lần mỗi giây. OpenCV đọc dòng hình RTSP từ camera của robot rồi phát lên trang dưới dạng MJPEG. Ứng dụng đóng gói sẵn trong một Docker image.
 
 <!--lang:ja-->
 

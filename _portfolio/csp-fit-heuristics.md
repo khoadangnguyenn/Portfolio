@@ -38,15 +38,15 @@ I ran both policies for 100 episodes each, seeded by the episode index. First Fi
 
 Mình cùng nhóm viết hai chính sách cho môi trường cắt vật liệu 2D trong một môn học ở đại học: First Fit Decreasing và Best Fit Decreasing. Cả hai quyết định cắt mỗi mảnh ở đâu, và một script kiểm thử chạy 100 episode cho mỗi chính sách.
 
-Bài toán cắt vật liệu (cutting stock) tìm số tấm vật liệu ít nhất mà vẫn cắt đủ mọi mảnh được yêu cầu, và README của repo gọi đây là bài toán NP-khó. Trong bài tập này, ở mỗi bước, chính sách (policy) nhìn các tấm vật liệu cùng số mảnh còn phải cắt, rồi trả về đúng một lần đặt mảnh: tấm nào, mảnh kích thước bao nhiêu và đặt ở đâu. Chính sách chạy trong môi trường gym-cutting-stock.
+Bài toán cắt vật liệu (cutting stock) tìm số tấm vật liệu ít nhất mà vẫn cắt đủ mọi mảnh được yêu cầu, và README gọi đây là bài toán NP-khó. Trong bài tập này, ở mỗi bước, chính sách (policy) nhận các tấm vật liệu và số mảnh còn phải cắt, rồi trả về đúng một lần đặt mảnh: tấm nào, mảnh kích thước bao nhiêu và đặt ở đâu. Chính sách chạy trong môi trường gym-cutting-stock.
 
-Lớp dùng để nộp bài chọn một trong hai chính sách theo id. Cả hai đều xếp các mảnh theo diện tích, mảnh lớn trước, và chỉ khác nhau ở cách chọn chỗ đặt.
+Lớp (class) dùng để nộp bài chọn một trong hai chính sách theo id. Cả hai đều sắp xếp các mảnh theo diện tích, mảnh lớn trước, và chỉ khác nhau ở cách chọn chỗ đặt.
 
-First Fit Decreasing xếp cả các tấm vật liệu theo diện tích, tấm lớn trước. Nó dò lần lượt các vị trí trên từng tấm và đặt mảnh vào chỗ vừa đầu tiên tìm được, có thử cả khi xoay mảnh.
+First Fit Decreasing cũng sắp xếp các tấm vật liệu theo diện tích, tấm lớn trước. Nó dò lần lượt các vị trí trên từng tấm và đặt mảnh vào chỗ vừa đầu tiên tìm được, thử cả mảnh đã xoay.
 
 Best Fit Decreasing dò mọi tấm và mọi vị trí, rồi giữ cách đặt để lại ít chỗ trống nhất. Nó nhớ tấm vừa dùng gần nhất và thử tấm đó trước các tấm khác.
 
-Môi trường biểu diễn mỗi tấm vật liệu thành một lưới, dùng mã riêng cho ô đệm (padding), ô trống và ô đã có mảnh. Hai chính sách đọc lưới này để kiểm xem mảnh có vừa hay không.
+Môi trường biểu diễn mỗi tấm vật liệu thành một lưới, dùng giá trị riêng cho ô đệm (padding), ô trống và ô đã có mảnh. Hai chính sách đọc lưới này để kiểm xem mảnh có vừa hay không.
 
 Mình chạy mỗi chính sách 100 episode, lấy chỉ số episode làm seed. Trung bình, First Fit Decreasing dùng 12,6% số tấm vật liệu, còn Best Fit Decreasing dùng 27,6%. Phần hao hụt (trim loss) của First Fit Decreasing cũng thấp hơn: 0,157 so với 0,189.
 

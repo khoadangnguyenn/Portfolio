@@ -49,7 +49,7 @@ Paper: [NCKH, 論文]
 Repo: [Repo, リポジトリ]
 Project: [Dự án, プロジェクト]
 Writing: [Bài viết, 記事]
-Site: [Website, サイト]
+Site: [Trang web, サイト]
 Code: [Mã nguồn, コード]
 Project page: [Trang dự án, プロジェクトページ]
 Paper page: [Trang NCKH, 論文ページ]
@@ -124,23 +124,23 @@ Team lead, 4 people · course project: ['Trưởng nhóm, 4 người · đồ á
 Team lead, team of three: ['Trưởng nhóm, nhóm 3 người', チームリーダー（3名チーム）]
 Team of four; owner of the news module: [Nhóm 4 người; phụ trách mô-đun tin tức, 4名チーム。ニュースモジュールを担当]
 ? A neuro-symbolic hybrid database behind retrieval-augmented generation, to stop LLM hallucinations on logic and physics questions.
-: ['Cơ sở dữ liệu lai thần kinh–biểu tượng (neuro-symbolic) làm nền cho hệ thống RAG, để LLM không bịa đáp án (hiện tượng ảo giác) ở các câu hỏi logic và vật lý.', 検索拡張生成（RAG）を支えるニューロシンボリックなハイブリッドデータベース。論理や物理の問題でLLMがハルシネーションを起こすのを防ぎます。]
+: ['Cơ sở dữ liệu lai neuro-symbolic làm nền cho hệ thống RAG, để LLM không bịa đáp án (hiện tượng ảo giác) ở các câu hỏi logic và vật lý.', 検索拡張生成（RAG）を支えるニューロシンボリックなハイブリッドデータベース。論理や物理の問題でLLMがハルシネーションを起こすのを防ぎます。]
 22 of 25 physics problems (88%) in round 1 of the IEEE IJCNN 2026 EXACT challenge.: [Giải đúng 22/25 bài vật lý (88%) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026., IEEE IJCNN 2026 EXACTチャレンジの第1ラウンドで、物理問題25問中22問（88%）に正解。]
 A multimodal AI model for video retrieval from a national big data repository.: [Mô hình AI đa phương thức tìm kiếm video trong kho dữ liệu lớn quốc gia., 国のビッグデータリポジトリから動画を検索するマルチモーダルAIモデル。]
 ? Lane and free-space detection, and multi-modal BEVFusion trained for bird's-eye-view segmentation on Vietnamese driving data. Found that wrong heading in the labels, not the model, caused a broken map.
-: ['Phát hiện làn đường và vùng xe đi được, rồi huấn luyện BEVFusion đa phương thức để phân đoạn bản đồ góc nhìn từ trên xuống (BEV) trên dữ liệu lái xe ở Việt Nam. Bản đồ bị hỏng vì nhãn ghi sai hướng xe, không phải do mô hình.', 車線と走行可能領域の検出に加え、ベトナムの走行データでマルチモーダルBEVFusionを学習させ、鳥瞰図（BEV）のセグメンテーションを行いました。地図が崩れた原因はモデルではなく、ラベルの向き（ヘディング）の誤りでした。]
+: ['Phát hiện làn đường và vùng xe đi được, cùng BEVFusion đa phương thức được huấn luyện để phân đoạn bản đồ góc nhìn từ trên xuống (BEV) trên dữ liệu lái xe ở Việt Nam. Tìm ra bản đồ bị hỏng vì nhãn ghi sai hướng xe, không phải do mô hình.', 車線と走行可能領域の検出に加え、ベトナムの走行データでマルチモーダルBEVFusionを学習させ、鳥瞰図（BEV）のセグメンテーションを行いました。地図が崩れた原因はモデルではなく、ラベルの向き（ヘディング）の誤りでした。]
 74.2% mIoU and 89.4% drivable-area IoU.: ['mIoU 74,2% và IoU vùng xe đi được 89,4%.', mIoU 74.2%、走行可能領域のIoU 89.4%。]
 Redone feature analysis for D-LAPA depth injection.: [Làm lại phần phân tích đặc trưng khi thêm độ sâu vào D-LAPA., D-LAPAに深度を加えた場合の特徴量分析をやり直しました。]
-A hybrid planner that combines machine learning, Bayesian and rule-based parts with A* search, under 35 ms per step.: ['Bộ lập kế hoạch lai: kết hợp học máy, suy luận Bayes và luật có sẵn với tìm kiếm A*, mỗi bước dưới 35 ms.', 機械学習、ベイズ推定、ルールベースの各部分をA*探索と組み合わせたハイブリッドプランナー。1ステップ35 ms未満。]
+A hybrid planner that combines machine learning, Bayesian and rule-based parts with A* search, under 35 ms per step.: ['Bộ lập kế hoạch đường đi lai: kết hợp học máy, suy luận Bayes và luật có sẵn với tìm kiếm A*, mỗi bước dưới 35 ms.', 機械学習、ベイズ推定、ルールベースの各部分をA*探索と組み合わせたハイブリッドプランナー。1ステップ35 ms未満。]
 'XGBoost: 78.2% accuracy on traffic behaviour prediction, R² 0.9944 on dynamic risk scoring.': ['XGBoost: độ chính xác 78,2% khi dự đoán hành vi giao thông, R² 0,9944 khi chấm điểm rủi ro động.', XGBoost：交通行動予測の精度78.2%、動的リスク評価のR² 0.9944。]
 ? An ensemble pipeline (LightGBM, XGBoost, CatBoost with stacking) that predicts the probability a student passes; tuned for AUPRC with stratified 7-fold cross-validation.
 : ['Mô hình ensemble (LightGBM, XGBoost, CatBoost ghép bằng stacking) dự đoán xác suất sinh viên qua môn. Tối ưu theo AUPRC bằng kiểm định chéo 7 phần phân tầng.', 学生の合格確率を予測するアンサンブルモデル（LightGBM、XGBoost、CatBoostのスタッキング）。層化7分割交差検証でAUPRCを最適化。]
-The website of our three-person freelance studio, with services, pricing, past work and a client area.: ['Website của studio freelance ba người: có dịch vụ, bảng giá, dự án đã làm và khu vực dành cho khách hàng.', 3人のフリーランススタジオのWebサイト。サービス、料金、過去の実績、クライアント向けエリアがあります。]
+The website of our three-person freelance studio, with services, pricing, past work and a client area.: ['Trang web của studio freelance ba người: có dịch vụ, bảng giá, dự án đã làm và khu vực dành cho khách hàng.', 3人のフリーランススタジオのWebサイト。サービス、料金、過去の実績、クライアント向けエリアがあります。]
 A game server rental platform with modpack support and easy server management.: ['Nền tảng thuê máy chủ game, hỗ trợ modpack và quản lý máy chủ đơn giản.', モッドパックに対応し、サーバー管理が簡単なゲームサーバーレンタルプラットフォーム。]
 A system to run the university's tutor program, with a Django backend and a MongoDB database.: ['Hệ thống quản lý chương trình Tutor của trường, backend Django, cơ sở dữ liệu MongoDB.', 大学のチューター制度を運営するシステム。DjangoバックエンドとMongoDBデータベースで構成。]
 An extension that tracks stock prices in real time and sends alerts on set conditions.: ['Tiện ích mở rộng theo dõi giá cổ phiếu theo thời gian thực, gửi cảnh báo khi giá chạm điều kiện đã đặt.', 株価をリアルタイムで追跡し、設定した条件で通知する拡張機能。]
 A Chrome extension that checks whether a link is dangerous.: [Tiện ích Chrome cho biết một liên kết có an toàn hay không., リンクが危険かどうかを確認するChrome拡張機能。]
-'Network programming: the client–server and peer-to-peer paradigms built from the main components of a computer network.': ['Bài tập lập trình mạng: dựng hai mô hình client–server và peer-to-peer từ các thành phần cơ bản của mạng máy tính.', ネットワークプログラミング：コンピュータネットワークの基本要素から、クライアント・サーバ型とピアツーピア型を実装。]
+'Network programming: the client–server and peer-to-peer paradigms built from the main components of a computer network.': ['Bài tập lập trình mạng: dựng hai mô hình client–server và peer-to-peer từ các thành phần chính của mạng máy tính.', ネットワークプログラミング：コンピュータネットワークの基本要素から、クライアント・サーバ型とピアツーピア型を実装。]
 A cutting stock solver with improved First Fit Decreasing and Best Fit Decreasing, to use less material and cut waste.: ['Bộ giải bài toán cắt vật liệu (cutting stock), dùng hai heuristic First Fit Decreasing và Best Fit Decreasing đã cải tiến để tốn ít vật liệu và ít phế liệu hơn.', カッティングストック問題のソルバー。改良したFirst Fit DecreasingとBest Fit Decreasingで、材料の使用量と端材を減らします。]
 An IoT platform that uses a blockchain to keep data intact and stop device forgery.: [Nền tảng IoT dùng blockchain để giữ nguyên vẹn dữ liệu và chống giả mạo thiết bị., ブロックチェーンでデータの完全性を保ち、デバイスの偽装を防ぐIoTプラットフォーム。]
 Operating system simulations in C.: [Mô phỏng hệ điều hành bằng C., C言語によるオペレーティングシステムのシミュレーション。]
@@ -148,9 +148,9 @@ Operating system simulations in C.: [Mô phỏng hệ điều hành bằng C., C
 : ['BEVFusion cho bản đồ làn đường và vùng xe đi được theo góc nhìn từ trên xuống, trên dữ liệu lái xe ở Việt Nam. Lỗi nằm ở hướng xe trong nhãn, còn mô hình thì không có vấn đề.', ベトナムの走行データで車線と走行可能領域の鳥瞰図を作るBEVFusion。不具合の原因はラベルの向きにあり、モデルは正常でした。]
 74.2% mIoU, 89.4% drivable-area IoU: ['mIoU 74,2%, IoU vùng xe đi được 89,4%', mIoU 74.2%、走行可能領域のIoU 89.4%]
 ? 'A hybrid driving planner: XGBoost behaviour and risk prediction, a Bayesian risk update, safety rules and A* search on a 120×80 cost grid.'
-: ['Bộ lập kế hoạch lái xe lai: XGBoost dự đoán hành vi và rủi ro, cập nhật rủi ro theo Bayes, luật an toàn và tìm kiếm A* trên lưới chi phí 120×80.', ハイブリッド走行プランナー：XGBoostによる行動・リスク予測、ベイズ的なリスク更新、安全ルール、120×80のコストグリッド上のA*探索。]
+: ['Bộ lập kế hoạch đường đi lai cho xe tự lái: XGBoost dự đoán hành vi và rủi ro, cập nhật rủi ro theo Bayes, luật an toàn và tìm kiếm A* trên lưới chi phí 120×80.', ハイブリッド走行プランナー：XGBoostによる行動・リスク予測、ベイズ的なリスク更新、安全ルール、120×80のコストグリッド上のA*探索。]
 78.2% behaviour accuracy, R² 0.9944, A* under 35 ms: ['Độ chính xác hành vi 78,2%, R² 0,9944, A* dưới 35 ms', 行動予測精度78.2%、R² 0.9944、A*は35 ms未満]
-'A neuro-symbolic hybrid database behind retrieval-augmented generation: an 8B LLM translates, Z3 and SymPy solve.': ['Cơ sở dữ liệu lai thần kinh–biểu tượng làm nền cho RAG: LLM 8B dịch đề bài sang dạng hình thức, Z3 và SymPy giải.', RAGを支えるニューロシンボリックなハイブリッドデータベース：80億パラメータのLLMが問題を形式化し、Z3とSymPyが解きます。]
+'A neuro-symbolic hybrid database behind retrieval-augmented generation: an 8B LLM translates, Z3 and SymPy solve.': ['Cơ sở dữ liệu lai neuro-symbolic làm nền cho RAG: LLM 8B dịch câu hỏi thành mã, Z3 và SymPy giải.', RAGを支えるニューロシンボリックなハイブリッドデータベース：80億パラメータのLLMが問題を形式化し、Z3とSymPyが解きます。]
 22/25 (88%) physics problems, EXACT round 1: ['22/25 (88%) bài vật lý, EXACT vòng 1', 物理問題22/25問（88%）、EXACT第1ラウンド]
 ? 'IoT prototype: devices sign readings with ECDSA, a FastAPI backend verifies them, raw data goes to IPFS and its hash to a Solidity contract.'
 : ['Nguyên mẫu IoT: thiết bị ký số số liệu đo bằng ECDSA, backend FastAPI xác minh chữ ký, dữ liệu thô lưu lên IPFS còn mã băm ghi vào hợp đồng Solidity.', IoTプロトタイプ：デバイスがECDSAで測定値に署名し、FastAPIバックエンドが検証。生データはIPFSに、そのハッシュはSolidityのコントラクトに保存します。]
@@ -160,9 +160,9 @@ Operating system simulations in C.: [Mô phỏng hệ điều hành bằng C., C
 ? 'Redone feature analysis for D-LAPA depth injection: Ridge probes, depth alignment and UMAP smoothness on 138,090 LIBERO-10 frame pairs.'
 : ['Làm lại phân tích đặc trưng khi thêm độ sâu vào D-LAPA: Ridge probe, độ khớp với độ sâu và độ mượt UMAP trên 138.090 cặp khung hình của LIBERO-10.', 'D-LAPAに深度を加えた場合の特徴量分析のやり直し：LIBERO-10の138,090フレームペアでのRidgeプローブ、深度との整合、UMAPの滑らかさ。']
 RGB R² 0.454 to 0.520 with depth features: ['R² của RGB tăng từ 0,454 lên 0,520 khi thêm đặc trưng độ sâu', 深度特徴の追加でRGBのR²が0.454から0.520に向上]
-Predicts student pass probability from lab-report logs with LightGBM, XGBoost and CatBoost, stacked and scored by AUPRC.: ['Dự đoán xác suất sinh viên qua môn từ nhật ký bài thí nghiệm bằng LightGBM, XGBoost và CatBoost, ghép bằng stacking và chấm theo AUPRC.', 実験レポートのログから、LightGBM、XGBoost、CatBoostのスタッキングで学生の合格確率を予測し、AUPRCで評価。]
+Predicts student pass probability from lab-report logs with LightGBM, XGBoost and CatBoost, stacked and scored by AUPRC.: ['Dự đoán xác suất sinh viên qua môn từ nhật ký nộp báo cáo thí nghiệm bằng LightGBM, XGBoost và CatBoost, ghép bằng stacking và chấm theo AUPRC.', 実験レポートのログから、LightGBM、XGBoost、CatBoostのスタッキングで学生の合格確率を予測し、AUPRCで評価。]
 ? 'The website of our three-person freelance studio: services, pricing, past work, articles and a client area to follow each project.'
-: ['Website của studio freelance ba người: dịch vụ, bảng giá, dự án đã làm, bài viết, và khu vực để khách hàng theo dõi từng dự án.', 3人のフリーランススタジオのWebサイト：サービス、料金、過去の実績、記事、各プロジェクトの進行を確認できるクライアントエリア。]
+: ['Trang web của studio freelance ba người: dịch vụ, bảng giá, dự án đã làm, bài viết và khu vực để khách hàng theo dõi từng dự án.', 3人のフリーランススタジオのWebサイト：サービス、料金、過去の実績、記事、各プロジェクトの進行を確認できるクライアントエリア。]
 ? 'Django REST backend on MongoDB for HCMUT''s tutor programme: three-role login, password reset, and a landing page fed by API.'
 : ['Backend Django REST trên MongoDB cho chương trình Tutor của ĐH Bách khoa: đăng nhập theo ba vai trò, đặt lại mật khẩu, và trang chủ lấy dữ liệu qua API.', HCMUTのチューター制度向けに、MongoDB上で動くDjango RESTバックエンド：3つのロールでのログイン、パスワード再設定、APIのデータを表示するランディングページ。]
 ? A browser extension popup that checks a pasted URL against Google Safe Browsing and a small blocklist, then shows safe or unsafe.
