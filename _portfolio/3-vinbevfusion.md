@@ -14,17 +14,17 @@ results:
   - "74.2% mIoU and 89.4% drivable-area IoU for BEVFusion trained on Vietnamese driving data."
   - "Mean IoU rose from about 0.40 to about 0.74 on the same validation frames after the label heading was corrected."
   - "Lane detection rate rose from 62.8% to 99.3%, against a 70% target."
-teaser: /images/vinbev/demo-poster.jpg
-teaser_video: /images/vinbev/demo.mp4   # 2026-12-15, from the project demo (earlier run), cameras shrunk and blurred
-teaser_alt: "Six camera views from the car, with the label map and the model's map below"
-teaser_caption: "Demo from an earlier training run, on validation frames. Top: the six cameras, blurred. Bottom left: the label. Bottom right: the model's map. Blue is drivable area, pink is pedestrian crossings, purple is lane dividers. About five times real speed."
+teaser: /images/vinbev/drive13-poster.jpg
+teaser_video: /images/vinbev/drive13.mp4   # 2026-12-16, from final-evidence (inference video, drive 2026-05-10), 60-180 s at 4x, cameras blurred
+teaser_alt: "Six blurred camera views from the car above three map views: the LiDAR map, the label and the model's map"
+teaser_caption: "The model on a test drive of 10 May 2026. Top: the six cameras, blurred. Bottom, left to right: the LiDAR map, the label from the HD map, and the model's map. Yellow is drivable area, purple is pedestrian crossings, green is lane dividers. Four times real speed."
 card_summary: "BEVFusion bird's-eye-view maps of lanes, crossings and drivable area, trained on VinFast test drives in Vietnam."
 card_result: "74.2% mIoU, 89.4% drivable-area IoU"
 venue: "URA × VinFast"
 summary: "A BEVFusion model that maps lanes, crossings and drivable area around a VinFast test car. Fixing the car's heading in the training labels raised mean IoU from 0.40 to 0.74."
 thumb: /images/work/vinbev.jpg
-card_thumb: /images/work/vinbev.jpg   # card on /projects/ (2026-12-15); teaser is the video poster
-thumb_alt: "Label map (left) and the model's map (right) for one validation frame"
+card_thumb: /images/work/vinbev.jpg   # 2026-12-16: crop of the Bayes-fused map (final-evidence, drive 2026-05-10)
+thumb_alt: "The model's road map over a neighbourhood: drivable area, crossings and lane dividers"
 permalink: /portfolio/vinbevfusion/
 ---
 I led a five-person team that trained BEVFusion to map Vietnamese streets from VinFast test drives. Our final model reaches 0.74 mean IoU and detects the lane in 99.3% of frames, above the 0.60 and 70% targets.
@@ -50,6 +50,10 @@ Below 0.1 m/s the single-antenna GPS writes a heading of 0°. The car was that s
 After the fix, the project lead extended training to about 13 maps, including Ocean Park 1 and 2, so the model no longer learns from a single drive.
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU per class over about 13 maps for three views: per frame, merged map averaged, merged map with Bayesian fusion" loading="lazy" /><figcaption><b>Over about 13 maps, mean IoU stays above the 60% target in every view.</b> It reaches 70.1% per frame and 70.4% when the frames are fused into one large map.</figcaption></figure>
+
+<figure><img src="{{ site.baseurl }}/images/vinbev/map-whole.jpg" alt="A whole neighbourhood from the 10 May 2026 drive: the label map on the left, the model's fused map on the right" loading="lazy" /><figcaption><b>Merged frame by frame, the model's output becomes a map of a whole neighbourhood that follows the label street by street.</b> Drive of 10 May 2026. Left: the label from the HD map. Right: the model's frames merged with Bayesian fusion. Yellow is drivable area, purple is pedestrian crossings, green is lane dividers.</figcaption></figure>
+
+<figure><img src="{{ site.baseurl }}/images/vinbev/map-t.jpg" alt="Two parallel streets joined by a cross street from the 19 March 2026 drive: label on the left, the model's merged map on the right" loading="lazy" /><figcaption><b>The same on the streets of an earlier drive.</b> Drive of 19 March 2026. Left: the label. Right: the model's frames merged by averaging.</figcaption></figure>
 
 <p class="pj-credit">The camera video and map data belong to VinFast and are shown with permission. The camera views are shrunk and blurred so that faces and number plates cannot be read. BEVFusion is by MIT HAN Lab (Liu et al., ICRA 2023).</p>
 
@@ -79,6 +83,10 @@ Sau khi sửa lỗi, anh trưởng dự án mở rộng dữ liệu huấn luy�
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU theo từng lớp trên khoảng 13 bản đồ, theo ba cách tính: từng khung hình, bản đồ lớn gộp trung bình, bản đồ lớn gộp Bayes" loading="lazy" /><figcaption><b>Trên khoảng 13 bản đồ, mean IoU vượt mục tiêu 60% ở cả ba cách tính.</b> Mean IoU đạt 70,1% khi tính theo từng khung hình và 70,4% khi gộp các khung thành một bản đồ lớn.</figcaption></figure>
 
+<figure><img src="{{ site.baseurl }}/images/vinbev/map-whole.jpg" alt="Cả một khu phố từ chuyến lái ngày 10/5/2026: bản đồ nhãn bên trái, bản đồ gộp của mô hình bên phải" loading="lazy" /><figcaption><b>Gộp từng khung hình lại, kết quả của mô hình thành bản đồ cả một khu phố, khớp với nhãn đến từng con đường.</b> Chuyến lái ngày 10/5/2026. Trái: nhãn lấy từ HD map. Phải: các khung của mô hình gộp bằng Bayes. Vàng là vùng xe đi được, tím là vạch qua đường, xanh lá là vạch phân làn.</figcaption></figure>
+
+<figure><img src="{{ site.baseurl }}/images/vinbev/map-t.jpg" alt="Hai con đường song song nối bằng một đường ngang, từ chuyến lái ngày 19/3/2026: nhãn bên trái, bản đồ gộp của mô hình bên phải" loading="lazy" /><figcaption><b>Kết quả tương tự trên các con đường của một chuyến lái trước đó.</b> Chuyến lái ngày 19/3/2026. Trái: nhãn. Phải: các khung của mô hình gộp bằng trung bình.</figcaption></figure>
+
 <p class="pj-credit">Video camera và dữ liệu bản đồ thuộc về VinFast, được đăng ở đây khi đã có phép. Ảnh camera được thu nhỏ và làm mờ để không nhận ra được khuôn mặt và biển số xe. BEVFusion là công trình của MIT HAN Lab (Liu và cộng sự, ICRA 2023).</p>
 
 <!--lang:ja-->
@@ -106,5 +114,9 @@ Sau khi sửa lỗi, anh trưởng dự án mở rộng dữ liệu huấn luy�
 修正後、プロジェクトリーダーが学習データをOcean Park 1と2を含む約13のマップに広げました。これにより、モデルは1回の走行だけから学習するのではなくなりました。
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="約13のマップでのクラス別IoU。フレームごと、統合マップ（平均）、統合マップ（ベイズ融合）の3つの見方" loading="lazy" /><figcaption><b>約13のマップで、平均IoUはどの見方でも目標の60%を上回りました。</b>フレームごとでは70.1%、フレームを1枚の大きなマップに統合すると70.4%です。</figcaption></figure>
+
+<figure><img src="{{ site.baseurl }}/images/vinbev/map-whole.jpg" alt="2026年5月10日の走行による街区全体。左がラベル、右がモデルの統合マップ" loading="lazy" /><figcaption><b>フレームごとの出力を統合すると、モデルの結果は街区全体のマップになり、道路1本ごとにラベルと一致します。</b>2026年5月10日の走行。左：HDマップから作ったラベル。右：ベイズ融合で統合したモデルの出力。黄色は走行可能領域、紫は横断歩道、緑は車線区分線です。</figcaption></figure>
+
+<figure><img src="{{ site.baseurl }}/images/vinbev/map-t.jpg" alt="2026年3月19日の走行による、横の道でつながった平行な2本の道路。左がラベル、右がモデルの統合マップ" loading="lazy" /><figcaption><b>それ以前の走行の道路でも同様です。</b>2026年3月19日の走行。左：ラベル。右：平均で統合したモデルの出力。</figcaption></figure>
 
 <p class="pj-credit">カメラ動画とマップデータはVinFastに帰属し、許可を得て掲載しています。顔やナンバープレートが読み取れないよう、カメラ映像は縮小してぼかしています。BEVFusionはMIT HAN Labによるものです（Liu et al., ICRA 2023）。</p>

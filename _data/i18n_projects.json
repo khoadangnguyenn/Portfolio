@@ -615,10 +615,6 @@
   "Bản đồ đường từ BEVFusion, huấn luyện trên dữ liệu lái thử VinFast ở Việt Nam: mean IoU 0,74 và phát hiện làn 99,3%.",
   "ベトナムでのVinFast試験走行データで学習したBEVFusionの道路マップ：平均IoU 0.74、車線検出率99.3%。"
  ],
- "Demo from an earlier training run, on validation frames. Top: the six cameras, blurred. Bottom left: the label. Bottom right: the model's map. Blue is drivable area, pink is pedestrian crossings, purple is lane dividers. About five times real speed.": [
-  "Demo từ một lần huấn luyện trước, trên các khung kiểm định. Trên: sáu camera, đã làm mờ. Dưới trái: nhãn. Dưới phải: bản đồ của mô hình. Xanh dương là vùng xe đi được, hồng là vạch qua đường, tím là vạch phân làn. Nhanh khoảng năm lần so với thực tế.",
-  "以前の学習でのデモ（検証フレーム）。上：6台のカメラ（ぼかし済み）。左下：ラベル。右下：モデルのマップ。青は走行可能領域、ピンクは横断歩道、紫は車線区分線です。実時間の約5倍速。"
- ],
  "BEVFusion bird's-eye-view maps of lanes, crossings and drivable area, trained on VinFast test drives in Vietnam.": [
   "BEVFusion vẽ bản đồ góc nhìn từ trên xuống gồm làn, vạch qua đường và vùng xe đi được, huấn luyện trên dữ liệu lái thử VinFast ở Việt Nam.",
   "ベトナムでのVinFast試験走行データで学習した、車線・横断歩道・走行可能領域の鳥瞰図マップを出力するBEVFusion。"
@@ -782,5 +778,9 @@
  "View project": [
   "Xem dự án",
   "プロジェクトを見る"
+ ],
+ "The model on a test drive of 10 May 2026. Top: the six cameras, blurred. Bottom, left to right: the LiDAR map, the label from the HD map, and the model's map. Yellow is drivable area, purple is pedestrian crossings, green is lane dividers. Four times real speed.": [
+  "Mô hình chạy trên chuyến lái thử ngày 10/5/2026. Trên: sáu camera, đã làm mờ. Dưới, từ trái sang: bản đồ LiDAR, nhãn lấy từ HD map, và bản đồ của mô hình. Vàng là vùng xe đi được, tím là vạch qua đường, xanh lá là vạch phân làn. Nhanh gấp bốn lần thực tế.",
+  "2026年5月10日の試験走行でのモデル出力。上：6台のカメラ（ぼかし済み）。下（左から）：LiDARマップ、HDマップから作ったラベル、モデルのマップ。黄色は走行可能領域、紫は横断歩道、緑は車線区分線です。実時間の4倍速。"
  ]
 }
