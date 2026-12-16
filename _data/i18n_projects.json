@@ -782,5 +782,49 @@
  "The model on a test drive of 10 May 2026. Top: the six cameras, blurred. Bottom, left to right: the LiDAR map, the label from the HD map, and the model's map. Yellow is drivable area, purple is pedestrian crossings, green is lane dividers. Four times real speed.": [
   "Mô hình chạy trên chuyến lái thử ngày 10/5/2026. Trên: sáu camera, đã làm mờ. Dưới, từ trái sang: bản đồ LiDAR, nhãn lấy từ HD map, và bản đồ của mô hình. Vàng là vùng xe đi được, tím là vạch qua đường, xanh lá là vạch phân làn. Nhanh gấp bốn lần thực tế.",
   "2026年5月10日の試験走行でのモデル出力。上：6台のカメラ（ぼかし済み）。下（左から）：LiDARマップ、HDマップから作ったラベル、モデルのマップ。黄色は走行可能領域、紫は横断歩道、緑は車線区分線です。実時間の4倍速。"
+ ],
+ "Crowd navigation with deep RL": [
+  "Điều hướng giữa đám đông bằng học tăng cường sâu",
+  "深層強化学習による群衆ナビゲーション"
+ ],
+ "A SARL robot policy trained on real pedestrian scenarios": [
+  "Policy robot SARL huấn luyện trên kịch bản người đi bộ thật",
+  "実際の歩行者シナリオで学習したSARLロボット方策"
+ ],
+ "Research intern": [
+  "Thực tập sinh nghiên cứu",
+  "研究インターン"
+ ],
+ "Internship, EyeCode Tech": [
+  "Thực tập, EyeCode Tech",
+  "インターン、EyeCode Tech"
+ ],
+ "A SARL crowd-navigation policy, warm-started by imitation learning and fine-tuned with RL on real pedestrian scenarios.": [
+  "Policy điều hướng giữa đám đông dùng SARL, khởi động bằng imitation learning rồi tinh chỉnh bằng học tăng cường trên kịch bản người đi bộ thật.",
+  "SARLによる群衆ナビゲーション方策。模倣学習で初期化し、実際の歩行者シナリオで強化学習により微調整しました。"
+ ],
+ "8/8 validation scenarios, no collision": [
+  "8/8 kịch bản kiểm định, không va chạm",
+  "検証シナリオ8/8、衝突なし"
+ ],
+ "From the training log. Left: training episodes, moving average of 50. Right: the 8 validation scenarios, checked every 100 episodes.": [
+  "Lấy từ log huấn luyện. Trái: các episode huấn luyện, trung bình trượt 50. Phải: 8 kịch bản kiểm định, đo sau mỗi 100 episode.",
+  "学習ログより。左：学習エピソード（50の移動平均）。右：100エピソードごとに測った8つの検証シナリオ。"
+ ],
+ "A robot policy that learns to walk through a crowd: 8 of 8 validation scenarios reached with no collision.": [
+  "Policy robot học cách đi xuyên đám đông: tới đích ở 8/8 kịch bản kiểm định, không va chạm.",
+  "群衆の中を進むことを学ぶロボット方策：検証シナリオ8/8でゴール到達、衝突なし。"
+ ],
+ "8 of 8 validation scenarios reached with no collision at the final checkpoint, up from 4 of 8 after imitation learning.": [
+  "Ở checkpoint cuối, tới đích ở 8/8 kịch bản kiểm định, không va chạm; sau giai đoạn bắt chước chỉ đạt 4/8.",
+  "最終チェックポイントで検証シナリオ8/8に衝突なしで到達（模倣学習後は4/8）。"
+ ],
+ "83% of the last 100 training episodes reached the goal.": [
+  "83% của 100 episode huấn luyện cuối tới được đích.",
+  "最後の100学習エピソードの83%がゴールに到達。"
+ ],
+ "Mar – Apr 2026": [
+  "03 – 04/2026",
+  "2026年3月 – 4月"
  ]
 }

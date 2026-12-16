@@ -75,6 +75,18 @@ items:
     skills: [learning]
     url: /portfolio/vinbevfusion/
     thumb: /images/work/vinbev.jpg   # 2026-11-26, same picture as the homepage card
+  - title: "Crowd navigation with deep RL"
+    area: cvrobotics
+    kind: project
+    start: "2026-03"
+    end: "2026-04"
+    date_src: logs   # 2026-12-16: CADRL logs 2026-03-25, SARL logs 2026-04-21 (EyecodeTech-Research)
+    role: "Research intern"
+    summary: "A SARL crowd-navigation policy, warm-started by imitation learning and fine-tuned with RL on real pedestrian scenarios."
+    result: "8/8 validation scenarios, no collision"
+    skills: [learning, robotics]
+    url: /portfolio/rl-crowd-navigation/
+    thumb: /images/work/rl-crowd-nav/thumb.jpg
   - title: "D-LAPA feature analysis"
     area: cvrobotics
     kind: repo

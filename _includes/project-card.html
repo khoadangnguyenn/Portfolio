@@ -21,8 +21,8 @@
     {% if pg.stack %}<ul class="pcard__tags" aria-label="Tech stack">{% for s in pg.stack limit: 4 %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
     <p class="pcard__actions">
       {% if it.url %}<a class="pcard__btn pcard__btn--primary" href="{{ c_href }}">{% include t.html s="View project" %}</a>{% endif %}
-      {% if c_code %}<a class="pcard__btn" href="{{ c_code }}" rel="noopener">{% include icon.html name="github" %}GitHub</a>{% endif %}
-      {% if c_live %}<a class="pcard__btn" href="{{ c_live }}" rel="noopener">{% include icon.html name="external" %}{% include t.html s="Site" %}</a>{% endif %}
+      {% if c_code %}<a class="pcard__btn" href="{{ c_code }}" rel="noopener">{% include icon.html name="github" %}<span class="pcard__lbl">GitHub</span></a>{% endif %}
+      {% if c_live %}{% capture c_site %}{% include t.html s="Site" %}{% endcapture %}<a class="pcard__btn" href="{{ c_live }}" rel="noopener">{% include icon.html name="external" %}<span class="pcard__lbl">{{ c_site }}</span></a>{% endif %}
     </p>
   </div>
 </article>
