@@ -33,10 +33,6 @@ The organizers scored 25 physics problems in round 1. 22 were correct, 2 had a w
 
 <figure><img src="{{ site.baseurl }}/images/work/neuro-symbolic-rag/results-round1.png" alt="Bar chart of the 25 round 1 physics problems: 22 correct, 2 wrong answers and 1 wrong unit, with the answer time of each between 7 and 23 seconds" width="2400" height="1140" loading="lazy" /></figure>
 
-## Staying within 8B
-
-One Qwen3-8B serves every generative step, which keeps the system inside the 8B limit. The two auxiliary encoders are 0.03B and 0.56B. Generated scripts run in a sandbox that kills any script after 4 seconds.
-
 <!--lang:vi-->
 
 Mình đã dẫn dắt nhóm bốn người xây dựng Neuro-Symbolic RAG, hệ thống giải đúng 22 trên 25 bài vật lý (88 %) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026. Mình thiết kế cơ sở dữ liệu lai dùng chung cho cả hai bộ máy suy luận.
@@ -53,10 +49,6 @@ Ban tổ chức chấm 25 bài vật lý ở vòng 1: 22 bài đúng, 2 bài sai
 
 <figure><img src="{{ site.baseurl }}/images/work/neuro-symbolic-rag/results-round1.png" alt="Biểu đồ cột 25 bài vật lý vòng 1: 22 bài đúng, 2 bài sai đáp án và 1 bài sai đơn vị, thời gian trả lời mỗi bài từ 7 đến 23 giây" width="2400" height="1140" loading="lazy" /></figure>
 
-## Giữ trong giới hạn 8B
-
-Mọi bước sinh văn bản dùng chung một Qwen3-8B, nhờ vậy cả hệ thống nằm trong giới hạn 8B. Hai encoder phụ có kích thước 0,03B và 0,56B. Script sinh ra chạy trong sandbox, và sandbox dừng mọi script chạy quá 4 giây.
-
 <!--lang:ja-->
 
 私は4人チームのリーダーとして、Neuro-Symbolic RAGを作りました。IEEE IJCNN 2026のEXACTチャレンジ第1ラウンドで、物理問題25問中22問（88%）に正解しています。私は2つの推論エンジンが共有するハイブリッドデータベースを設計しました。
@@ -72,7 +64,3 @@ Mọi bước sinh văn bản dùng chung một Qwen3-8B, nhờ vậy cả hệ 
 主催者は第1ラウンドで物理問題25問を採点しました。22問が正解、2問が答えの誤り、1問が単位の誤りでした。回答時間は1問あたり7〜23秒です。
 
 <figure><img src="{{ site.baseurl }}/images/work/neuro-symbolic-rag/results-round1.png" alt="第1ラウンドの物理問題25問の棒グラフ：22問が正解、2問が答えの誤り、1問が単位の誤りで、回答時間は1問あたり7〜23秒" width="2400" height="1140" loading="lazy" /></figure>
-
-## 8Bの制限内に収める
-
-生成を行うステップはすべて1つのQwen3-8Bが担当するので、システム全体が8Bの制限内に収まります。2つの補助エンコーダは0.03Bと0.56Bです。生成したスクリプトはサンドボックスで実行し、4秒を超えたものは強制終了します。
