@@ -6,7 +6,7 @@ author_profile: false
 redirect_from:
   - /about/
   - /about.html
-  - /cv/   # 2026-12-16: the CV page was retired (it repeated this page); the PDFs are buttons in the header
+  - /cv/   # 2026-12-16: the CV page was retired (it repeated this page)
 # Homepage = interactive scene (Baldoni, Best Interactive Website 2025) + one work list grouped by year.
 # The list is built from _publications, _portfolio (field "when"), _posts and _data/news.yml.
 tagline: "AI Engineer · Robotics & Computer Vision"   # user wording 2026-11-26 (LinkedIn headline: "Robotics & Computer Vision")

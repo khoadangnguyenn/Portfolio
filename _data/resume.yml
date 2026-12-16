@@ -2,7 +2,6 @@
 # page on 2026-12-16 because it repeated the homepage (copy in _trash_2026-12-16/cv.md).
 # 2026-11-26: checked against LinkedIn (saved page of 2026-10-24: headline, About) and the CV PDF of 2026-11-08
 # (EyeCode dates and points, Top 10%, honors, tools). Hypmotion work is left out on purpose (company project).
-# `glance` (Now / Research / Education) is not shown any more: the homepage dropped that row on 2026-12-16 (site audit). Kept in case it comes back.
 glance:
   - label: "Now"
     title: "AI Engineer, R&D"

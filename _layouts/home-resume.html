@@ -9,7 +9,7 @@ layout: default
   as on karpathy.ai. Section titles carry the content (NN/g layer-cake scanning, Pernice 2019).
   Data: _data/resume.yml (copied from _pages/cv.md).
   To go back to the previous homepage, set `layout: home` in _pages/about.md.
-  2026-12-16 (user + site audit): the Now / Research / Education row is gone; a small 3D icon sits on the photo, and Featured projects and research close the page. Skills are as before.
+  2026-12-16 (user + site audit): the Now / Research / Education row stays as it was; a small 3D icon sits on the photo, and Featured projects and research close the page. Skills are as before.
 {% endcomment %}
 {% assign r = site.data.resume %}
 <main id="home" class="resume" role="main">
@@ -37,6 +37,13 @@ layout: default
           {% if site.author.email %}<a class="rs-chip" href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %}<span>{{ site.author.email }}</span></a>{% endif %}
         </p>
       </div>
+    </div>
+    <div class="rs-wrap">
+      <dl class="rs-glance">
+        {% for g in r.glance %}
+        <div><dt>{% include t.html s=g.label %}</dt><dd><b>{% include t.html s=g.title %}</b><span>{% include t.html s=g.org %}</span><time>{% include t.html s=g.when %}</time></dd></div>
+        {% endfor %}
+      </dl>
     </div>
   </header>
 
