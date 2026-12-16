@@ -4,8 +4,8 @@
 # date_src: cv | github | site. Left out on purpose: Portfolio, khoadangnguyenn (profile README),
 # Fulltime-Partner-CV (a web CV, possibly for another person), ARDEN (under anonymous review),
 # Garbage-Detection and SocialNav-Webpage (removed at the user's request, 2026-11-25).
-# skills: keys of the skill groups in _data/resume.yml (robotics, vision, learning, systems). Tagged 2026-11-25 from each summary and
-# regrouped 2026-12-16 when the homepage Skills became four groups with the projects under each. Self-decided mapping: please review.
+# skills: keys of the skill groups in _data/resume.yml (learning, robotics), tagged 2026-11-25 from each summary;
+# "programming" is added on the homepage from lang (Python / Jupyter). Please review.
 # Papers and blog posts are not listed here (user request 2026-11-25): they live on /publications/ and /blog/.
 areas:
   # 2026-11-26 (user): computer vision and robotics merged into one area and listed first. `short` = filter button label.
@@ -29,7 +29,6 @@ items:
   - title: "Neuro-Symbolic RAG"
     area: llm
     kind: project
-    skills: [learning]   # 2026-12-16
     start: "2026-03"
     end: "2026-07"
     date_src: cv
@@ -47,7 +46,7 @@ items:
     end: "2026-03"
     date_src: github
     summary: "A multimodal AI model for video retrieval from a national big data repository."
-    skills: [vision, learning]
+    skills: [learning]
     repo: "Video-Retrieval-AI-Agent"
     url: /portfolio/video-retrieval-ai-agent/
     lang: Jupyter Notebook
@@ -63,7 +62,7 @@ items:
     role: "Technical lead, 5 people · URA group, VNPT Lab"
     summary: "Lane and free-space detection, and multi-modal BEVFusion trained for bird's-eye-view segmentation on Vietnamese driving data. Found that wrong heading in the labels, not the model, caused a broken map."
     result: "74.2% mIoU and 89.4% drivable-area IoU."
-    skills: [vision, learning]
+    skills: [learning]
     url: /portfolio/vinbevfusion/
     thumb: /images/work/vinbev.jpg   # 2026-11-26, same picture as the homepage card
   # ---------- Robotics and autonomous driving
@@ -76,7 +75,7 @@ items:
     date_src: github
     role: "Backend, 3 people · VNPT Lab × Coteccons"
     summary: "A Flask and JavaScript interface that drives the Lite3 quadruped over UDP and streams its camera to the browser."
-    skills: [robotics, vision]
+    skills: [robotics]
     url: /portfolio/lite3-vision-interface/
     thumb: /images/work/lite3/robot.jpg
     lang: Python
@@ -133,7 +132,6 @@ items:
   - title: "WeApRous"
     area: systems
     kind: repo
-    skills: [systems]   # 2026-12-16
     start: "2025-11"
     end: "2025-11"
     date_src: github
@@ -144,7 +142,6 @@ items:
   - title: "Cutting stock heuristics"
     area: systems
     kind: repo
-    skills: [systems]   # 2026-12-16
     start: "2025-11"
     end: "2025-11"
     date_src: github
@@ -155,7 +152,6 @@ items:
   - title: "Simple operating system"
     area: systems
     kind: repo
-    skills: [systems]   # 2026-12-16
     start: "2025-04"
     end: "2025-05"
     date_src: github

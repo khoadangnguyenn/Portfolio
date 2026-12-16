@@ -9,9 +9,7 @@ layout: default
   as on karpathy.ai. Section titles carry the content (NN/g layer-cake scanning, Pernice 2019).
   Data: _data/resume.yml (copied from _pages/cv.md).
   To go back to the previous homepage, set `layout: home` in _pages/about.md.
-  2026-12-16 (user + site audit): the Now / Research / Education row became three highlights (numbers from the projects), a one-line
-  positioning sentence and the buttons View projects, Explore research and Download CV sit under the tagline, the Skills are grouped
-  (Robotics, Computer vision, Machine learning, Systems) with the projects under each group, and Featured projects and research close the page.
+  2026-12-16 (user + site audit): the Now / Research / Education row is gone; a small 3D icon sits on the photo, and Featured projects and research close the page. Skills are as before.
 {% endcomment %}
 {% assign r = site.data.resume %}
 <main id="home" class="resume" role="main">
@@ -21,19 +19,11 @@ layout: default
         <img src="{{ base_path }}/images/{{ site.author.avatar }}" alt="Portrait of {{ site.author.name }}" width="480" height="480">
         <canvas aria-hidden="true" data-src="{{ '/assets/data/face-cloud.bin' | prepend: base_path }}"></canvas>
         {% comment %} 2026-12-16 audit: the point-cloud effect was hard to find. A small 3D badge on the photo says what a click does. {% endcomment %}
-        <span class="rs-face__badge" aria-hidden="true">{% include icon.html name="box" %}<span>{% include t.html s="Click for 3D" %}</span></span>
+        <span class="rs-face__badge" aria-hidden="true">{% include icon.html name="box" %}</span>
       </figure>
       <div class="rs-id">
         <h1 class="rs-name">{% include t.html s=site.author.name %}</h1>
         <p class="rs-tag">{% include t.html s=page.tagline %}</p>
-        {% comment %} 2026-12-16 audit (P0): one sentence that says what the work is, and the three things a visitor most likely wants next. {% endcomment %}
-        <p class="rs-pos">{% include t.html s=page.positioning %}</p>
-        <p class="rs-cta">
-          <a class="rs-btn rs-btn--primary" href="{{ base_path }}/projects/">{% include t.html s="View projects" %}</a>
-          <a class="rs-btn" href="{{ base_path }}/publications/">{% include t.html s="Explore research" %}</a>
-          <a class="rs-btn rs-btn--ghost" href="{{ base_path }}/files/NguyenDangKhoaCV.pdf" download>{% include icon.html name="download" %}<span>{% include t.html s="Download CV" %} · EN</span></a>
-          <a class="rs-btn rs-btn--ghost" href="{{ base_path }}/files/NguyenDangKhoaCV_JP.pdf" lang="ja" download>{% include icon.html name="download" %}<span>CV · 日本語</span></a>
-        </p>
         {% comment %} 2026-11-26: location and local time as icon + text (user: "17:32 local time" looked plain). The time shows only with JS. {% endcomment %}
         <p class="rs-meta">
           <span>{% include icon.html name="map-pin" %}{% include t.html s=site.author.location %}</span>
@@ -47,15 +37,6 @@ layout: default
           {% if site.author.email %}<a class="rs-chip" href="mailto:{{ site.author.email }}">{% include icon.html name="mail" %}<span>{{ site.author.email }}</span></a>{% endif %}
         </p>
       </div>
-    </div>
-    {% comment %} 2026-12-16 audit (P1): Now / Research / Education repeated Experience and Education below; three numbers from the projects replace them. {% endcomment %}
-    <div class="rs-wrap">
-      <h2 class="visually-hidden">{% include t.html s="Highlights" %}</h2>
-      <ul class="rs-hl">
-        {% for h in r.highlights %}
-        <li><a href="{{ base_path }}{{ h.url }}"><b class="rs-hl__n">{% include t.html s=h.n %}</b><span class="rs-hl__t">{% include t.html s=h.text %}</span><small>{{ h.where }} →</small></a></li>
-        {% endfor %}
-      </ul>
     </div>
   </header>
 
@@ -84,24 +65,18 @@ layout: default
 
   <div class="rs-wrap rs-body rs-two">
     <section class="rs-sec" aria-labelledby="rs-skills"><h2 id="rs-skills" class="rs-h">{% include t.html s="Skills" %}</h2>
-      {% comment %} 2026-12-16 audit (P2): four groups, each with the projects that used them. Keys: `skills:` in _data/projects.yml and in publication front matter. {% endcomment %}
+      <dl class="rs-kv">{% for s in r.skills %}<dt data-skill="{{ s.key }}">{% include t.html s=s.label %}</dt><dd data-skill="{{ s.key }}">{% if s.items %}<ul class="rs-dlist">{% for x in s.items %}<li>{% include t.html s=x %}</li>{% endfor %}</ul>{% else %}{% include t.html s=s.text %}{% endif %}</dd>{% endfor %}</dl>
+      {% comment %} Projects that used these skills (motion pick 2026-11-25). Keys: "skills" in _data/projects.yml and in
+      publication front matter; "programming" is added for Python / Jupyter repos from their GitHub language. {% endcomment %}
       {% assign gh = "https://github.com/" | append: site.author.github | append: "/" %}
-      <div class="rs-sg">
-        {% for s in r.skills %}
-        <div class="rs-sg__g" data-skill="{{ s.key }}">
-          <h3>{% include t.html s=s.label %}</h3>
-          {% if s.items %}<ul class="rs-dlist">{% for x in s.items %}<li>{% include t.html s=x %}</li>{% endfor %}</ul>{% else %}<p class="rs-sg__items">{% include t.html s=s.text %}</p>{% endif %}
-          {% if s.items == nil %}
-          <ul class="rs-sg__used" aria-label="{{ s.label }}">
-            {% for it in site.data.projects.items %}{% if it.skills contains s.key %}
-            <li><a class="rs-sg__a" href="{% if it.url %}{{ base_path }}{{ it.url }}{% else %}{{ gh }}{{ it.repo }}{% endif %}">{% assign _nm = it.title | split: ":" | first %}{% include t.html s=_nm %}</a></li>
-            {% endif %}{% endfor %}
-            {% for p in site.publications %}{% if p.skills contains s.key %}<li><a class="rs-sg__a" href="{{ base_path }}{{ p.url }}">{{ p.title | split: ":" | first }} {% include t.html s="(paper)" %}</a></li>{% endif %}{% endfor %}
-          </ul>
-          {% endif %}
-        </div>
-        {% endfor %}
-      </div>
+      <div class="rs-used"><p>{% include t.html s="Where I used them" %}</p><ul>
+        {% for it in site.data.projects.items %}{% assign keys = it.skills | join: " " %}
+        {% if it.lang == "Python" or it.lang == "Jupyter Notebook" %}{% assign keys = keys | append: " programming" %}{% endif %}
+        {% assign keys = keys | strip %}{% if keys != "" %}
+        <li><a data-skills="{{ keys }}" href="{% if it.url %}{{ base_path }}{{ it.url }}{% else %}{{ gh }}{{ it.repo }}{% endif %}">{% assign _nm = it.title | split: ":" | first %}{% include t.html s=_nm %}</a></li>
+        {% endif %}{% endfor %}
+        {% for p in site.publications %}{% if p.skills %}<li><a data-skills="{{ p.skills | join: ' ' }}" href="{{ base_path }}{{ p.url }}">{{ p.title | split: ":" | first }} {% include t.html s="(paper)" %}</a></li>{% endif %}{% endfor %}
+      </ul></div>
     </section>
     <section class="rs-sec" aria-labelledby="rs-hon"><h2 id="rs-hon" class="rs-h">{% include t.html s="Honors" %}</h2>
       <ol class="rs-tl rs-tl--compact">{% for h in r.honors %}<li><time>{{ h.when }}</time><div>{% if h.proof %}<a class="rs-proof" href="{{ base_path }}{{ h.proof }}" data-caption="{{ h.text | escape }}">{% include t.html s=h.text %}{% include icon.html name="image" %}<span class="visually-hidden"> {% include t.html s="(view certificate)" %}</span></a>{% else %}{% include t.html s=h.text %}{% endif %}</div></li>{% endfor %}</ol>

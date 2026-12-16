@@ -680,13 +680,13 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 /* Audit 2026-12-16 (Lighthouse CLS 0.103 on /projects/, 0.087 of it in this row): when the web font arrives the button text changes width and the row could wrap. Three buttons never wrap (two of them are icon only). */
 .pcard__actions:has(> :nth-child(3)) { flex-wrap: nowrap; }
 .pcard__mark { color: var(--st-accent, var(--st-link)); font-weight: 600; }
-.pgrid a.pcard__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 999px;
+:is(.pgrid, .pcard--paper) a.pcard__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 999px;
   border: 1px solid var(--st-line); background: var(--st-bg); color: var(--st-ink); font: 600 12.5px/1 var(--st-sans); text-decoration: none; white-space: nowrap; }
-.pgrid a.pcard__btn .ico { width: 15px; height: 15px; }
-.pgrid a.pcard__btn:hover { border-color: var(--st-ink); color: var(--st-ink); }
-.pgrid a.pcard__btn--primary { background: var(--st-ink); border-color: var(--st-ink); color: var(--st-bg); }
-.pgrid a.pcard__btn--primary:hover { background: var(--st-link); border-color: var(--st-link); color: #fff; }
-.pgrid a.pcard__btn:focus-visible, .pcard__title a:focus-visible { outline: 2px solid var(--st-link); outline-offset: 2px; }
+:is(.pgrid, .pcard--paper) a.pcard__btn .ico { width: 15px; height: 15px; }
+:is(.pgrid, .pcard--paper) a.pcard__btn:hover { border-color: var(--st-ink); color: var(--st-ink); }
+:is(.pgrid, .pcard--paper) a.pcard__btn--primary { background: var(--st-ink); border-color: var(--st-ink); color: var(--st-bg); }
+:is(.pgrid, .pcard--paper) a.pcard__btn--primary:hover { background: var(--st-link); border-color: var(--st-link); color: #fff; }
+:is(.pgrid, .pcard--paper) a.pcard__btn:focus-visible, .pcard__title a:focus-visible { outline: 2px solid var(--st-link); outline-offset: 2px; }
 .pgrid-sec .work__head { margin-top: 28px; }
 /* 2026-12-16: with three buttons (project, GitHub, site) the two secondary ones show only their icon, so the row never wraps (Cloud Arena wrapped at 1280). */
 .pcard__actions:has(> :nth-child(3)) .pcard__btn:not(.pcard__btn--primary) .pcard__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -712,40 +712,12 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 @media (prefers-reduced-motion: reduce) { .areas__links a.areas__btn span { transition: none; } }
 
 /* ===== 2026-12-16 homepage additions (user + site audit) =====
-   3D badge on the photo, one positioning sentence, three buttons, three highlights instead of Now / Research / Education,
-   Skills in four groups with their projects, Featured projects and research at the end. */
-.rs-face__badge { position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 5px;
-  padding: 4px 10px 4px 8px; border-radius: 999px; background: var(--st-scene-ink); color: var(--st-scene); font: 600 11.5px/1.2 var(--st-sans); white-space: nowrap; pointer-events: none; }
-.rs-face__badge .ico { width: 13px; height: 13px; }
-.rs-pos { margin: 2px 0 14px; max-width: 60ch; font-size: 16.5px; line-height: 1.5; color: var(--st-scene-ink); }
-.rs-cta { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
-.rs-head a.rs-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--st-scene-ink);
+   3D badge on the photo, Featured projects and research at the end. */
+.rs-face__badge { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--st-scene-ink); color: var(--st-scene); pointer-events: none; }
+.rs-face__badge .ico { width: 15px; height: 15px; }
   background: transparent; color: var(--st-scene-ink); font: 600 14.5px/1 var(--st-sans); text-decoration: none; transition: background 160ms, color 160ms, border-color 160ms; }
-.rs-head a.rs-btn:hover, .rs-head a.rs-btn:focus-visible { background: var(--st-scene-ink); color: var(--st-scene); }
-.rs-head a.rs-btn--primary { background: var(--st-scene-ink); color: var(--st-scene); }
-.rs-head a.rs-btn--primary:hover, .rs-head a.rs-btn--primary:focus-visible { background: var(--st-scene-accent); border-color: var(--st-scene-accent); color: #fff; }
-.rs-head a.rs-btn--ghost { border-color: var(--st-scene-line); font-weight: 500; color: var(--st-scene-muted); }
-.rs-head a.rs-btn--ghost:hover, .rs-head a.rs-btn--ghost:focus-visible { border-color: var(--st-scene-ink); }
-.rs-head a.rs-btn .ico { width: 15px; height: 15px; }
-.rs-head a.rs-btn:focus-visible { outline: 2px solid var(--st-scene-accent); outline-offset: 2px; }
-.rs-hl { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 24px 0 0; padding: 0; border-top: 1px solid var(--st-scene-line); }
-.rs-hl li { margin: 0; }
-.rs-head .rs-hl a { display: flex; flex-direction: column; gap: 4px; height: 100%; padding: 16px 18px 20px 0; color: var(--st-scene-ink); text-decoration: none; }
-.rs-head .rs-hl li + li a { padding-left: 18px; border-left: 1px solid var(--st-scene-line); }
-.rs-hl__n { font: 600 clamp(26px, 3.4vw, 34px)/1.1 var(--st-sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: color 160ms; }
-.rs-hl__t { font-size: 14.5px; line-height: 1.4; color: var(--st-scene-muted); }
-.rs-hl small { margin-top: auto; padding-top: 6px; font-size: 12.5px; font-weight: 600; color: var(--st-scene-accent); }
-.rs-head .rs-hl a:hover .rs-hl__n, .rs-head .rs-hl a:focus-visible .rs-hl__n { color: var(--st-scene-accent); }
-.rs-head .rs-hl a:focus-visible { outline: 2px solid var(--st-scene-accent); outline-offset: -2px; }
-.rs-sg__g { padding: 12px 0 14px; border-bottom: 1px solid var(--st-line); }
-.rs-sg__g h3 { margin: 0 0 3px; font: 600 15px/1.3 var(--st-sans); color: var(--st-ink); letter-spacing: 0; }
-.rs-sg__items { margin: 0; font-size: 15.5px; line-height: 1.5; color: var(--st-muted); }
-.rs-sg__used { list-style: none; margin: 9px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.rs-sg__used li { margin: 0; }
-.rs-sg a.rs-sg__a { display: inline-block; padding: 3px 10px; border: 1px solid var(--st-line); border-radius: 999px; background: var(--st-bg); color: var(--st-ink);
   font-size: 12.5px; line-height: 1.4; text-decoration: none; transition: border-color 160ms; }
-.rs-sg a.rs-sg__a:hover, .rs-sg a.rs-sg__a:focus-visible { border-color: var(--st-ink); }
-.rs-sg a.rs-sg__a:focus-visible { outline: 2px solid var(--st-link); outline-offset: 2px; }
 .rs-feat { padding-top: 24px; padding-bottom: 24px; }
 .rs-h--row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .rs-h--row a { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--st-link); text-decoration: none; white-space: nowrap; }
@@ -756,15 +728,6 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 .pcard--paper .pcard__title { font-size: 19px; }
 .pcard__authors { margin: 0; font-size: 13.5px; color: var(--st-muted); }
 .pcard--paper .pcard__sum { max-width: 72ch; }
-@media (max-width: 720px) {
-  .rs-hl { grid-template-columns: 1fr; margin-top: 18px; }
-  .rs-head .rs-hl a { padding: 14px 0 16px; }
-  .rs-head .rs-hl li + li a { padding-left: 0; border-left: 0; border-top: 1px solid var(--st-scene-line); }
-  .rs-face__badge { bottom: -8px; font-size: 11px; }
-  .rs-cta { gap: 6px; }
-  .rs-head a.rs-btn { padding: 0 14px; min-height: 38px; font-size: 14px; }
-}
-@media (prefers-reduced-motion: reduce) { .rs-head a.rs-btn, .rs-hl__n, .rs-sg a.rs-sg__a { transition: none; } }
 
 /* ===== 2026-12-16 blog: intro, featured article with a large picture, "Related" block under a post ===== */
 .blog-intro { max-width: 62ch; margin: 0 0 28px; font-size: 17.5px; line-height: 1.6; }

@@ -131,6 +131,30 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
   }
 
+  // ---------- skills ↔ projects ----------
+  var used = document.querySelector('.rs-used');
+  if (used) {
+    var chips = used.querySelectorAll('a[data-skills]');
+    var rows = document.querySelectorAll('.rs-kv [data-skill]');
+    var on = function (key) {
+      used.classList.add('is-dim');
+      rows.forEach(function (r) { r.classList.toggle('is-hot', r.dataset.skill === key); });
+      chips.forEach(function (c) { c.classList.toggle('is-hit', (' ' + c.dataset.skills + ' ').indexOf(' ' + key + ' ') >= 0); });
+    };
+    var off = function () {
+      used.classList.remove('is-dim');
+      rows.forEach(function (r) { r.classList.remove('is-hot'); });
+      chips.forEach(function (c) { c.classList.remove('is-hit'); });
+    };
+    rows.forEach(function (r) {
+      var key = r.dataset.skill;
+      if (!used.querySelector('a[data-skills~="' + key + '"]')) return;   // no project tagged with it: leave the row inert
+      r.addEventListener('pointerenter', function () { on(key); });
+      r.addEventListener('pointerleave', off);
+      if (r.tagName === 'DT') { r.tabIndex = 0; r.addEventListener('focus', function () { on(key); }); r.addEventListener('blur', off); }
+    });
+  }
+
   // ---------- fisheye post: pinhole vs equidistant, drag the field of view ----------
   document.querySelectorAll('.fe-demo').forEach(function (fig) {
     var cvs = fig.querySelectorAll('canvas[data-model]'), range = fig.querySelector('input'), out = fig.querySelector('output');

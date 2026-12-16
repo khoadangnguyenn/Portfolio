@@ -1,23 +1,8 @@
-# Data for the resume-style homepage (layout home-resume). It also fed the CV page /cv/ (2026-11-27 to 2026-12-16); that page was
-# retired by the user on 2026-12-16 (copy in _trash_2026-12-16/cv.md) because it repeated the homepage.
+# Data for the resume-style homepage (layout home-resume). It also fed the CV page /cv/ (2026-11-27 to 2026-12-16); the user retired that
+# page on 2026-12-16 because it repeated the homepage (copy in _trash_2026-12-16/cv.md).
 # 2026-11-26: checked against LinkedIn (saved page of 2026-10-24: headline, About) and the CV PDF of 2026-11-08
 # (EyeCode dates and points, Top 10%, honors, tools). Hypmotion work is left out on purpose (company project).
-# 2026-12-16 (site audit, P1): three results that replace the Now / Research / Education row at the top of the homepage. Each number is the
-# project's own result (VinBEV page: 74.2% mIoU on 460 validation frames; RAG page: 22 of 25 physics problems, round 1 of EXACT;
-# MARS page: 3.398 ms on an RTX 4080S, lowest of four backbones).
-highlights:
-  - n: "74.2%"
-    text: "mean IoU for road maps seen from above, built from camera and LiDAR on VinFast test drives"
-    where: "ADAS-L4-VinBEVFusion"
-    url: /portfolio/vinbevfusion/
-  - n: "22 / 25"
-    text: "physics problems solved in round 1 of the IJCNN 2026 EXACT challenge"
-    where: "Neuro-Symbolic RAG"
-    url: /portfolio/neuro-symbolic-rag/
-  - n: "3.4 ms"
-    text: "inference time of MARS, a lightweight Mamba model that predicts collisions and trajectories"
-    where: "MARS, IAAA 2026 paper"
-    url: /publication/mars
+# `glance` (Now / Research / Education) is not shown any more: the homepage dropped that row on 2026-12-16 (site audit). Kept in case it comes back.
 glance:
   - label: "Now"
     title: "AI Engineer, R&D"
@@ -57,22 +42,19 @@ education:
     org: "Ho Chi Minh City University of Technology (HCMUT), VNU-HCM"
     note: "Expected 2027. GPA 3.4 / 4.0, top 10%."
     aside: "GPA 3.4 / 4.0"   # right-hand line on the CV page, as in the CV PDF
-# 2026-12-16 (site audit, P2): grouped as Robotics, Computer vision, Machine learning, Systems. Items beyond the old CV list (BEVFusion, CLIP,
-# XGBoost) are tools used in the projects on this site. The project links under each group come from `skills:` keys in _data/projects.yml
-# and in publication front matter (robotics, vision, learning, systems).
 skills:
+  - key: programming
+    label: "Programming"
+    text: "Python, C++"
+  - key: learning
+    label: "Learning and vision"
+    text: "PyTorch, TensorFlow, OpenCV, reinforcement learning (PPO)"
   - key: robotics
     label: "Robotics"
     text: "ROS 2, PX4 SITL, Gazebo, Isaac Lab"
-  - key: vision
-    label: "Computer vision"
-    text: "OpenCV, BEVFusion, CLIP"
-  - key: learning
-    label: "Machine learning"
-    text: "PyTorch, TensorFlow, XGBoost, reinforcement learning (PPO)"
-  - key: systems
-    label: "Systems"
-    text: "Python, C++, Linux, Docker, Git, Azure DevOps"
+  - key: tools
+    label: "Tools"
+    text: "Git, Linux, Docker, Azure DevOps"
   - key: languages
     label: "Languages"
     items: ["Vietnamese – Native", "English – IELTS 6.5", "Japanese – JLPT N3"]   # one per line, no bullets, no brackets (user, 2026-11-26)
