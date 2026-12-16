@@ -14,7 +14,7 @@ tagline: "AI Engineer · Robotics & Computer Vision"   # user wording 2026-11-26
 
 Hi, I'm Kane! I'm a final-year Computer Science student at Ho Chi Minh City University of Technology (HCMUT, VNU-HCM) and an AI engineer at Hypmotion. Since 2024 I've also been doing research with the URA Research Group at VNPT Lab, advised by Assoc. Prof. Quan Thanh Tho.
 
-My current research focuses on omnidirectional depth estimation and visual-inertial 3D reconstruction, and on efficient perception and navigation models for robots.
+My current research focuses on **omnidirectional depth estimation** and **visual-inertial 3D reconstruction**, and on efficient perception and navigation models for robots.
 
 When I'm not working, I'm usually reading, or trying to understand how computers and the universe work. I can chat in English or Japanese, and I'm always up for a conversation about robots, research or a good book. Feel free to get in touch.
 
@@ -22,7 +22,7 @@ When I'm not working, I'm usually reading, or trying to understand how computers
 
 Hi, mình là Khoa! Mình đang học năm cuối ngành Khoa học Máy tính tại Trường Đại học Bách khoa (ĐHQG-HCM), đồng thời là kỹ sư AI ở Hypmotion. Từ năm 2024, mình làm nghiên cứu ở URA Research Group, VNPT Lab do PGS.TS. Quản Thành Thơ hướng dẫn.
 
-Hướng nghiên cứu hiện tại của mình là omnidirectional depth estimation và visual-inertial 3D reconstruction, cùng các mô hình perception và điều hướng gọn nhẹ cho robot.
+Hướng nghiên cứu hiện tại của mình là **omnidirectional depth estimation** và **visual-inertial 3D reconstruction**, cùng các mô hình perception và điều hướng gọn nhẹ cho robot.
 
 Lúc rảnh, mình hay đọc sách, hoặc tìm hiểu xem bên trong máy tính hoạt động ra sao và vũ trụ vận hành thế nào. Mình nói được cả tiếng Anh và tiếng Nhật, và lúc nào cũng sẵn lòng trò chuyện về robot, nghiên cứu hay một cuốn sách đáng đọc.
 
@@ -30,6 +30,6 @@ Lúc rảnh, mình hay đọc sách, hoặc tìm hiểu xem bên trong máy tín
 
 はじめまして。研斗（けんと）と呼んでください。「研究」の「研」に、「北斗」の「斗」と書きます。ホーチミン市工科大学（ベトナム国家大学ホーチミン市校）でコンピュータサイエンスを専攻する最終学年の学生で、HypmotionではAIエンジニアとして働いています。2024年からは、VNPT LabのURA Research Groupに所属し、Quan Thanh Tho 准教授の指導のもとで研究をしています。
 
-現在の研究の中心は、全方位の深度推定と、画像と慣性センサを組み合わせた3D再構成（visual-inertial）、そしてロボット向けの軽量な認識・ナビゲーションモデルです。
+現在の研究の中心は、**全方位の深度推定**と、**画像と慣性センサを組み合わせた3D再構成（visual-inertial）**、そしてロボット向けの軽量な認識・ナビゲーションモデルです。
 
 空いた時間には、本を読んだり、コンピュータや宇宙の仕組みについて調べたりしています。英語でも日本語でも大丈夫です。ロボットや研究、おすすめの本の話など、お気軽にご連絡ください。
