@@ -45,7 +45,7 @@ A plain-text config sets time slice, CPU count, RAM and swap sizes, and each pro
 
 <!--lang:vi-->
 
-Mình làm bài mô phỏng hệ điều hành chuẩn của môn CO2018 ở ĐH Bách khoa, viết bằng C, khoảng 2.550 dòng. Bài có bộ lập lịch hàng đợi đa mức chạy trên nhiều CPU, bộ nhớ phân trang có swap và các lời gọi hệ thống. Cả 12 cấu hình kiểm thử đều có sẵn bản trace đầu ra đã lưu.
+Mình làm bài mô phỏng hệ điều hành chuẩn của môn CO2018 ở ĐH Bách khoa, viết bằng C, khoảng 2550 dòng. Bài có bộ lập lịch hàng đợi đa mức chạy trên nhiều CPU, bộ nhớ phân trang có swap và các lời gọi hệ thống. Cả 12 cấu hình kiểm thử đều có sẵn bản trace đầu ra đã lưu.
 
 ## Bộ lập lịch chạy thế nào
 

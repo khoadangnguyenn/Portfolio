@@ -41,7 +41,7 @@ Trong một nhóm ba người ở VNPT Lab, hợp tác với Coteccons, mình vi
 
 <figure><img src="{{ site.baseurl }}/images/work/lite3/dashboard.jpg" alt="Trang điều khiển trên laptop: hình camera trực tiếp của robot nằm trên các phím di chuyển và phần chỉnh tốc độ" loading="lazy" /></figure>
 
-W, A, S, D để đi, Q và E để xoay. Ba chế độ tốc độ điều chỉnh chuyển động xuống 75%, giữ 100% hoặc tăng lên 120%. Các nút bấm cho robot đứng dậy, ngồi xuống hoặc dừng ngay.
+W, A, S, D để đi, Q và E để xoay. Ba chế độ tốc độ điều chỉnh chuyển động xuống 75 %, giữ 100 % hoặc tăng lên 120 %. Các nút bấm cho robot đứng dậy, ngồi xuống hoặc dừng ngay.
 
 ## Chạy thật
 

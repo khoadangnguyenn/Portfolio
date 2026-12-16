@@ -63,21 +63,21 @@ Mean IoU stays above the 60% target in every view, reaching 70.1% per frame and 
 
 <!--lang:vi-->
 
-Mình đã dẫn dắt nhóm năm người huấn luyện BEVFusion để vẽ bản đồ đường phố Việt Nam từ dữ liệu lái thử của VinFast. Trên 460 khung hình kiểm định, mô hình cuối cùng đạt mean IoU 0,74 và phát hiện được làn ở 99,3% số khung hình, vượt mục tiêu 0,60 và 70%.
+Mình đã dẫn dắt nhóm năm người huấn luyện BEVFusion để vẽ bản đồ đường phố Việt Nam từ dữ liệu lái thử của VinFast. Trên 460 khung hình kiểm định, mô hình cuối cùng đạt mean IoU 0,74 và phát hiện được làn ở 99,3 % số khung hình, vượt mục tiêu 0,60 và 70 %.
 
-## Từ 22 phút lái xe đến 2.354 khung huấn luyện
+## Từ 22 phút lái xe đến 2354 khung huấn luyện
 
-Một chuyến lái 22 phút ghi được 13.200 lượt quét LiDAR. Mình viết bộ công cụ biến chúng thành 2.354 keyframe theo định dạng nuScenes, kèm nhãn cắt từ HD map của khu thử nghiệm: 1.894 khung để huấn luyện và 460 khung để kiểm định. Trong quá trình đó, chúng mình còn sửa lỗi cắt ảnh làm mất đường chân trời và lỗi nhãn lẫn mép đường vào vạch phân làn.
+Một chuyến lái 22 phút ghi được 13.200 lượt quét LiDAR. Mình viết bộ công cụ biến chúng thành 2354 keyframe theo định dạng nuScenes, kèm nhãn cắt từ HD map của khu thử nghiệm: 1894 khung để huấn luyện và 460 khung để kiểm định. Trong quá trình đó, chúng mình còn sửa lỗi cắt ảnh làm mất đường chân trời và lỗi nhãn lẫn mép đường vào vạch phân làn.
 
 ## Tìm ra lỗi trong nhãn
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/evidence.jpg" alt="Ba ảnh camera trước đã làm mờ, bên dưới là bản đồ nhãn và bản đồ dự đoán của một khung kiểm định" loading="lazy" /><figcaption>Xe vừa dừng ở chỗ sạc và hướng GPS ghi 0°, nên nhãn (bên trái) nằm chéo trên một con đường thẳng. Bên phải: bản đồ mà mô hình đầu tiên dự đoán cho cùng khung hình.</figcaption></figure>
 
-Dưới 0,1 m/s, GPS một ăng-ten ghi hướng là 0°. Xe chạy chậm như vậy trong 24,5% thời gian, nên 33.757 trên 138.009 bản ghi tư thế xe xoay nhãn về đúng hướng Đông. Chúng mình chuyển sang hướng từ INS, vốn giữ đúng hướng xe cả khi đứng yên.
+Dưới 0,1 m/s, GPS một ăng-ten ghi hướng là 0°. Xe chạy chậm như vậy trong 24,5 % thời gian, nên 33.757 trên 138.009 bản ghi tư thế xe xoay nhãn về đúng hướng Đông. Chúng mình chuyển sang hướng từ INS, vốn giữ đúng hướng xe cả khi đứng yên.
 
 ## Kết quả
 
-Với nhãn đã sửa, mô hình vượt điểm cao nhất cũ sau hai epoch và vượt mục tiêu 0,60 sau bốn epoch. Mọi lớp và mọi khoảng cách đều tăng trên cùng 460 khung kiểm định. Tỷ lệ phát hiện làn tăng từ 62,8% lên 99,3%.
+Với nhãn đã sửa, mô hình vượt điểm cao nhất cũ sau hai epoch và vượt mục tiêu 0,60 sau bốn epoch. Mọi lớp và mọi khoảng cách đều tăng trên cùng 460 khung kiểm định. Tỷ lệ phát hiện làn tăng từ 62,8 % lên 99,3 %.
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/curve.jpg" alt="Mean IoU trên tập kiểm định theo từng epoch, nhãn cũ và nhãn đã sửa" loading="lazy" /><figcaption>Xám: lần chạy đầu, lấy từ log huấn luyện. Xanh: lần huấn luyện lại.</figcaption></figure>
 
@@ -87,7 +87,7 @@ Với nhãn đã sửa, mô hình vượt điểm cao nhất cũ sau hai epoch v
 
 Sau khi sửa lỗi, trưởng dự án mở rộng dữ liệu huấn luyện lên khoảng 13 bản đồ, trong đó có Ocean Park 1 và 2. Nhờ vậy mô hình không còn học từ một chuyến lái duy nhất. Các điểm số bên dưới đến từ một phép đo khác, trên khoảng 13 bản đồ, nên không so sánh được với 0,74 trên 460 khung hình kiểm định.
 
-Mean IoU vượt mục tiêu 60% ở cả ba cách tính, đạt 70,1% khi tính theo từng khung hình và 70,4% khi gộp các khung thành một bản đồ lớn.
+Mean IoU vượt mục tiêu 60 % ở cả ba cách tính, đạt 70,1 % khi tính theo từng khung hình và 70,4 % khi gộp các khung thành một bản đồ lớn.
 
 <figure><img src="{{ site.baseurl }}/images/vinbev/maps13.jpg" alt="IoU theo từng lớp trên khoảng 13 bản đồ, theo ba cách tính: từng khung hình, bản đồ lớn gộp bằng trung bình, bản đồ lớn gộp bằng Bayes" loading="lazy" /></figure>
 

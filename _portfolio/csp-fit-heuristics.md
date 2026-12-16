@@ -48,7 +48,7 @@ Best Fit Decreasing dò mọi tấm và mọi vị trí, rồi giữ cách đặ
 
 Môi trường biểu diễn mỗi tấm vật liệu thành một lưới, dùng giá trị riêng cho ô đệm (padding), ô trống và ô đã có mảnh. Hai chính sách đọc lưới này để kiểm xem mảnh có vừa hay không.
 
-Mình chạy mỗi chính sách 100 episode, lấy chỉ số episode làm seed. Trung bình, First Fit Decreasing dùng 12,6% số tấm vật liệu, còn Best Fit Decreasing dùng 27,6%. Phần hao hụt (trim loss) của First Fit Decreasing cũng thấp hơn: 0,157 so với 0,189.
+Mình chạy mỗi chính sách 100 episode, lấy chỉ số episode làm seed. Trung bình, First Fit Decreasing dùng 12,6 % số tấm vật liệu, còn Best Fit Decreasing dùng 27,6 %. Phần hao hụt (trim loss) của First Fit Decreasing cũng thấp hơn: 0,157 so với 0,189.
 
 <figure><img src="{{ site.baseurl }}/images/work/csp-fit-heuristics/ffd-vs-bfd.jpg" alt="Hai biểu đồ chấm qua 100 episode: tỷ lệ số tấm vật liệu đã dùng và trim loss của hai chính sách, kèm giá trị trung bình" loading="lazy" /><figcaption>Mỗi chấm là một episode, đường ngang là giá trị trung bình.</figcaption></figure>
 

@@ -58,7 +58,7 @@ Mỗi dịch vụ có trang riêng, viết cho những khách có thể chưa c�
 
 ## Một dự án chạy thế nào
 
-Dự án làm sản phẩm được báo giá với phạm vi cố định: khách cọc 10% sau khi chấp nhận báo giá, 90% còn lại trả sau khi bàn giao. Khu vực dành cho khách hàng gom các mốc tiến độ, tin nhắn và tài liệu vào một chỗ.
+Dự án làm sản phẩm được báo giá với phạm vi cố định: khách cọc 10 % sau khi chấp nhận báo giá, 90 % còn lại trả sau khi bàn giao. Khu vực dành cho khách hàng gom các mốc tiến độ, tin nhắn và tài liệu vào một chỗ.
 
 <figure><img src="{{ site.baseurl }}/images/work/auratyc/process.jpg" alt="Phần quy trình với ba bước đánh số, từ buổi trao đổi đầu tiên đến lúc bắt đầu làm" loading="lazy" /></figure>
 

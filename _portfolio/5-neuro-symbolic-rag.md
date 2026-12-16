@@ -39,7 +39,7 @@ One Qwen3-8B serves every generative step, which keeps the system inside the 8B 
 
 <!--lang:vi-->
 
-Mình đã dẫn dắt nhóm bốn người xây dựng Neuro-Symbolic RAG, hệ thống giải đúng 22 trên 25 bài vật lý (88%) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026. Mình thiết kế cơ sở dữ liệu lai dùng chung cho cả hai bộ máy suy luận.
+Mình đã dẫn dắt nhóm bốn người xây dựng Neuro-Symbolic RAG, hệ thống giải đúng 22 trên 25 bài vật lý (88 %) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026. Mình thiết kế cơ sở dữ liệu lai dùng chung cho cả hai bộ máy suy luận.
 
 ## Toàn bộ pipeline
 

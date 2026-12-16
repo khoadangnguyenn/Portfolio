@@ -72,7 +72,7 @@
   "同じ走行で、ヨー角を進行方向から求めた場合（左）と慣性航法の向きから求めた場合（右）。"
  ],
  "74.2% mIoU and 89.4% drivable-area IoU on the 460 validation frames, for BEVFusion trained on Vietnamese driving data.": [
-  "Trên 460 khung hình kiểm định, BEVFusion huấn luyện trên dữ liệu lái xe ở Việt Nam đạt mIoU 74,2% và IoU vùng xe đi được 89,4%.",
+  "Trên 460 khung hình kiểm định, BEVFusion huấn luyện trên dữ liệu lái xe ở Việt Nam đạt mIoU 74,2 % và IoU vùng xe đi được 89,4 %.",
   "検証フレーム460枚で、ベトナムの走行データで学習したBEVFusionはmIoU 74.2%、走行可能領域のIoU 89.4%。"
  ],
  "Mean IoU rose from about 0.40 to about 0.74 on the same validation frames after the label heading was corrected.": [
@@ -92,7 +92,7 @@
   "授業課題（Introduction to AI、HCMUT）"
  ],
  "A* search takes 24–33 ms per scenario. It found a valid path in 90% of urban runs and 100% of highway and fog runs.": [
-  "Tìm kiếm A* mất 24–33 ms cho mỗi kịch bản. Thuật toán tìm được đường đi hợp lệ trong 90% lượt chạy đô thị và 100% lượt chạy cao tốc và sương mù.",
+  "Tìm kiếm A* mất 24–33 ms cho mỗi kịch bản. Thuật toán tìm được đường đi hợp lệ trong 90 % lượt chạy đô thị và 100 % lượt chạy cao tốc và sương mù.",
   "A*探索の所要時間はシナリオごとに24〜33 ms。有効な経路が見つかった割合は、市街地で90%、高速道路と霧で100%でした。"
  ],
  "Report (PDF, Vietnamese)": [
@@ -196,7 +196,7 @@
   "IEEE IJCNN 2026 EXACTチャレンジ"
  ],
  "22 of 25 physics problems solved (88%) in round 1 of the IEEE IJCNN 2026 EXACT challenge.": [
-  "Giải đúng 22/25 bài vật lý (88%) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026.",
+  "Giải đúng 22/25 bài vật lý (88 %) ở vòng 1 cuộc thi EXACT của IEEE IJCNN 2026.",
   "IEEE IJCNN 2026 EXACTチャレンジの第1ラウンドで、物理問題25問中22問（88%）に正解。"
  ],
  "Solution report (PDF)": [
@@ -592,7 +592,7 @@
   "pandas"
  ],
  "Lane detection rate rose from 62.8% to 99.3%, against a 70% target.": [
-  "Tỷ lệ phát hiện làn tăng từ 62,8% lên 99,3%, so với mục tiêu 70%.",
+  "Tỷ lệ phát hiện làn tăng từ 62,8 % lên 99,3 %, so với mục tiêu 70 %.",
   "車線検出率は62.8%から99.3%に上がりました（目標は70%）。"
  ],
  "VinBEVFusion: bird's-eye-view maps from VinFast test drives": [
@@ -600,7 +600,7 @@
   "VinBEVFusion：VinFastの試験走行データから作る鳥瞰図マップ"
  ],
  "BEVFusion road maps trained on VinFast test drives in Vietnam: 0.74 mean IoU and 99.3% lane detection.": [
-  "Bản đồ đường từ BEVFusion, huấn luyện trên dữ liệu lái thử VinFast ở Việt Nam: mean IoU 0,74 và phát hiện làn 99,3%.",
+  "Bản đồ đường từ BEVFusion, huấn luyện trên dữ liệu lái thử VinFast ở Việt Nam: mean IoU 0,74 và phát hiện làn 99,3 %.",
   "ベトナムでのVinFast試験走行データで学習したBEVFusionの道路マップ：平均IoU 0.74、車線検出率99.3%。"
  ],
  "BEVFusion bird's-eye-view maps of lanes, crossings and drivable area, trained on VinFast test drives in Vietnam.": [
@@ -632,7 +632,7 @@
   "Oracleのポップアップ。タイトル、WebサイトのURL入力欄、Checkボタン"
  ],
  "XGBoost reaches 78.2% accuracy on five-class traffic-behaviour prediction (Random Forest 76.2%, Naive Bayes 67.9%).": [
-  "XGBoost đạt độ chính xác 78,2% khi dự đoán năm lớp hành vi giao thông (Random Forest 76,2%, Naive Bayes 67,9%).",
+  "XGBoost đạt độ chính xác 78,2 % khi dự đoán năm lớp hành vi giao thông (Random Forest 76,2 %, Naive Bayes 67,9 %).",
   "5クラスの交通行動予測で、XGBoostの精度は78.2%（Random Forest 76.2%、Naive Bayes 67.9%）。"
  ],
  "XGBoost risk regression reaches R² 0.9944 and MAE 0.0077 (Decision Tree R² 0.9534).": [
@@ -772,7 +772,7 @@
   "最終チェックポイントで検証シナリオ8/8に衝突なしで到達（模倣学習後は4/8）。"
  ],
  "83% of the last 100 training episodes reached the goal.": [
-  "83% của 100 episode huấn luyện cuối tới được đích.",
+  "83 % của 100 episode huấn luyện cuối tới được đích.",
   "最後の100学習エピソードの83%がゴールに到達。"
  ]
 }

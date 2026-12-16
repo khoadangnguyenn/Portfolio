@@ -54,7 +54,7 @@ A* search ran in 33.4 ms (urban), 29.7 ms (highway) and 24.2 ms (fog). It found 
 
 <!--lang:vi-->
 
-Mình đã dẫn dắt nhóm bốn người xây dựng NeuroDrive-K, bộ lập kế hoạch đường đi cho xe tự lái. Mô hình XGBoost trong hệ thống dự đoán hành vi giao thông với độ chính xác 78,2%. Mình thiết kế kiến trúc lai, viết mô-đun lập kế hoạch đường đi và huấn luyện các mô hình.
+Mình đã dẫn dắt nhóm bốn người xây dựng NeuroDrive-K, bộ lập kế hoạch đường đi cho xe tự lái. Mô hình XGBoost trong hệ thống dự đoán hành vi giao thông với độ chính xác 78,2 %. Mình thiết kế kiến trúc lai, viết mô-đun lập kế hoạch đường đi và huấn luyện các mô hình.
 
 ## Mô hình đọc những gì
 
@@ -66,7 +66,7 @@ Khoảng cách tới vật cản ảnh hưởng nhiều nhất đến mô hình 
 
 ## Điểm số trên dữ liệu mô phỏng
 
-XGBoost đạt độ chính xác 78,2% khi dự đoán năm lớp hành vi, cao hơn Random Forest (76,2%) và Naive Bayes (67,9%). Với rủi ro, XGBoost đạt R² 0,9944 và MAE 0,0077, còn Decision Tree đạt R² 0,9534.
+XGBoost đạt độ chính xác 78,2 % khi dự đoán năm lớp hành vi, cao hơn Random Forest (76,2 %) và Naive Bayes (67,9 %). Với rủi ro, XGBoost đạt R² 0,9944 và MAE 0,0077, còn Decision Tree đạt R² 0,9534.
 
 <figure><img src="{{ site.baseurl }}/images/work/neurodrive-k/chart-model-comparison.jpg" alt="Hai biểu đồ cột: độ chính xác của bốn mô hình hành vi và R² của ba mô hình rủi ro, XGBoost cao nhất ở cả hai" loading="lazy" /></figure>
 
@@ -78,7 +78,7 @@ XGBoost đạt độ chính xác 78,2% khi dự đoán năm lớp hành vi, cao 
 
 ## Thời gian tìm kiếm và các kịch bản khác
 
-Tìm kiếm A* chạy mất 33,4 ms (đô thị), 29,7 ms (cao tốc) và 24,2 ms (sương mù). A* tìm được đường đi hợp lệ trong 90% số lần chạy ở đô thị và 100% ở cao tốc và sương mù.
+Tìm kiếm A* chạy mất 33,4 ms (đô thị), 29,7 ms (cao tốc) và 24,2 ms (sương mù). A* tìm được đường đi hợp lệ trong 90 % số lần chạy ở đô thị và 100 % ở cao tốc và sương mù.
 
 <div class="pj-pair">
 <figure><img src="{{ site.baseurl }}/images/work/neurodrive-k/rerun-scenario-0.jpg" alt="Bản đồ lưới của một kịch bản bám xe, có đường màu cyan từ xe tự lái (ego) đến đích" loading="lazy" /><figcaption>Một kịch bản bám xe.</figcaption></figure>
