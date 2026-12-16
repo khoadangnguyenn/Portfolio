@@ -2,3 +2,5 @@
 # each language page uses its own name for the person: English Kane, Vietnamese Nguyễn Đăng Khoa, Japanese 研斗. The page <title>, the schema
 # data and the author lists of papers keep the formal name (Nguyen Dang Khoa / K. Nguyen).
 Nguyen Dang Khoa: Kane Nguyen
+# 2026-12-16 (user): the advisor's name links to his home page. The key stays plain text; this entry only changes what the English page shows.
+'Advised by Assoc. Prof. Quan Thanh Tho, Dean of the Faculty of Computer Science and Engineering, HCMUT.': 'Advised by Assoc. Prof. <a href="https://cse.hcmut.edu.vn/qttho/doku.php">Quan Thanh Tho</a>, Dean of the Faculty of Computer Science and Engineering, HCMUT.'
