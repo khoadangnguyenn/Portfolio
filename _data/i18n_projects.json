@@ -275,9 +275,9 @@
   "E-Commerce Chatbot AI",
   "E-Commerce Chatbot AI"
  ],
- "Reading a fisheye image": [
-  "Đọc một ảnh mắt cá",
-  "魚眼画像を読み解く"
+ "Understanding the Geometry of Fisheye Images": [
+  "Tìm hiểu hình học của ảnh mắt cá",
+  "魚眼画像の幾何学を理解する"
  ],
  "Why a pinhole model breaks past 90°, what the equidistant model does instead, and what that means for stereo depth.": [
   "Vì sao mô hình pinhole hỏng khi góc vượt quá 90°, mô hình equidistant xử lý khác ra sao, và điều đó có ý nghĩa gì với độ sâu stereo.",

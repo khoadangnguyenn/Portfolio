@@ -1,5 +1,5 @@
 ---
-title: 'Reading a fisheye image'
+title: 'Understanding the Geometry of Fisheye Images'
 date: 2026-11-22
 thumb: /images/fig_projection.jpg
 thumb_alt: "A ray on the viewing sphere, its pinhole image and its equidistant image"
