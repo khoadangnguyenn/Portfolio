@@ -32,6 +32,12 @@ The robot first copies ORCA, a classic collision-avoidance planner, for 300 epis
 
 <figure><img src="{{ site.baseurl }}/images/work/rl-crowd-nav/curve.jpg" alt="Left: share of training episodes that reached the goal and that collided, as a moving average. Right: validation scenarios reaching the goal every 100 episodes" loading="lazy" /><figcaption><b>Validation climbs from 4 of 8 scenarios after imitation learning to 8 of 8, with no collision, at the final checkpoint.</b> In training, 83% of the last 100 episodes reached the goal.</figcaption></figure>
 
+## On scenarios it has never seen
+
+The test videos come straight from the simulator. Yellow is the robot, the red star is its goal, and the numbered circles are pedestrians.
+
+<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/rl-crowd-nav/sarl-unseen-poster.jpg" src="{{ site.baseurl }}/images/work/rl-crowd-nav/sarl-unseen.mp4"></video><figcaption><b>SARL on the unseen test set.</b> Two episodes: the robot moves up past the group of pedestrians and stops on the goal. One frame per second of simulation.</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/rl-crowd-nav/cadrl-poster.jpg" src="{{ site.baseurl }}/images/work/rl-crowd-nav/cadrl.mp4"></video><figcaption><b>CADRL baseline on CrowdNav.</b> The robot swings wide around a pedestrian crossing its path, then turns back to the goal.</figcaption></figure></div>
+
 <p class="pj-credit">CrowdNav and SARL are by the VITA lab at EPFL (Chen et al., ICRA 2019); CADRL is by Chen et al. (ICRA 2017). The pedestrian scenarios belong to EyeCode Tech.</p>
 
 <!--lang:vi-->
@@ -48,6 +54,12 @@ Robot bắt chước ORCA, một bộ lập kế hoạch tránh va chạm cổ �
 
 <figure><img src="{{ site.baseurl }}/images/work/rl-crowd-nav/curve.jpg" alt="Trái: tỷ lệ episode huấn luyện tới đích và va chạm, trung bình trượt. Phải: số kịch bản kiểm định tới đích sau mỗi 100 episode" loading="lazy" /><figcaption><b>Kết quả kiểm định tăng từ 4/8 kịch bản sau giai đoạn bắt chước lên 8/8, không va chạm, ở checkpoint cuối.</b> Trong huấn luyện, 83% của 100 episode cuối tới được đích.</figcaption></figure>
 
+## Trên các kịch bản chưa từng gặp
+
+Video kiểm thử lấy thẳng từ bộ mô phỏng. Vàng là robot, ngôi sao đỏ là đích, các vòng tròn có số là người đi bộ.
+
+<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/rl-crowd-nav/sarl-unseen-poster.jpg" src="{{ site.baseurl }}/images/work/rl-crowd-nav/sarl-unseen.mp4"></video><figcaption><b>SARL trên tập kiểm thử chưa từng gặp.</b> Hai episode: robot đi lên, vượt qua nhóm người đi bộ và dừng đúng ở đích. Mỗi khung hình là một giây mô phỏng.</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/rl-crowd-nav/cadrl-poster.jpg" src="{{ site.baseurl }}/images/work/rl-crowd-nav/cadrl.mp4"></video><figcaption><b>Baseline CADRL trên CrowdNav.</b> Robot vòng rộng quanh một người đang cắt ngang đường, rồi quay lại hướng về đích.</figcaption></figure></div>
+
 <p class="pj-credit">CrowdNav và SARL là công trình của phòng VITA, EPFL (Chen và cộng sự, ICRA 2019); CADRL là của Chen và cộng sự (ICRA 2017). Các kịch bản người đi bộ thuộc về EyeCode Tech.</p>
 
 <!--lang:ja-->
@@ -63,5 +75,11 @@ EyeCode Techでのインターンで、動く歩行者の間を抜けてゴー�
 ロボットは最初の300エピソードで、古典的な衝突回避プランナーであるORCAを模倣します。その後、約1,000エピソードを強化学習で進め、探索率を50%から10%に下げました。各ステップでロボットは81通りの動きから1つを選びます。5段階の速度×16方向、または停止です。
 
 <figure><img src="{{ site.baseurl }}/images/work/rl-crowd-nav/curve.jpg" alt="左：学習エピソードのゴール到達率と衝突率（移動平均）。右：100エピソードごとの検証シナリオのゴール到達数" loading="lazy" /><figcaption><b>検証結果は、模倣学習後の8シナリオ中4から、最終チェックポイントで8中8（衝突なし）まで上がりました。</b>学習では、最後の100エピソードの83%がゴールに到達しました。</figcaption></figure>
+
+## 未知のシナリオで
+
+テスト動画はシミュレータの出力そのままです。黄色がロボット、赤い星がゴール、番号付きの円が歩行者です。
+
+<div class="pj-pair"><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/rl-crowd-nav/sarl-unseen-poster.jpg" src="{{ site.baseurl }}/images/work/rl-crowd-nav/sarl-unseen.mp4"></video><figcaption><b>未知テストセットでのSARL。</b> 2エピソード：ロボットは歩行者の集団の横を抜けて進み、ゴールで止まります。1フレームがシミュレーションの1秒です。</figcaption></figure><figure><video controls muted loop playsinline preload="metadata" poster="{{ site.baseurl }}/images/work/rl-crowd-nav/cadrl-poster.jpg" src="{{ site.baseurl }}/images/work/rl-crowd-nav/cadrl.mp4"></video><figcaption><b>CrowdNavでのCADRLベースライン。</b> 進路を横切る歩行者を大きく回り込み、ゴールへ戻ります。</figcaption></figure></div>
 
 <p class="pj-credit">CrowdNavとSARLはEPFLのVITAラボによるもの（Chen et al., ICRA 2019）、CADRLはChen et al.（ICRA 2017）によるものです。歩行者シナリオはEyeCode Techに帰属します。</p>
