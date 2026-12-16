@@ -25,7 +25,7 @@ experience:
     org: "URA group, VNPT Lab"
     note: "Advised by Assoc. Prof. Quan Thanh Tho."
     points:
-      - "Research on robot navigation, using reinforcement learning and lightweight prediction models."
+      - "Research on robot navigation."
       - "Research on perception and mapping for autonomous driving."
   - when: "Feb – Jul 2026"
     title: "Research intern"
