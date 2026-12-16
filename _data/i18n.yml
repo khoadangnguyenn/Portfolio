@@ -150,7 +150,7 @@ Operating system simulations in C.: [Mô phỏng hệ điều hành bằng C., C
 ? 'A hybrid driving planner: XGBoost behaviour and risk prediction, a Bayesian risk update, safety rules and A* search on a 120×80 cost grid.'
 : ['Bộ lập kế hoạch đường đi lai cho xe tự lái: XGBoost dự đoán hành vi và rủi ro, cập nhật rủi ro theo Bayes, luật an toàn và tìm kiếm A* trên lưới chi phí 120×80.', ハイブリッド走行プランナー：XGBoostによる行動・リスク予測、ベイズ的なリスク更新、安全ルール、120×80のコストグリッド上のA*探索。]
 78.2% behaviour accuracy, R² 0.9944, A* under 35 ms: ['Độ chính xác hành vi 78,2 %, R² 0,9944, A* dưới 35 ms', 行動予測精度78.2%、R² 0.9944、A*は35 ms未満]
-'A neuro-symbolic hybrid database behind retrieval-augmented generation: an 8B LLM translates, Z3 and SymPy solve.': ['Cơ sở dữ liệu lai neuro-symbolic làm nền cho RAG: LLM 8B dịch câu hỏi thành mã, Z3 và SymPy giải.', RAGを支えるニューロシンボリックなハイブリッドデータベース：80億パラメータのLLMが問題を形式化し、Z3とSymPyが解きます。]
+'A neuro-symbolic hybrid database behind retrieval-augmented generation: an 8B LLM translates the question into code and Z3 and SymPy solve it.': ['Cơ sở dữ liệu lai neuro-symbolic làm nền cho RAG: LLM 8B dịch câu hỏi thành mã, rồi Z3 và SymPy giải.', RAGを支えるニューロシンボリックなハイブリッドデータベース：80億パラメータのLLMが問題をコードに変換し、Z3とSymPyが解きます。]
 22/25 (88%) physics problems, EXACT round 1: ['22/25 (88 %) bài vật lý, EXACT vòng 1', 物理問題22/25問（88%）、EXACT第1ラウンド]
 ? 'IoT prototype: devices sign readings with ECDSA, a FastAPI backend verifies them, raw data goes to IPFS and its hash to a Solidity contract.'
 : ['Nguyên mẫu IoT: thiết bị ký số số liệu đo bằng ECDSA, backend FastAPI xác minh chữ ký, dữ liệu thô lưu lên IPFS còn mã băm ghi vào hợp đồng Solidity.', IoTプロトタイプ：デバイスがECDSAで測定値に署名し、FastAPIバックエンドが検証。生データはIPFSに、そのハッシュはSolidityのコントラクトに保存します。]

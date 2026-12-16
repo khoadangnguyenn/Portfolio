@@ -15,7 +15,7 @@ results:
   - "22 of 25 physics problems solved (88%) in round 1 of the IEEE IJCNN 2026 EXACT challenge."
 teaser: /images/work/neuro-symbolic-rag/pipeline.png   # 2026-12-16: redrawn with the diagram-design skill; source in project-repos/_assets/neuro-symbolic-rag/make_pipeline_diagram.py
 teaser_alt: "Flow diagram: a question goes to a router. Easy questions take a fast path that never calls the LLM. Hard ones go through the HybridDB, one shared Qwen3-8B and a sandbox that runs Z3 or SymPy, then return a JSON answer."
-card_summary: "A neuro-symbolic hybrid database behind retrieval-augmented generation: an 8B LLM translates, Z3 and SymPy solve."
+card_summary: "A neuro-symbolic hybrid database behind retrieval-augmented generation: an 8B LLM translates the question into code and Z3 and SymPy solve it."
 card_result: "22/25 (88%) physics problems, EXACT round 1"
 permalink: /portfolio/neuro-symbolic-rag/
 ---
@@ -25,7 +25,7 @@ I led a four-person team that built Neuro-Symbolic RAG, which solved 22 of 25 ph
 
 Every question enters an adaptive router. Easy ones take a fast path. Hard ones go through the hybrid vector and graph database and a template to the shared LLM, which writes code for Z3 or SymPy. Below, one question from the contest set runs through the whole pipeline.
 
-<figure><img src="{{ site.baseurl }}/images/work/neuro-symbolic-rag/worked-example.png" alt="Six steps for one physics question: the question, the hybrid router decision, three retrieved formulas, the SymPy script the model wrote, the sandbox result and the final answer of 1.0 ohm" width="2400" height="1696" loading="lazy" /></figure>
+<figure><img src="{{ site.baseurl }}/images/work/neuro-symbolic-rag/worked-example.png" alt="Six steps for one physics question: the question, the router choosing the hybrid path, three retrieved formulas, the SymPy script the model wrote, the sandbox result and the final answer of 1.0 ohm" width="2400" height="1696" loading="lazy" /></figure>
 
 ## Round 1 results
 
@@ -45,7 +45,7 @@ Mình đã dẫn dắt nhóm bốn người xây dựng Neuro-Symbolic RAG, hệ
 
 Mỗi câu hỏi đi qua một bộ định tuyến thích ứng. Câu dễ đi nhánh nhanh. Câu khó đi qua cơ sở dữ liệu vector và đồ thị lai, qua một template, rồi tới LLM dùng chung để viết mã cho Z3 hoặc SymPy. Dưới đây, một câu hỏi trong bộ đề thi chạy qua toàn bộ pipeline.
 
-<figure><img src="{{ site.baseurl }}/images/work/neuro-symbolic-rag/worked-example.png" alt="Sáu bước cho một câu hỏi vật lý: câu hỏi, quyết định của bộ định tuyến lai, ba công thức truy xuất, script SymPy do mô hình viết, kết quả của sandbox và đáp án cuối cùng 1,0 ohm" width="2400" height="1696" loading="lazy" /></figure>
+<figure><img src="{{ site.baseurl }}/images/work/neuro-symbolic-rag/worked-example.png" alt="Sáu bước cho một câu hỏi vật lý: câu hỏi, bộ định tuyến chọn nhánh hybrid, ba công thức truy xuất, script SymPy do mô hình viết, kết quả của sandbox và đáp án cuối cùng 1,0 ohm" width="2400" height="1696" loading="lazy" /></figure>
 
 ## Kết quả vòng 1
 
