@@ -63,7 +63,7 @@ items:
   # ---------- Computer vision
   - title: "ADAS-L4-VinBEVFusion"
     about: "Lane & Freespace 3D Segmentation Detection Models"
-    featured: 1   # 2026-12-15: shown in the Featured block at the top of /projects/
+    featured: 1   # marks the card as Featured and lists it first in its area (2026-12-16: no separate block)
     area: cvrobotics
     kind: project
     start: "2026-01"
@@ -77,7 +77,7 @@ items:
     thumb: /images/work/vinbev.jpg   # 2026-11-26, same picture as the homepage card
   # ---------- Robotics and autonomous driving
   - title: "Vision Interface for Lite 3"
-    featured: 2   # 2026-12-15: shown in the Featured block at the top of /projects/
+    featured: 2   # marks the card as Featured and lists it first in its area (2026-12-16: no separate block)
     area: cvrobotics
     kind: project
     start: "2026-01"

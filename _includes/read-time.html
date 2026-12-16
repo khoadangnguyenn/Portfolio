@@ -1,17 +1,8 @@
-{% if post.read_time %}
-  {% assign words = post.content | strip_html | number_of_words %}
-{% elsif page.read_time %}
-  {% assign words = page.content | strip_html | number_of_words %}
-{% endif %}
-
-{% if site.words_per_minute %}
-  {% if words < 180 %}
-	  {{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% elsif words < 360 %}
-	  1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% else %}
-	  {{ words | divided_by:site.words_per_minute }} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
-	{% endif %}
-{% else %}
-  {{ site.data.ui-text[site.locale].undefined_wpm | "Undefined parameter words_per_minute at _config.yml" }}
-{% endif %}
+{% comment %}
+  Reading time for lists (Blog, Tags, archives). 2026-12-16 audit: the post page counted only the English text at 200 words a minute (2 min),
+  while the lists counted all three languages at 160 (8 min). Both now use the post page rule. Text after <!--lang:vi--> is not counted.
+{% endcomment %}
+{% assign rt_src = post.content | default: page.content %}
+{% assign words = rt_src | split: "<!--lang:vi-->" | first | strip_html | number_of_words %}
+{% assign mins = words | divided_by: 200 | at_least: 1 %}
+{{ mins }} {{ site.data.ui-text[site.locale].minute_read | default: "min read" }}

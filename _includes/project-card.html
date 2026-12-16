@@ -14,7 +14,7 @@
 <article class="pcard" data-kind="{{ it.area }}">
   {% if c_img %}<a class="pcard__img" href="{{ c_href }}" tabindex="-1" aria-hidden="true"><img src="{{ base_path }}{{ c_img }}" alt="" width="960" height="480" loading="{{ include.load | default: 'lazy' }}" decoding="async"></a>{% endif %}
   <div class="pcard__body">
-    <p class="pcard__meta">{% include trange.html start=it.start end=it.end %} · {% case it.kind %}{% when 'paper' %}{% include t.html s="Paper" %}{% when 'writing' %}{% include t.html s="Writing" %}{% when 'repo' %}{% include t.html s="Repo" %}{% else %}{% include t.html s="Project" %}{% endcase %}</p>
+    <p class="pcard__meta">{% if it.featured %}<span class="pcard__mark">★ {% include t.html s="Featured" %}</span> · {% endif %}{% include trange.html start=it.start end=it.end %} · {% case it.kind %}{% when 'paper' %}{% include t.html s="Paper" %}{% when 'writing' %}{% include t.html s="Writing" %}{% when 'repo' %}{% include t.html s="Repo" %}{% else %}{% include t.html s="Project" %}{% endcase %}</p>
     <h3 class="pcard__title"><a href="{{ c_href }}">{% include t.html s=it.title %}</a></h3>
     {% if c_about %}<p class="pcard__about">{% include t.html s=c_about %}</p>{% endif %}
     <p class="pcard__sum">{% include t.html s=c_sum %}</p>

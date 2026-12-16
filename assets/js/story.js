@@ -38,7 +38,17 @@
     function clear() { named.forEach(function (el) { el.style.viewTransitionName = ''; el.style.viewTransitionClass = ''; }); }
     vt.finished.then(clear, clear);
   }
-  btns.forEach(function (b) { b.addEventListener('click', function () { filter(b.dataset.kind); }); });
+  // 2026-12-16 audit: the chosen area now lives in the address (?area=ml), so a reload or a copied link keeps it.
+  function remember(kind) {
+    try {
+      var u = new URL(location.href);
+      if (kind === 'all') u.searchParams.delete('area'); else u.searchParams.set('area', kind);
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    } catch (e) { /* old browser: the filter still works, it just is not remembered */ }
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { filter(b.dataset.kind); remember(b.dataset.kind); }); });
+  var wanted = new URLSearchParams(location.search).get('area');
+  if (wanted && wanted !== 'all' && box.querySelector('button[data-kind="' + wanted + '"]')) show(wanted);
 })();
 
 

@@ -1,6 +1,7 @@
 {% comment %}
   All other projects as equal cards, grouped by area, newest first inside each area, with a filter by area (assets/js/story.js).
-  2026-12-16: list rows replaced by the uniform card grid (user choice). Featured items also stay in their area (user, 2026-12-16).
+  2026-12-16: list rows replaced by the uniform card grid (user choice). Same day (user): the separate Featured block is gone; items with
+  `featured` in _data/projects.yml show a "Featured" mark and come first inside their area, the rest follow newest first.
 {% endcomment %}
 {% assign P = site.data.projects %}
 {% assign rest = P.items %}
@@ -21,7 +22,8 @@
     <div class="work__year pgrid__group" data-area="{{ a.id }}">
       <h3 class="work__y pgrid__h">{% include t.html s=a.name %} <span>{{ list.size }}</span></h3>
       <div class="pgrid">
-        {% for it in list %}{% include project-card.html it=it %}{% endfor %}
+        {% for it in list %}{% if it.featured %}{% include project-card.html it=it %}{% endif %}{% endfor %}
+        {% for it in list %}{% unless it.featured %}{% include project-card.html it=it %}{% endunless %}{% endfor %}
       </div>
     </div>
     {% endif %}

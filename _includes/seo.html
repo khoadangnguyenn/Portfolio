@@ -7,7 +7,12 @@
 {% assign seo_url = seo_url | default: site.github.url %}
 
 {% if page.title %}
-  {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+  {% if page.title == site.title %}
+    {% comment %} 2026-12-16 audit: the home page title repeated the name twice. {% endcomment %}
+    {% assign seo_title = site.title | append: " – Robot Perception and Navigation" %}
+  {% else %}
+    {% assign seo_title = page.title | append: " " | append: site.title_separator | append: " " | append: site.title %}
+  {% endif %}
 {% endif %}
 
 {% if seo_title %}
@@ -119,10 +124,8 @@
 {% if page.date %}
   <meta property="og:type" content="article">
 {% endif %}
-{% if page.excerpt %}
-  <meta property="og:description" name="description" content="{{ seo_description }}">
-{% elsif site.og_description %}
-  <meta property="og:description" name="description" content="{{ site.og_description }}">
+{% if seo_description %}
+  <meta property="og:description" content="{{ seo_description }}">
 {% endif %}
 {% if seo_url %}
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
@@ -143,5 +146,14 @@
   <meta property="og:image" content="{% if page.header.image contains "://" %}{{ page.header.image }}{% else %}{{ page.header.image | prepend: "/images/" | prepend: base_path }}{% endif %}">
 {% elsif page.header.overlay_image %}
   <meta property="og:image" content="{% if page.header.overlay_image contains "://" %}{{ page.header.overlay_image }}{% else %}{{ page.header.overlay_image | prepend: "/images/" | prepend: base_path }}{% endif %}">
+{% else %}
+  {% comment %} 2026-12-16 audit: no page had og:image. Project pages use their card image (a path that starts with /images/), everything else the site default. {% endcomment %}
+  {% assign og_path = page.card_thumb | default: page.teaser %}
+  {% if og_path %}
+    <meta property="og:image" content="{% if og_path contains "://" %}{{ og_path }}{% else %}{{ og_path | prepend: base_path }}{% endif %}">
+  {% elsif site.og_image %}
+    <meta property="og:image" content="{{ site.og_image | prepend: "/images/" | prepend: base_path }}">
+  {% endif %}
 {% endif %}
+{% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 <!-- end Open Graph protocol -->

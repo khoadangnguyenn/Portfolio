@@ -603,6 +603,25 @@ html[data-lang="ja"] .greedy-nav .lang-switch a[data-lang="ja"] { color: var(--s
   .greedy-nav .visible-links li.masthead__menu-item--lg { padding-right: 0; }   /* template gives the name 2em of right padding (32 px), which pushed the toggle under the menu button */
   .greedy-nav .visible-links #theme-toggle a { margin: 0 4px; }
 }
+/* Narrow phones (audit 2026-12-16: at 320 px the menu button covered the 日本語 label and the theme toggle): shrink name, switch and gaps */
+@media (max-width: 380px) {
+  .greedy-nav .masthead__menu-item--lg a { font-size: 13.5px !important; }
+  html[data-lang="ja"] .greedy-nav .masthead__menu-item--lg a { font-size: 12.5px !important; }
+  .greedy-nav .visible-links .lang-switch { padding-left: 6px; }
+  .greedy-nav .lang-switch a { padding: 3px 5px; font-size: 11px; }
+  .greedy-nav .visible-links #theme-toggle a { margin: 0 2px; }
+}
+/* Below 350 px the bar takes two rows: name (and the menu button) on top, language switch and theme toggle under it. Measured on the local site 2026-12-16: one row overlapped the menu button by 7 px at 340 and 25 px at 320 (about 10 px on a phone without a scrollbar). */
+@media (max-width: 349px) {
+  .masthead__inner-wrap .greedy-nav .visible-links { display: flex !important; flex-wrap: wrap; align-items: center; width: 100%; }
+  .greedy-nav .visible-links > li { display: block; }
+  .greedy-nav .visible-links > li.masthead__menu-item--lg { flex: 0 0 calc(100% - 48px); }
+  .greedy-nav .visible-links > li.masthead__menu-item--lg a { display: inline-block; }   /* the underline of the current page stays as wide as the name */
+  .greedy-nav .visible-links .lang-switch { padding-left: 0; margin: 8px 0 6px; }   /* 8 px on top: the menu button is 40 px tall, row 1 only 38 px */
+  .greedy-nav .visible-links #theme-toggle { margin: 8px 0 6px auto; }
+}
+/* Focus ring for the two top-bar controls that are not plain links */
+.greedy-nav > button:focus-visible, #theme-toggle a:focus-visible { outline: 2px solid var(--st-scene-accent); outline-offset: 2px; }
 html[data-lang="ja"] body { word-break: auto-phrase; }
 html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 
@@ -656,7 +675,10 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 .pcard__sum { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--st-ink); }
 .pcard__tags { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
 .pcard__tags li { margin: 0; padding: 3px 8px; border-radius: 999px; background: var(--st-bg-alt); border: 1px solid var(--st-line); font-size: 12px; color: var(--st-ink); }
-.pcard__actions { margin: auto 0 0; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.pcard__actions { margin: auto 0 0; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; }
+/* Audit 2026-12-16 (Lighthouse CLS 0.103 on /projects/, 0.087 of it in this row): when the web font arrives the button text changes width and the row could wrap. Three buttons never wrap (two of them are icon only). */
+.pcard__actions:has(> :nth-child(3)) { flex-wrap: nowrap; }
+.pcard__mark { color: var(--st-accent, var(--st-link)); font-weight: 600; }
 .pgrid a.pcard__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 999px;
   border: 1px solid var(--st-line); background: var(--st-bg); color: var(--st-ink); font: 600 12.5px/1 var(--st-sans); text-decoration: none; white-space: nowrap; }
 .pgrid a.pcard__btn .ico { width: 15px; height: 15px; }
