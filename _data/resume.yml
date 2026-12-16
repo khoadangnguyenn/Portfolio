@@ -39,8 +39,7 @@ education:
   - when: "2023 – 2027"
     title: "B.Sc. in Computer Science (Japanese-oriented program)"
     org: "Ho Chi Minh City University of Technology (HCMUT), VNU-HCM"
-    note: "Expected 2027. GPA 3.4 / 4.0, top 10%."
-    aside: "GPA 3.4 / 4.0"   # right-hand line on the CV page, as in the CV PDF
+    note: "Expected 2027."   # GPA and top 10% removed 2026-12-16 (user): they go into the CV instead
 skills:
   - key: programming
     label: "Programming"
