@@ -205,8 +205,6 @@ First Fit Decreasing used 12.6% of the sheets, Best Fit Decreasing 27.6%: ["Firs
 'IAAA 2026, Springer LNNS (to appear)': ['IAAA 2026, Springer LNNS (sắp xuất bản)', 'IAAA 2026、Springer LNNS（掲載予定）']
 
 # ---- 2026-12-16: blog page and post "Related" block
-'Notes on robotics, computer vision, mathematics and the engineering that makes them work.': ['Ghi chép về robotics, thị giác máy tính, toán học và phần kỹ thuật làm cho chúng chạy được.', 'ロボティクス、コンピュータビジョン、数学、そしてそれらを動かすエンジニアリングについてのノートです。']
-'See also:': ['Xem thêm:', '関連ページ：']
 'Read the article': ['Đọc bài viết', '記事を読む']
 'Related': ['Liên quan', '関連']
 'Six cameras and LiDAR fused into one bird''s-eye-view map.': ['Sáu camera và LiDAR được hợp nhất thành một bản đồ nhìn từ trên xuống.', '6台のカメラとLiDARを統合し、1枚の真上視点（BEV）マップにします。']

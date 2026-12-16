@@ -9,12 +9,11 @@ redirect_from:
 ---
 {% include base_path %}
 {% comment %}
-  Blog (2026-12-16, site audit): one sentence on what the blog is about, the newest post as a featured article with a large picture
+  Blog (2026-12-16, site audit): the newest post as a featured article with a large picture (no intro line, user removed it 2026-12-16)
   (it had been one small row on an empty page), then the older posts as rows (_includes/post-card.html, jonbarron.info style).
   The address moved from /year-archive/ to /blog/; jekyll-redirect-from keeps the old one working (a page-level redirect, not an HTTP 301:
   GitHub Pages cannot send one).
 {% endcomment %}
-<p class="blog-intro">{% include t.html s="Notes on robotics, computer vision, mathematics and the engineering that makes them work." %} <span class="blog-intro__see">{% include t.html s="See also:" %} <a href="{{ base_path }}/projects/">{% include t.html s="Projects" %}</a> · <a href="{{ base_path }}/publications/">{% include t.html s="Publications" %}</a></span></p>
 {% assign latest = site.posts | first %}
 {% if latest %}
 {% assign words = latest.content | split: "<!--lang:vi-->" | first | strip_html | number_of_words %}
