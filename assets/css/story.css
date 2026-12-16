@@ -681,8 +681,7 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 .pcard__tags { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
 .pcard__tags li { margin: 0; padding: 3px 8px; border-radius: 999px; background: var(--st-bg-alt); border: 1px solid var(--st-line); font-size: 12px; color: var(--st-ink); }
 .pcard__actions { margin: auto 0 0; padding-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; min-height: 46px; }
-/* Audit 2026-12-16 (Lighthouse CLS 0.103 on /projects/, 0.087 of it in this row): when the web font arrives the button text changes width and the row could wrap. Three buttons never wrap (two of them are icon only). */
-.pcard__actions:has(> :nth-child(3)) { flex-wrap: nowrap; }
+/* Audit 2026-12-16 (Lighthouse CLS 0.103 on /projects/, 0.087 of it in this row): when the web font arrives the button text changes width and a wrapping row could jump. Rows of one or two buttons fit on one line at every width; rows of three use a fixed two-line grid (below). */
 .pcard__mark { color: var(--st-accent, var(--st-link)); font-weight: 600; }
 :is(.pgrid, .pcard--paper) a.pcard__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: 999px;
   border: 1px solid var(--st-line); background: var(--st-bg); color: var(--st-ink); font: 600 12.5px/1 var(--st-sans); text-decoration: none; white-space: nowrap; }
@@ -692,11 +691,12 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 :is(.pgrid, .pcard--paper) a.pcard__btn--primary:hover { background: var(--st-link); border-color: var(--st-link); color: #fff; }
 :is(.pgrid, .pcard--paper) a.pcard__btn:focus-visible, .pcard__title a:focus-visible { outline: 2px solid var(--st-link); outline-offset: 2px; }
 .pgrid-sec .work__head { margin-top: 28px; }
-/* 2026-12-16: with three buttons (project, GitHub, site) only the GitHub button (2nd) shows its icon alone; "Site" keeps its label, like on the Freelance Studio card
-   (user). The row still never wraps: measured widths of the row at desktop width, English / Vietnamese / Japanese: 213 / 241 / 263 px of 267 px available (before the 4 px gap). */
-.pcard__actions:has(> :nth-child(3)) { gap: 4px; }
-.pcard__actions:has(> :nth-child(3)) > a.pcard__btn:nth-child(2) .pcard__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pcard__actions:has(> :nth-child(3)) > a.pcard__btn:nth-child(2) { width: 36px; padding: 0; justify-content: center; }
+/* 2026-12-16 (user: every button shows its label): with three buttons (project, GitHub, site) the row is two lines, "View project" alone on the first,
+   GitHub and Site on the second. Measured: the three labelled buttons need 264 / 292 / 314 px (English / Vietnamese / Japanese) but a card has 267 px,
+   so one line cannot hold them. A grid (not wrapping flex) makes the break fixed, so a late web font cannot move it (the CLS case of the 2026-12-16 audit);
+   the row reserves both lines: 10 px padding + 36 + 6 + 36. */
+.pcard__actions:has(> :nth-child(3)) { display: grid; grid-template-columns: auto auto 1fr; justify-items: start; min-height: 88px; }
+.pcard__actions:has(> :nth-child(3)) > :first-child { grid-column: 1 / -1; }
 @media (max-width: 900px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .pgrid-sec { padding: 8px 16px 20px; } .pgrid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
 @media (prefers-reduced-motion: reduce) { .pcard__img img { transition: none; } }
