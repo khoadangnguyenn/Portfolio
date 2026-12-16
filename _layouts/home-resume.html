@@ -83,15 +83,8 @@ layout: default
     </section>
   </div>
 
-  {% comment %} 2026-12-16 (user): featured projects close the homepage, under Skills and Honors; research is added from the site audit (P0). {% endcomment %}
+  {% comment %} 2026-12-16 (user): featured research and featured projects (in that order, user 2026-12-16) close the homepage, under Skills and Honors. {% endcomment %}
   <div class="rs-wrap rs-body rs-feat">
-    <section class="rs-sec" aria-labelledby="rs-fp">
-      <h2 id="rs-fp" class="rs-h rs-h--row"><span>{% include t.html s="Featured projects" %}</span><a href="{{ base_path }}/projects/">{% include t.html s="All projects" %} →</a></h2>
-      <div class="pgrid">
-        {% assign feat = site.data.projects.items | where_exp: "i", "i.featured" | sort: "featured" %}
-        {% for it in feat %}{% include project-card.html it=it load="lazy" %}{% endfor %}
-      </div>
-    </section>
     <section class="rs-sec" aria-labelledby="rs-fr">
       <h2 id="rs-fr" class="rs-h rs-h--row"><span>{% include t.html s="Featured research" %}</span><a href="{{ base_path }}/publications/">{% include t.html s="All publications" %} →</a></h2>
       {% for p in site.publications limit: 2 %}
@@ -105,6 +98,13 @@ layout: default
         </div>
       </article>
       {% endfor %}
+    </section>
+    <section class="rs-sec" aria-labelledby="rs-fp">
+      <h2 id="rs-fp" class="rs-h rs-h--row"><span>{% include t.html s="Featured projects" %}</span><a href="{{ base_path }}/projects/">{% include t.html s="All projects" %} →</a></h2>
+      <div class="pgrid">
+        {% assign feat = site.data.projects.items | where_exp: "i", "i.featured" | sort: "featured" %}
+        {% for it in feat %}{% include project-card.html it=it load="lazy" %}{% endfor %}
+      </div>
     </section>
   </div>
 </main>
