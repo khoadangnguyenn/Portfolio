@@ -1,13 +1,13 @@
 {% comment %}
   All other projects as equal cards, grouped by area, newest first inside each area, with a filter by area (assets/js/story.js).
-  2026-12-16: list rows replaced by the uniform card grid (user choice); featured items are shown above and left out here.
+  2026-12-16: list rows replaced by the uniform card grid (user choice). Featured items also stay in their area (user, 2026-12-16).
 {% endcomment %}
 {% assign P = site.data.projects %}
-{% assign rest = P.items | where_exp: "i", "i.featured == nil" %}
+{% assign rest = P.items %}
 <section class="pgrid-sec" id="work" aria-labelledby="areas-h">
   <div class="pgrid-sec__inner">
     <div class="work__head">
-      <h2 id="areas-h" class="chapter__kicker">{% include t.html s="More projects, by area" %}</h2>
+      <h2 id="areas-h" class="chapter__kicker">{% include t.html s="All projects, by area" %}</h2>
       <div class="work__filter" role="group" aria-label="Show one area" hidden>
         <button type="button" id="af-all" data-kind="all" aria-pressed="true">{% include t.html s="All" %} <small>{{ rest | size }}</small></button>
         {% for a in P.areas %}{% assign n = rest | where: "area", a.id | size %}{% if n > 0 %}
