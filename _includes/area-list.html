@@ -1,55 +1,28 @@
 {% comment %}
-  Everything by area: _data/projects.yml grouped by area, newest first inside each area, with a filter by area.
-  Each row: dates (from the CV or GitHub, marked), type, title, role, summary, result, links.
-  Type is word + shape + colour (WCAG 2.2, 1.4.1), reusing the .work__type marks.
+  All other projects as equal cards, grouped by area, newest first inside each area, with a filter by area (assets/js/story.js).
+  2026-12-16: list rows replaced by the uniform card grid (user choice); featured items are shown above and left out here.
 {% endcomment %}
 {% assign P = site.data.projects %}
-{% comment %} 2026-12-15: featured items are shown above (featured-projects.html), so the list leaves them out. {% endcomment %}
 {% assign rest = P.items | where_exp: "i", "i.featured == nil" %}
-{% assign gh = "https://github.com/" | append: site.author.github | append: "/" %}
-<section class="areas" id="work" aria-labelledby="areas-h">
-  <div class="areas__inner">
+<section class="pgrid-sec" id="work" aria-labelledby="areas-h">
+  <div class="pgrid-sec__inner">
     <div class="work__head">
       <h2 id="areas-h" class="chapter__kicker">{% include t.html s="More projects, by area" %}</h2>
       <div class="work__filter" role="group" aria-label="Show one area" hidden>
         <button type="button" id="af-all" data-kind="all" aria-pressed="true">{% include t.html s="All" %} <small>{{ rest | size }}</small></button>
-        {% for a in P.areas %}{% assign n = rest | where: "area", a.id | size %}
+        {% for a in P.areas %}{% assign n = rest | where: "area", a.id | size %}{% if n > 0 %}
         <button type="button" id="af-{{ a.id }}" data-kind="{{ a.id }}" aria-pressed="false">{% assign lbl = a.short | default: a.name %}{% include t.html s=lbl %} <small>{{ n }}</small></button>
-        {% endfor %}
+        {% endif %}{% endfor %}
       </div>
     </div>
     {% for a in P.areas %}
     {% assign list = rest | where: "area", a.id | sort: "end" | reverse %}
     {% if list.size > 0 %}
-    <div class="work__year" data-area="{{ a.id }}">
-      <h3 class="work__y">{% include t.html s=a.name %} <span>{{ list.size }}</span></h3>
-      <ul class="work__list">
-        {% for it in list %}
-        {% comment %} 2026-11-26: a project page (collection portfolio) overrides the card text and image, so they are written once. {% endcomment %}
-        {% assign pg = nil %}{% if it.url %}{% assign pg = site.portfolio | where: "url", it.url | first %}{% endif %}
-        {% assign c_sum = pg.card_summary | default: it.summary %}{% assign c_res = pg.card_result | default: it.result %}
-        {% assign c_live = pg.live %}{% assign c_thumb = pg.card_thumb | default: pg.teaser | default: it.thumb %}{% assign c_role = pg.role | default: it.role %}
-        {% capture c_title %}{% include t.html s=it.title %}{% endcapture %}
-        <li class="work__row" data-kind="{{ a.id }}">
-          <span class="work__when">{% include trange.html start=it.start end=it.end %}</span>
-          <span class="work__type work__type--{% if it.kind == 'repo' %}project{% else %}{{ it.kind }}{% endif %}">{% case it.kind %}{% when 'paper' %}{% include t.html s="Paper" %}{% when 'writing' %}{% include t.html s="Writing" %}{% when 'repo' %}{% include t.html s="Repo" %}{% else %}{% include t.html s="Project" %}{% endcase %}</span>
-          <div class="work__body">
-            {% if c_thumb %}<a class="areas__thumb" href="{{ base_path }}{{ it.url }}" tabindex="-1" aria-hidden="true"><img src="{{ base_path }}{{ c_thumb }}" alt="" width="960" height="480" loading="lazy" decoding="async"></a>{% endif %}
-            {% if it.url %}<a class="work__title" href="{{ base_path }}{{ it.url }}">{{ c_title }}</a>{% elsif it.repo %}<a class="work__title" href="{{ gh }}{{ it.repo }}">{{ c_title }}</a>{% else %}<span class="work__title">{{ c_title }}</span>{% endif %}
-            {% assign c_about = pg.about | default: it.about %}{% if c_about %}<p class="areas__about">{% include t.html s=c_about %}</p>{% endif %}
-            {% if c_role %}<p class="work__venue">{% include t.html s=c_role %}</p>{% endif %}
-            <p class="work__summary">{% include t.html s=c_sum %}</p>
-            {% if c_res %}<p class="areas__result">{% include t.html s=c_res %}</p>{% endif %}
-            {% assign c_code = pg.code %}{% if c_code == nil and it.repo %}{% assign c_code = gh | append: it.repo %}{% endif %}
-            {% if c_live or c_code or it.url %}<p class="areas__links">
-              {% if it.url %}<a class="areas__btn areas__btn--primary" href="{{ base_path }}{{ it.url }}">{% if it.kind == 'paper' %}{% include t.html s="Paper page" %}{% elsif it.kind == 'writing' %}{% include t.html s="Read" %}{% else %}{% include t.html s="View project" %}{% endif %}<span aria-hidden="true">→</span></a>{% endif %}
-              {% if c_code %}<a class="areas__btn" href="{{ c_code }}" rel="noopener">{% include icon.html name="github" %}GitHub</a>{% endif %}
-              {% if c_live %}<a class="areas__btn" href="{{ c_live }}" rel="noopener">{% include icon.html name="external" %}{% include t.html s="Site" %}</a>{% endif %}
-              {% if it.lang %}<span class="areas__lang">{{ it.lang }}</span>{% endif %}</p>{% endif %}
-          </div>
-        </li>
-        {% endfor %}
-      </ul>
+    <div class="work__year pgrid__group" data-area="{{ a.id }}">
+      <h3 class="work__y pgrid__h">{% include t.html s=a.name %} <span>{{ list.size }}</span></h3>
+      <div class="pgrid">
+        {% for it in list %}{% include project-card.html it=it %}{% endfor %}
+      </div>
     </div>
     {% endif %}
     {% endfor %}

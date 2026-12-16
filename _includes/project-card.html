@@ -1,0 +1,28 @@
+{% comment %}
+  One equal-size project card (2026-12-16, user chose the uniform card grid; ref: al-folio /projects/ 3-column grid).
+  Call with it = an item of _data/projects.yml. Text and image come from the project page (collection portfolio) when it exists.
+{% endcomment %}
+{% assign it = include.it %}
+{% assign gh = "https://github.com/" | append: site.author.github | append: "/" %}
+{% assign pg = nil %}{% if it.url %}{% assign pg = site.portfolio | where: "url", it.url | first %}{% endif %}
+{% assign c_img = pg.card_thumb | default: pg.teaser | default: it.thumb %}
+{% assign c_sum = pg.card_summary | default: it.summary %}
+{% assign c_about = pg.about | default: it.about %}
+{% assign c_code = pg.code %}{% if c_code == nil and it.repo %}{% assign c_code = gh | append: it.repo %}{% endif %}
+{% assign c_live = pg.live %}
+{% if it.url %}{% capture c_href %}{{ base_path }}{{ it.url }}{% endcapture %}{% else %}{% assign c_href = c_code %}{% endif %}
+<article class="pcard" data-kind="{{ it.area }}">
+  {% if c_img %}<a class="pcard__img" href="{{ c_href }}" tabindex="-1" aria-hidden="true"><img src="{{ base_path }}{{ c_img }}" alt="" width="960" height="480" loading="{{ include.load | default: 'lazy' }}" decoding="async"></a>{% endif %}
+  <div class="pcard__body">
+    <p class="pcard__meta">{% include trange.html start=it.start end=it.end %} · {% case it.kind %}{% when 'paper' %}{% include t.html s="Paper" %}{% when 'writing' %}{% include t.html s="Writing" %}{% when 'repo' %}{% include t.html s="Repo" %}{% else %}{% include t.html s="Project" %}{% endcase %}</p>
+    <h3 class="pcard__title"><a href="{{ c_href }}">{% include t.html s=it.title %}</a></h3>
+    {% if c_about %}<p class="pcard__about">{% include t.html s=c_about %}</p>{% endif %}
+    <p class="pcard__sum">{% include t.html s=c_sum %}</p>
+    {% if pg.stack %}<ul class="pcard__tags" aria-label="Tech stack">{% for s in pg.stack limit: 4 %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+    <p class="pcard__actions">
+      {% if it.url %}<a class="pcard__btn pcard__btn--primary" href="{{ c_href }}">{% include t.html s="View project" %}</a>{% endif %}
+      {% if c_code %}<a class="pcard__btn" href="{{ c_code }}" rel="noopener">{% include icon.html name="github" %}GitHub</a>{% endif %}
+      {% if c_live %}<a class="pcard__btn" href="{{ c_live }}" rel="noopener">{% include icon.html name="external" %}{% include t.html s="Site" %}</a>{% endif %}
+    </p>
+  </div>
+</article>

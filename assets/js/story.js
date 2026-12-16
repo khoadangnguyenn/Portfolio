@@ -18,12 +18,12 @@
 (function () {
   var box = document.querySelector('.work__filter');
   if (!box) return;
-  var btns = box.querySelectorAll('button'), rows = document.querySelectorAll('.work__row'), years = document.querySelectorAll('.work__year');
+  var btns = box.querySelectorAll('button'), rows = document.querySelectorAll('.work__row, .pcard'), years = document.querySelectorAll('.work__year');
   box.hidden = false;
   function show(kind) {
     btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.kind === kind)); });
     rows.forEach(function (r) { r.hidden = !(kind === 'all' || r.dataset.kind === kind); });
-    years.forEach(function (y) { y.hidden = !y.querySelector('.work__row:not([hidden])'); });
+    years.forEach(function (y) { y.hidden = !y.querySelector('.work__row:not([hidden]), .pcard:not([hidden])'); });
   }
   // 2026-11-25: rows slide to their new place instead of jumping (same-document view transition, 260 ms in motion.css).
   // Names are set only for the length of the transition, so page-to-page transitions still treat the list as one block.

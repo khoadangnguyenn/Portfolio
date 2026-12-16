@@ -27,7 +27,6 @@ areas:
 items:
   # ---------- LLMs and multimodal
   - title: "Neuro-Symbolic RAG"
-    featured: 3   # 2026-12-15: shown in the Featured block at the top of /projects/
     area: llm
     kind: project
     start: "2026-03"
@@ -102,6 +101,7 @@ items:
     thumb: /images/work/lite3/robot.jpg
     lang: Python
   - title: "NeuroDrive-K: path planning for autonomous driving"
+    featured: 3   # 2026-12-16: user swapped Neuro-Symbolic RAG for NeuroDrive-K
     area: cvrobotics
     kind: project
     start: "2026-01"
