@@ -12,7 +12,7 @@ redirect_from:
 tagline: "AI Engineer · Robotics & Computer Vision"   # user wording 2026-11-26 (LinkedIn headline: "Robotics & Computer Vision")
 ---
 
-Hi, I'm Khoa! I'm a final-year Computer Science student at Ho Chi Minh City University of Technology (HCMUT, VNU-HCM) and an AI engineer at Hypmotion. Since 2024 I've also been doing research with the URA Research Group at VNPT Lab, advised by Assoc. Prof. Quan Thanh Tho.
+Hi, I'm Kane! I'm a final-year Computer Science student at Ho Chi Minh City University of Technology (HCMUT, VNU-HCM) and an AI engineer at Hypmotion. Since 2024 I've also been doing research with the URA Research Group at VNPT Lab, advised by Assoc. Prof. Quan Thanh Tho.
 
 Math competitions are how I got into this field, and I still like staying with a hard problem until it finally clicks.
 
@@ -28,7 +28,7 @@ Lúc rảnh, mình hay đọc sách, hoặc tìm hiểu xem bên trong máy tín
 
 <!--lang:ja-->
 
-はじめまして、Khoa（コア）です。ホーチミン市工科大学（ベトナム国家大学ホーチミン市校）でコンピュータサイエンスを専攻する最終学年の学生で、HypmotionではAIエンジニアとして働いています。2024年からは、VNPT LabのURA Research Groupに所属し、Quan Thanh Tho 准教授の指導のもとで研究をしています。
+はじめまして。研斗（けんと）と呼んでください。「研究」の「研」に、「北斗」の「斗」と書きます。ホーチミン市工科大学（ベトナム国家大学ホーチミン市校）でコンピュータサイエンスを専攻する最終学年の学生で、HypmotionではAIエンジニアとして働いています。2024年からは、VNPT LabのURA Research Groupに所属し、Quan Thanh Tho 准教授の指導のもとで研究をしています。
 
 この分野に興味を持ったきっかけは数学のコンテストです。今でも、難しい問題にじっくり向き合い、すっと腑に落ちる瞬間が好きです。
 

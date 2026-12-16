@@ -15,4 +15,4 @@
     <a class="site-foot__top" href="#">{% include t.html s="Back to top ↑" %}</a>
   </div>
 </div>
-<p class="site-foot__copy">© {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}</p>
+<p class="site-foot__copy">© {{ site.time | date: '%Y' }} {% include t.html s=site.title %}</p>

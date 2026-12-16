@@ -1,0 +1,4 @@
+# Display text for the English page when it must differ from the key (the key is also the lookup string in i18n.yml). 2026-12-16 (user):
+# each language page uses its own name for the person: English Kane, Vietnamese Nguyễn Đăng Khoa, Japanese 研斗. The page <title>, the schema
+# data and the author lists of papers keep the formal name (Nguyen Dang Khoa / K. Nguyen).
+Nguyen Dang Khoa: Kane Nguyen
