@@ -75,17 +75,6 @@ items:
     skills: [learning]
     url: /portfolio/vinbevfusion/
     thumb: /images/work/vinbev.jpg   # 2026-11-26, same picture as the homepage card
-  - title: "D-LAPA feature analysis"
-    area: cvrobotics
-    kind: repo
-    start: "2026-06"
-    end: "2026-06"
-    date_src: github
-    summary: "Redone feature analysis for D-LAPA depth injection."
-    skills: [learning]
-    repo: "D-LAPA-Feature-Analysis"
-    url: /portfolio/d-lapa-feature-analysis/
-    lang: Python
   # ---------- Robotics and autonomous driving
   - title: "Vision Interface for Lite 3"
     featured: 2   # 2026-12-15: shown in the Featured block at the top of /projects/
@@ -149,26 +138,6 @@ items:
     url: /portfolio/cloud-arena/
     thumb: /images/work/cloud-arena/home.jpg
     lang: PHP
-  - title: "HCMUT Tutoring"
-    area: web
-    kind: repo
-    start: "2025-11"
-    end: "2025-12"
-    date_src: github
-    summary: "A system to run the university's tutor program, with a Django backend and a MongoDB database."
-    repo: "HCMUT-TUTORING"
-    url: /portfolio/hcmut-tutoring/
-    lang: Python
-  - title: "Real-time stock monitoring"
-    area: web
-    kind: repo
-    start: "2025-05"
-    end: "2025-05"
-    date_src: github
-    summary: "An extension that tracks stock prices in real time and sends alerts on set conditions."
-    repo: "Real-time-Stock-Monitoring-System"
-    url: /portfolio/real-time-stock-monitoring/
-    lang: Java
   # ---------- Systems and algorithms
   - title: "WeApRous"
     area: systems
@@ -189,16 +158,6 @@ items:
     summary: "A cutting stock solver with improved First Fit Decreasing and Best Fit Decreasing, to use less material and cut waste."
     repo: "CSP-FitHeuristics"
     url: /portfolio/csp-fit-heuristics/
-    lang: Python
-  - title: "Blockchain-integrated IoT system"
-    area: systems
-    kind: repo
-    start: "2025-08"
-    end: "2025-08"
-    date_src: github
-    summary: "An IoT platform that uses a blockchain to keep data intact and stop device forgery."
-    repo: "Blockchain-integrated-IoT-System"
-    url: /portfolio/blockchain-iot/
     lang: Python
   - title: "Simple operating system"
     area: systems
