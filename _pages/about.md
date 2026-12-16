@@ -20,7 +20,7 @@ When I'm not working, I'm usually reading, or trying to understand how computers
 
 <!--lang:vi-->
 
-Hi, mình là Khoa! Mình đang học năm cuối ngành Khoa học Máy tính tại Trường Đại học Bách khoa (ĐHQG-HCM), đồng thời là kỹ sư AI ở Hypmotion. Từ năm 2024, mình làm nghiên cứu ở URA Research Group, VNPT Lab do PGS.TS. Quản Thành Thơ - Trưởng khoa Khoa học và Kỹ thuật Máy tính, Trường Đại học Bách khoa hướng dẫn.
+Hi, mình là Khoa! Mình đang học năm cuối ngành Khoa học Máy tính tại Trường Đại học Bách khoa (ĐHQG-HCM), đồng thời là kỹ sư AI ở Hypmotion. Từ năm 2024, mình làm nghiên cứu ở URA Research Group, VNPT Lab do PGS.TS. Quản Thành Thơ, Trưởng khoa Khoa học và Kỹ thuật Máy tính, Trường Đại học Bách khoa hướng dẫn.
 
 Hướng nghiên cứu hiện tại của mình là **omnidirectional depth estimation** và **visual-inertial 3D reconstruction**, cùng các mô hình perception và điều hướng gọn nhẹ cho robot.
 
