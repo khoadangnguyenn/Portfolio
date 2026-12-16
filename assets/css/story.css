@@ -743,3 +743,9 @@ html[data-lang="ja"] .rs-tag { word-break: keep-all; }
 .bf__btn { display: inline-flex; align-items: center; min-height: 38px; padding: 0 16px; border-radius: 999px; background: var(--st-ink); color: var(--st-bg); font: 600 14px/1 var(--st-sans); text-decoration: none; }
 .bf__btn:hover, .bf__btn:focus-visible { background: var(--st-link); color: #fff; }
 .bf__btn:focus-visible { outline: 2px solid var(--st-link); outline-offset: 2px; }
+
+/* Text selection in dark mode (2026-12-16, user: the highlight was black on the black page).
+   The base theme (_sass/layout/_reset.scss) draws every selection white-on-black; the dark page is #06070a, so the highlight vanished.
+   Dark mode now highlights in white with near-black text; light mode keeps the base rule (black highlight on a white page). */
+html[data-theme="dark"] ::selection { background: #fff; color: #06070a; }
+html[data-theme="dark"] ::-moz-selection { background: #fff; color: #06070a; }
